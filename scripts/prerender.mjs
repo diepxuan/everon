@@ -54,14 +54,22 @@ function coverMedia(p) {
   const media = p.media || [];
   return media.find((m) => m.role === "cover") || media[0] || null;
 }
+/* data/*.json lưu src dạng tương đối từ root site ("assets/img/..."),
+   còn trang prerender nằm ở độ sâu 2 (san-pham/<sku>/) -> phải thêm "/"
+   để trình duyệt resolve đúng. */
+function absSrc(u) {
+  if (!u) return "";
+  if (/^(https?:|\/|data:)/.test(u)) return u;
+  return "/" + u;
+}
 function localSrc(m) {
   if (!m) return "";
-  return m.src || m.source_url || "";
+  return absSrc(m.src || m.source_url || "");
 }
 function fallbackSrc(m) {
   if (!m) return "";
-  if (m.src && m.source_url && m.src !== m.source_url) return m.source_url;
-  return m.source_url || m.src || "";
+  if (m.src && m.source_url && m.src !== m.source_url) return absSrc(m.source_url);
+  return absSrc(m.source_url || m.src || "");
 }
 function imgHTML(m, alt, extra) {
   if (!m) {

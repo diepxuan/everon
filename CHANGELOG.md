@@ -12,6 +12,32 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (fix sync fail + ảnh)
+
+**Nguyên nhân sync fail (3 run gần nhất):** `validate.mjs` báo 2–6 lỗi `manifest local_path khac media.src`.
+
+Gốc rễ: ảnh dùng chung cho nhiều SP (vd cặp `-NV`, cặp `-TUA`). `export-site-data.mjs` chọn `src` chuẩn theo **first-seen** (thứ tự gộp) — khi chế độ hàng đợi chỉ sync 1 danh mục, thứ tự đổi → `src` chuẩn lật sang đường dẫn khác, trong khi manifest vẫn giữ `local_path` cũ → mismatch.
+
+**Đã sửa:**
+
+- `export-site-data.mjs`: chọn `src` chuẩn **deterministic** (đường dẫn ngắn hơn trước, rồi lexicographic) — không còn phụ thuộc thứ tự gộp.
+- `images.mjs`: không ghi đè `src` cho `source_url` dùng chung (>1 media) — chỉ `export` được quyền chọn `src` chuẩn. Trước đây `images.mjs` đổi sang `.jpg` khi ffmpeg fallback, phá chuẩn hoá.
+- `app.js`: thêm `absAsset()` — ảnh luôn dùng đường dẫn tuyệt đối `/assets/img/...`. Trước đây đường dẫn tương đối bị resolve sai ở trang chi tiết prerender (`san-pham/<sku>/`), khiến ảnh local 404 và rơi về hotlink `everon.com`.
+- `prerender.mjs`: cùng fix `absSrc()` cho ảnh trong HTML tĩnh.
+
+**Kết quả:**
+
+| Chỉ số | Trước | Sau |
+|---|---|---|
+| `validate.mjs` errors | 2–6 | **0** |
+| Manifest mismatch | 6 | **0** |
+| Manifest missing | 737 | **0** |
+| SP đủ ảnh local | 189/437 | **437/437** |
+| Ảnh hotlink khi render | có | **0** |
+| Gate | 1826 | **1827 PASS / 0 FAIL** |
+
+- Ảnh đã tải: **728 ảnh mới** (~15 MB), `images.mjs` 0 lỗi 0 fallback.
+
 ## 2026-11-29 (SPA Phase 3)
 
 - **Prerender**: thêm `scripts/prerender.mjs` — sinh **437 trang chi tiết tĩnh** tại `san-pham/<sku>/index.html` để bot không chạy JS vẫn đọc được nội dung (tên, giá, bảng giá theo kích thước, chất liệu, ảnh). Vẫn hydrate bằng `app.js` khi khách mở trang.

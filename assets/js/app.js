@@ -125,10 +125,19 @@
   /* Đường dẫn ảnh hiển thị: ưu tiên ảnh tự lưu trong repo (m.src),
      chưa có thì dùng source_url. Không hardcode tên miền nguồn ở đây —
      source_url lấy từ dữ liệu, nên giao diện không chứa link ra ngoài. */
-  function localSrc(m) { return m ? (m.src || m.source_url || "") : ""; }
+  /* data/*.json lưu src tương đối từ root site ("assets/img/..."). Trang
+     chi tiết prerender nằm ở độ sâu 2 (san-pham/<sku>/) nên nếu để nguyên
+     thì trình duyệt resolve sai (-> san-pham/<sku>/assets/...). Luôn đưa về
+     đường dẫn tuyệt đối từ root để đúng ở mọi độ sâu. */
+  function absAsset(u) {
+    if (!u) return "";
+    if (/^(https?:|\/|data:)/.test(u)) return u;
+    return "/" + u;
+  }
+  function localSrc(m) { return m ? absAsset(m.src || m.source_url || "") : ""; }
   function fallbackSrc(m) {
     var s = localSrc(m);
-    return m && m.source_url && m.source_url !== s ? m.source_url : "";
+    return m && m.source_url && m.source_url !== s ? absAsset(m.source_url) : "";
   }
   /* Thẻ <img> kèm fallback: lỗi ảnh tự lưu -> đổi sang source_url 1 lần;
      lỗi cả source_url -> ẩn ảnh (không vỡ giao diện). */
