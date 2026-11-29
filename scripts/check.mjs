@@ -322,7 +322,11 @@ if (existsSync(preRoot)) {
   const missing = details.filter((sku) => !existsSync(join(preRoot, "san-pham", sku, "index.html")));
   check("P3: prerender đủ 437 trang chi tiết", details.length === 437 && missing.length === 0,
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
-  check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
+  /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
+   không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
+check("P3: docs/CNAME tồn tại (custom domain everon.site)",
+  existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
+check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   check("P3: có robots.txt", existsSync(join(preRoot, "robots.txt")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
     const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");

@@ -253,6 +253,13 @@ cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
 for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
   cpSync(join(SRC, f), join(DIST, f));
 }
+/* CNAME phải nằm trong thư mục Pages phục vụ. Khi source là /docs, CNAME ở
+   root repo KHÔNG được đọc -> mất custom domain everon.site. Vì vậy chép
+   CNAME (nguồn ở root) vào docs/ mỗi lần build. */
+if (existsSync(join(root, "CNAME"))) {
+  cpSync(join(root, "CNAME"), join(DIST, "CNAME"));
+  console.log("[build] đã chép CNAME vào docs/ (custom domain)");
+}
 
 // 2. trang chủ
 {
