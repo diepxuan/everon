@@ -62,7 +62,10 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/* Repo đã tách src/ (nguồn) và dist/ (output build). Script sync làm việc
+   trên NGUỒN: data/ và assets/ nằm trong src/. Vì vậy ROOT trỏ vào src/,
+   không phải gốc repo. */
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 const BASE = 'https://everon.com';
 const SITEMAP_URL = `${BASE}/sitemap.xml`;
 const DELAY_MS = 1500;

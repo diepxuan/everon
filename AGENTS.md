@@ -16,16 +16,18 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 
 | Ưu tiên | Vị trí | Ghi chú |
 |---------|--------|---------|
-| Chính | `index.html`, `san-pham.html` (chi tiết SP) | copy + cấu trúc section |
-| Chính | `<slug>/index.html` — 12 trang danh mục (bo-chan-ga, vo-goi, tre-em, k-bedding, phu-kien, …) | render bằng `app.js` từ `data/products.json` |
+| Chính | `src/pages/*.mjs` | nội dung từng trang, render qua `src/templates/layout.mjs` |
+| Chính | `src/templates/layout.mjs` | head + header + footer dùng chung — sửa 1 chỗ, mọi trang đổi theo |
 | Chính | 4 trang chính sách `chinh-sach-*.html` + `dieu-khoan-dich-vu.html`, `huong-dan-mua-hang.html`, `cau-hoi-thuong-gap.html`, `he-thong-cua-hang.html` | static HTML |
-| Chính | `assets/css/style.css` (token + toàn bộ style) | cache-bust `?v=7` — đổi CSS phải tăng version trên mọi trang |
-| Chính | `assets/js/app.js` (render client) | **không dùng cache-bust** — đường dẫn trần `app.js`; thuần JS, fallback ảnh 2 cấp |
+| Chính | `src/assets/css/style.css` (token + toàn bộ style) | cache-bust `?v=7` — đổi CSS phải tăng version |
+| Chính | `src/assets/js/app.js` (render client) | **không dùng cache-bust**; thuần JS, fallback ảnh 2 cấp |
 | Chính | `assets/js/router.js` + `assets/js/views.js` | router pathname → route + view templates cho route động (SPA Phase 1) |
 | Chính | `404.html` | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
 | Chính | URL sản phẩm dạng `/san-pham/<sku>/` | `productUrl()` trong app.js; URL cũ `san-pham.html?sku=` redirect 301 phía client |
 | SEO | `<link rel="canonical">` bắt buộc | 22 trang tĩnh + canonical động cho route SPA; 404 `noindex, follow` |
-| Prerender | `scripts/prerender.mjs` | Sinh 437 `san-pham/<sku>/index.html` + `sitemap.xml` + `robots.txt`; chạy trong `sync.yml` trước bước mở PR. Output là file sinh tự động — KHÔNG sửa tay |
+| Nguồn | `src/` | `templates/` (layout), `pages/` (nội dung), `assets/` (css/js/img), `data/` (JSON). Sửa nội dung ở đây |
+| Output | `docs/` | Sinh bởi `scripts/build.mjs`; **GitHub Pages phục vụ trực tiếp thư mục này**. KHÔNG sửa tay |
+| Build | `scripts/build.mjs` | src → docs: 12 danh mục + 437 SP + 8 policy + sitemap + robots |
 | Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
 | Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
 | Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |

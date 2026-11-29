@@ -1,0 +1,352 @@
+#!/usr/bin/env node
+/* everon.site — build script (src/ -> docs/).
+ *
+ * Nguồn (src/):
+ *   src/assets/          CSS, JS, ảnh (kể cả ảnh crawl về)
+ *   src/data/            products.json, categories.json, site.json, ...
+ *   src/templates/       layout dùng chung (head, header, footer)
+ *   src/pages/           nội dung từng trang (.mjs) + trang cần HTML riêng
+ *
+ * Kết quả (docs/): toàn bộ site tĩnh, GitHub Pages phục vụ từ /docs.
+ *   docs/index.html                    trang chủ
+ *   docs/<slug>/index.html             12 trang danh mục
+ *   docs/san-pham/<sku>/index.html     437 trang chi tiết (prerender)
+ *   docs/<trang>.html                  8 trang chính sách
+ *   docs/404.html                      shell SPA fallback
+ *   docs/assets/                       CSS, JS, ảnh (kể cả ảnh crawl)
+ *   docs/data/                         JSON cho client fetch
+ *   docs/sitemap.xml, docs/robots.txt
+ *
+ * Chạy: node scripts/build.mjs
+ * Không dependency ngoài. docs/ là output sinh tự động — KHÔNG sửa tay.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, cpSync, readdirSync, statSync } from "node:fs";
+import { join, dirname, resolve, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+import { pathToFileURL } from "node:url";
+
+const root = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
+const SRC = join(root, "src");
+/* Output = docs/ vì GitHub Pages legacy chỉ cho chọn root (/) hoặc /docs.
+   Dùng /docs để tách hẳn nguồn (src/) khỏi output, không trộn lẫn. */
+const DIST = join(root, "docs");
+
+const read = (p) => readFileSync(join(SRC, p), "utf8");
+const readJSON = (p) => JSON.parse(read(p));
+
+const products = readJSON("data/products.json");
+const site = readJSON("data/site.json");
+const categories = readJSON("data/categories.json").categories;
+
+const layout = await import(pathToFileURL(join(SRC, "templates/layout.mjs")).href);
+const { page, esc, POLICY_LINKS, ORIGIN } = layout;
+
+/* ---------- helpers dùng chung ---------- */
+const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+
+function isOOS(p) {
+  const vs = p.variants || [];
+  if (!vs.length) return true;
+  return vs.every((v) => v.status !== "active" || Number(v.stock || 0) <= 0);
+}
+function displayPriceOfProduct(p) {
+  const vs = (p.variants || []).filter((v) => v && v.price && v.price.amount > 0);
+  if (!vs.length) return 0;
+  return Math.min(...vs.map((v) => v.price.amount));
+}
+function coverMedia(p) {
+  const media = p.media || [];
+  return media.find((m) => m.role === "cover") || media[0] || null;
+}
+function absSrc(u) {
+  if (!u) return "";
+  if (/^(https?:|\/|data:)/.test(u)) return u;
+  return "/" + u;
+}
+function localSrc(m) { return m ? absSrc(m.src || m.source_url || "") : ""; }
+function fallbackSrc(m) {
+  if (!m) return "";
+  const s = localSrc(m);
+  if (m.src && m.source_url && absSrc(m.source_url) !== s) return absSrc(m.source_url);
+  return "";
+}
+function imgHTML(m, alt, extra) {
+  if (!m) return '<div class="card-img card-img-missing" role="img" aria-label="' + esc(alt) + '"></div>';
+  const primary = localSrc(m);
+  const fb = fallbackSrc(m);
+  return (
+    '<img src="' + esc(primary) + '"' +
+    (fb && fb !== primary ? ' data-fallback="' + esc(fb) + '"' : "") +
+    ' alt="' + esc(alt) + '"' + (extra || "") +
+    ' onerror="this.onerror=null;this.src=this.dataset.fallback||\'assets/img/placeholder.svg\';">'
+  );
+}
+const productUrl = (p) => "/san-pham/" + encodeURIComponent(p.sku) + "/";
+const zaloUrl = (phone) => "https://zalo.me/" + String(phone || "").replace(/\s/g, "");
+
+function cardHTML(p) {
+  const coverM = coverMedia(p);
+  const oos = isOOS(p) ? '<span class="badge badge-oos">Hết hàng</span>' : "";
+  const material = p.attributes && p.attributes.material
+    ? "<li><b>Chất liệu:</b> " + esc(p.attributes.material) + "</li>"
+    : '<li><b>Chất liệu:</b> <span class="missing">N/A</span></li>';
+  const colors = ((p.attributes && p.attributes.colors) || []).join(" / ");
+  const setTypes = ((p.attributes && p.attributes.set_types) || []).slice(0, 2).join(" · ");
+  const zalo = zaloUrl((site.zalo || [])[0] && site.zalo[0].phone);
+  return (
+    '<article class="card">' +
+    '<a href="' + esc(productUrl(p)) + '" aria-label="' + esc(p.name) + '">' +
+    imgHTML(coverM, p.name + " — " + p.sku, ' loading="lazy" width="600" height="600"' + (isOOS(p) ? ' class="oos-img"' : "")) +
+    "</a>" + oos +
+    '<div class="card-body">' +
+    '<h3><a href="' + esc(productUrl(p)) + '">' + esc(p.name) + "</a></h3>" +
+    '<p class="sku">Mã: ' + esc(p.sku) + "</p>" +
+    '<p class="price">' + vnd(displayPriceOfProduct(p)) + "</p>" +
+    '<ul class="attrs">' + material +
+    (colors ? "<li><b>Màu:</b> " + esc(colors) + "</li>" : "") +
+    (setTypes ? "<li><b>Kiểu bộ:</b> " + esc(setTypes) + "</li>" : "") +
+    "</ul>" +
+    '<div class="cta">' +
+    '<a class="btn btn-zalo" href="' + esc(zalo) + '" target="_blank" rel="noopener">Nhắn Zalo</a>' +
+    '<a class="btn btn-ghost" href="' + esc(productUrl(p)) + '">Xem chi tiết</a>' +
+    "</div></div></article>"
+  );
+}
+
+function showroomSection() {
+  const locs = site.locations || [];
+  const cards = locs.map((l) => `        <article class="loc-card">
+          <h3>${esc(l.name)}</h3>
+          <p><b>Địa chỉ:</b> ${esc(l.address)}</p>
+          <p><b>Giờ mở cửa:</b> ${esc(l.hours)} hằng ngày.</p>
+          <p><b>Điện thoại:</b> <a href="tel:${esc(String(l.phone).replace(/\s/g, ""))}">${esc(l.phone)}</a> · <a href="${esc(l.maps_url)}" target="_blank" rel="noopener">Xem bản đồ</a></p>${l.rating ? `
+          <p><b>Đánh giá:</b> ${String(l.rating).replace(".", ",")}★ (${l.reviews} đánh giá trên Google)</p>` : ""}
+        </article>`).join("\n");
+  return `<section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <h2 id="showroom-title">Showroom Điệp Xuân — Đồng Hới</h2>
+      <div class="loc-grid" data-locations>
+${cards}
+      </div>
+    </section>`;
+}
+
+/* ---------- trang danh mục ---------- */
+function categoryContent(cat) {
+  const items = products.filter((p) => (p.category_ids || []).includes(cat.id));
+  return `<div class="wrap">
+    <p class="breadcrumb"><a href="/">Trang chủ</a> / ${esc(cat.name)} Everon</p>
+    <h1 class="page-title">${esc(cat.name)} Everon</h1>
+    <p class="lead">Đầy đủ ${items.length} mẫu ${esc(cat.name)} Everon, giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước. Sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <p id="load-error" class="empty" style="display:none"></p>
+    <div class="filters" role="search">
+      <div><label for="filter-q">Tìm theo tên hoặc mã sản phẩm</label><input type="search" id="filter-q" placeholder="Ví dụ: EPM22064, Beech, hoa…" autocomplete="off"></div>
+      <div><label for="filter-collection">Bộ sưu tập</label><select id="filter-collection"><option value="">Tất cả bộ sưu tập</option></select></div>
+      <div id="filter-type-wrap" style="display:none"><label for="filter-type">Loại sản phẩm</label><select id="filter-type"><option value="">Tất cả</option></select></div>
+      <div><label for="filter-stock">Tình trạng</label><select id="filter-stock"><option value="">Tất cả</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select></div>
+      <div><label for="filter-sort">Sắp xếp</label><select id="filter-sort"><option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="name-asc">Tên A–Z</option></select></div>
+    </div>
+    <p class="result-count" id="result-count">Hiển thị ${items.length} / ${items.length} sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <div class="grid" id="product-grid">
+${items.map(cardHTML).join("\n")}
+    </div>
+    <div class="empty" id="empty-state" style="display:none">
+      <p><b>Không tìm thấy sản phẩm nào phù hợp.</b></p>
+      <p>Thử bỏ bớt bộ lọc hoặc tìm bằng mã sản phẩm khác. Cần tư vấn thêm, nhắn Zalo cho showroom nhé.</p>
+      <p><span data-zalo-buttons></span></p>
+    </div>
+    ${showroomSection()}
+  </div>`;
+}
+
+/* ---------- trang chi tiết ---------- */
+function variantTableHTML(p) {
+  const vs = p.variants || [];
+  if (!vs.length) return "";
+  const rows = vs.map((v) => {
+    const price = v.price && v.price.amount ? vnd(v.price.amount) : "—";
+    const stock = v.status === "active" && Number(v.stock || 0) > 0
+      ? String(v.stock) + " còn"
+      : '<span class="missing">Hết hàng</span>';
+    return `        <tr><td>${esc(v.set_type || "")}</td><td>${esc(v.size || "")}</td><td>${price}</td><td>${stock}</td></tr>`;
+  }).join("\n");
+  return `<h2>Bảng giá theo kích thước</h2>
+    <table class="variant-table">
+      <thead><tr><th>Loại bộ</th><th>Kích thước</th><th>Giá</th><th>Tình trạng</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>`;
+}
+
+function detailContent(p) {
+  const cat = categories.find((c) => (p.category_ids || []).includes(c.id));
+  const media = (p.media || []).slice();
+  const cover = coverMedia(p);
+  const price = displayPriceOfProduct(p);
+  const oos = isOOS(p);
+  const attrs = p.attributes || {};
+  const gallery = media.map((m) => imgHTML(m, p.name + " — " + p.sku, ' loading="lazy" width="600" height="600"')).join("\n");
+  const desc = p.description ? `<div class="desc">${esc(p.description)}</div>` : "";
+  const zalo = zaloUrl((site.zalo || [])[0] && site.zalo[0].phone);
+  return `<div class="wrap">
+    <p class="breadcrumb"><a href="/">Trang chủ</a> / ${cat ? `<a href="/${cat.slug}/">${esc(cat.name)}</a>` : ""} / Chi tiết sản phẩm</p>
+    <p id="load-error" class="empty" style="display:none"></p>
+    <div id="product-detail" class="detail">
+      <div class="detail-media">
+        ${cover ? imgHTML(cover, p.name + " — " + p.sku, ' width="600" height="600"') : ""}
+        <div class="gallery">${gallery}</div>
+      </div>
+      <div class="detail-info">
+        <h1>${esc(p.name)}</h1>
+        <p class="sku">Mã: ${esc(p.sku)}</p>
+        <p class="price-big">${vnd(price)}</p>
+        ${oos ? '<p class="oos-note">Sản phẩm đang hết hàng. Nhắn Zalo để được báo khi có hàng.</p>' : ""}
+        <ul class="attrs">
+          <li><b>Chất liệu:</b> ${attrs.material ? esc(attrs.material) : '<span class="missing">N/A</span>'}</li>
+          <li><b>Màu sắc:</b> ${(attrs.colors || []).length ? esc((attrs.colors || []).join(" / ")) : '<span class="missing">chưa có trên nguồn</span>'}</li>
+          <li><b>Họa tiết:</b> ${attrs.pattern_type ? esc(attrs.pattern_type) : '<span class="missing">chưa có trên nguồn</span>'}</li>
+        </ul>
+        <p><a class="btn btn-zalo" href="${esc(zalo)}" target="_blank" rel="noopener">Nhắn Zalo đặt hàng</a></p>
+        ${desc}
+        ${variantTableHTML(p)}
+      </div>
+    </div>
+    <div class="empty" id="not-found" style="display:none">
+      <p><b>Không tìm thấy sản phẩm <span data-missing-sku></span>.</b></p>
+      <p>Mã sản phẩm có thể đã thay đổi. Quay lại danh mục để chọn mẫu khác, hoặc nhắn Zalo để nhân viên kiểm tra giúp.</p>
+      <p><a class="btn btn-ghost" href="/bo-chan-ga/">Quay lại danh mục Bộ chăn ga</a></p>
+    </div>
+    ${showroomSection()}
+  </div>`;
+}
+
+/* ---------- dựng dist ---------- */
+if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST, { recursive: true });
+
+const write = (rel, content) => {
+  const p = join(DIST, rel);
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, content, "utf8");
+};
+
+// 1. assets + data (copy nguyên)
+cpSync(join(SRC, "assets"), join(DIST, "assets"), { recursive: true });
+cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
+for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
+  cpSync(join(SRC, f), join(DIST, f));
+}
+
+// 2. trang chủ
+{
+  const mod = await import(pathToFileURL(join(SRC, "pages/index.mjs")).href);
+  write("index.html", page({
+    title: mod.meta.title,
+    description: mod.meta.description,
+    canonical: ORIGIN + "/",
+    bodyPage: mod.meta.bodyPage,
+    content: (mod.hero || "") + mod.content,
+    root: "/",
+  }));
+}
+
+// 3. 12 trang danh mục
+for (const cat of categories) {
+  write(`${cat.slug}/index.html`, page({
+    title: cat.name + " Everon — " +
+      products.filter((p) => (p.category_ids || []).includes(cat.id)).length + " mẫu | Everon Điệp Xuân",
+    description: "Đầy đủ mẫu " + cat.name + " Everon chính hãng tại Đồng Hới, Quảng Bình — giá niêm yết theo hãng, nhắn Zalo đặt hàng.",
+    canonical: ORIGIN + "/" + cat.slug + "/",
+    bodyPage: "category",
+    content: categoryContent(cat),
+    root: "/",
+    extraHead: `<script>window.__CATEGORY__ = ${JSON.stringify(cat.id)};</script>\n`,
+  }));
+}
+
+// 4. 8 trang chính sách
+for (const [file] of POLICY_LINKS) {
+  const name = basename(file, ".html");
+  const modPath = join(SRC, "pages", name + ".mjs");
+  if (!existsSync(modPath)) {
+    console.warn("[build] thiếu template:", name);
+    continue;
+  }
+  const mod = await import(pathToFileURL(modPath).href);
+  write(file, page({
+    title: mod.meta.title,
+    description: mod.meta.description,
+    canonical: ORIGIN + "/" + file,
+    bodyPage: mod.meta.bodyPage || "policy",
+    content: mod.content,
+    root: "/",
+  }));
+}
+
+// 5. 437 trang chi tiết
+for (const p of products) {
+  const cat = categories.find((c) => (p.category_ids || []).includes(c.id));
+  write(`san-pham/${p.sku}/index.html`, page({
+    title: p.name + " (" + p.sku + ") | Everon Điệp Xuân",
+    description: (p.name + " " + p.sku + " — Everon chính hãng tại Đồng Hới, Quảng Bình. Giá " +
+      vnd(displayPriceOfProduct(p)) + ". Nhắn Zalo đặt hàng.").slice(0, 300),
+    canonical: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/",
+    bodyPage: "detail",
+    content: detailContent(p),
+    root: "/",
+    extraHead: `<script>window.__SKU__ = ${JSON.stringify(p.sku)};</script>\n`,
+  }));
+}
+
+// 6. 404 shell (đọc từ src/pages/404.html, đã viết sẵn)
+if (existsSync(join(SRC, "pages/404.html"))) {
+  write("404.html", readFileSync(join(SRC, "pages/404.html"), "utf8"));
+}
+
+// 7. san-pham.html cũ (URL legacy) — render qua template
+{
+  const mod = await import(pathToFileURL(join(SRC, "pages/san-pham.mjs")).href);
+  write("san-pham.html", page({
+    title: mod.meta.title,
+    description: mod.meta.description,
+    canonical: ORIGIN + "/san-pham/",
+    bodyPage: "detail",
+    content: mod.content,
+    root: "/",
+  }));
+}
+
+// 8. sitemap + robots
+{
+  const urls = [
+    ORIGIN + "/",
+    ...categories.map((c) => ORIGIN + "/" + c.slug + "/"),
+    ...products.map((p) => ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/"),
+    ...POLICY_LINKS.map(([h]) => ORIGIN + "/" + h),
+  ];
+  const today = new Date().toISOString().slice(0, 10);
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+  write("robots.txt", `User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: ${ORIGIN}/sitemap.xml
+`);
+}
+
+/* ---------- tổng kết ---------- */
+function count(dir) {
+  let n = 0;
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) n += count(p);
+    else n++;
+  }
+  return n;
+}
+console.log(`Build xong: ${count(join(DIST, "san-pham"))} file trong san-pham/, tổng ${count(DIST)} file trong docs/`);
+console.log(`  ${categories.length} trang danh mục, ${products.length} trang chi tiết, ${POLICY_LINKS.length} trang chính sách`);

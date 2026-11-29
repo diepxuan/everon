@@ -1,0 +1,12 @@
+/* Trang: he-thong-cua-hang
+ * Nội dung tách từ HTML cũ, render qua src/templates/layout.mjs.
+ * Sửa header/footer: src/templates/layout.mjs (KHÔNG sửa file này).
+ */
+export const meta = {
+  title: "Hệ thống cửa hàng | Everon Điệp Xuân",
+  description: "Hệ thống cửa hàng Điệp Xuân: 2 showroom tại Đồng Hới — 241 Trần Hưng Đạo và MG15 Shophouse Vincom, Lâm Úy; mở cửa 7 giờ 30 đến 21 giờ hằng ngày.",
+  bodyPage: "policy",
+  categoryId: null,
+};
+
+export const content = "  <div class=\"wrap\">\n    <p class=\"breadcrumb\"><a href=\"index.html\">Trang chủ</a> / Hệ thống cửa hàng</p>\n    <h1 class=\"page-title\">Hệ thống cửa hàng</h1>\n    <p class=\"lead\">Điệp Xuân có 2 showroom tại thành phố Đồng Hới, Quảng Bình — đều mở cửa 7 giờ 30 đến 21 giờ hằng ngày.</p>\n    <div class=\"policy\">\n\n      <div class=\"loc-grid\">\n        <article class=\"loc-card\">\n          <h3>Showroom Trần Hưng Đạo</h3>\n          <p><b>Địa chỉ:</b> 241 Trần Hưng Đạo, Đồng Hới, Quảng Bình</p>\n          <p><b>Giờ mở cửa:</b> 07:30–21:00 hằng ngày.</p>\n          <p><b>Điện thoại:</b> <a href=\"tel:0363089565\">0363 089 565</a> · <a href=\"https://www.google.com/maps/search/?api=1&query=241%20Tr%E1%BA%A7n%20H%C6%B0ng%20%C4%90%E1%BA%A1o%2C%20%C4%90%E1%BB%93ng%20H%E1%BB%9Bi%2C%20Qu%E1%BA%A3ng%20B%C3%ACnh\" target=\"_blank\" rel=\"noopener\">Xem bản đồ</a></p>\n          <p><b>Đánh giá:</b> 4,7★ (3 đánh giá trên Google)</p>\n        </article>\n        <article class=\"loc-card\">\n          <h3>Showroom Vincom — MG15</h3>\n          <p><b>Địa chỉ:</b> MG15 Shophouse Vincom, Lâm Úy, Đồng Hới, Quảng Bình</p>\n          <p><b>Giờ mở cửa:</b> 07:30–21:00 hằng ngày.</p>\n          <p><b>Điện thoại:</b> <a href=\"tel:0363089565\">0363 089 565</a> · <a href=\"https://www.google.com/maps/search/?api=1&query=MG15%20Shophouse%20Vincom%2C%20L%C3%A2m%20%C3%9Ay%2C%20%C4%90%E1%BB%93ng%20H%E1%BB%9Bi%2C%20Qu%E1%BA%A3ng%20B%C3%ACnh\" target=\"_blank\" rel=\"noopener\">Xem bản đồ</a></p>\n        </article>\n      </div>\n      <p>Khách ở Quảng Trị hoặc các tỉnh khác chưa ghé được showroom: nhắn Zalo để nhân viên tư vấn mẫu, báo giá và sắp xếp giao hàng tận nơi.</p>\n    <div class=\"support-box\">\n      <h2>Cần hỗ trợ?</h2>\n      <p>Nhắn Zalo cho showroom — nhân viên tư vấn và chốt đơn trực tiếp. Hoặc gọi showroom trong giờ mở cửa (7 giờ 30 – 21 giờ hằng ngày).</p>\n      <div class=\"cta-row\"><span data-zalo-buttons></span><a class=\"btn btn-call\" data-hotline href=\"tel:\">Gọi showroom</a></div>\n    </div>\n    </div>\n\n  </div>";

@@ -1,0 +1,19 @@
+# KHÔNG ignore docs/ — GitHub Pages phục vụ trực tiếp từ /docs.
+# docs/ là output sinh bởi scripts/build.mjs nhưng PHẢI commit để Pages deploy.
+
+# File tạm của sync (chỉ dùng trong lần chạy)
+src/data/*.full.json
+src/data/*.full.jsonl
+src/data/state-*.json
+src/data/run-stats-*.json
+src/data/discovery-*.json
+src/data/sync-diff.json
+src/data/queue-batch.json
+src/data/queue-urls-*.txt
+src/data/queue-discovery.json
+src/data/queue-removed.json
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+*.swp

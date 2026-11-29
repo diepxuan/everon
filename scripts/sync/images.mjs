@@ -31,7 +31,10 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/* Repo đã tách src/ (nguồn) và dist/ (output build). Script sync làm việc
+   trên NGUỒN: data/ và assets/ nằm trong src/. Vì vậy ROOT trỏ vào src/,
+   không phải gốc repo. */
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 const USER_AGENT =
   'everon-site-sync-images/1.0 (+https://everon.site; distributor: Cong ty TNHH Diep Xuan; contact via everon.site)';
 
