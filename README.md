@@ -25,7 +25,7 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 |---|---|
 | Site live | `https://everon.site` (HTTP 200) — GitHub Pages, build từ `main` |
 | Bộ instruction agent Bột (SOUL/USER/IDENTITY/TOOLS/AGENTS/MEMORY/HEARTBEAT/CLAUDE) | đã có |
-| Giao diện | 22 trang HTML: trang chủ, 11 trang danh mục, trang chi tiết sản phẩm, 8 trang chính sách/hướng dẫn, hệ thống cửa hàng |
+| Giao diện | 22 trang HTML: 1 trang chủ, 12 trang danh mục, 1 trang chi tiết sản phẩm, 8 trang chính sách/hướng dẫn (gồm hệ thống cửa hàng) |
 | Catalog | **437 sản phẩm** / 4.127 biến thể / 95 hết hàng / 12 danh mục — khớp nguồn 650/650 lượt gán |
 | Ảnh | 1.182 file WebP tự lưu (~29 MB); 189/437 SP đủ ảnh local, 248 SP còn fallback về `everon.com` |
 | Đồng bộ tự động | GitHub Action `sync.yml`, cron mỗi 3 giờ, hàng đợi 60 SP/chunk, mở PR để Sếp duyệt, safety gate chặn mất catalog >10% hoặc giá = 0 |
@@ -38,7 +38,7 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 |---|---|
 | Markup | HTML5 thuần, `lang="vi"`, không framework |
 | Style | CSS3 thuần + token (`--rust`, `--rust-light`, …) trong `assets/css/style.css?v=7` |
-| Script client | **Thuần JS** `assets/js/app.js?v=3` — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp (local → `source_url` → ẩn) |
+| Script client | **Thuần JS** `assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp (local → `source_url` → ẩn) |
 | Data tĩnh | `data/products.json` (437 SP), `categories.json`, `site.json`, `sku-pins.json`, `sync-state.json`, `image-manifest.json`, `crawl-queue.json` |
 | Build-time fetch | `scripts/sync/*.mjs` (Node.js) — scrape theo `lastmod` sitemap, tải ảnh WebP qua ffmpeg, validate, diff |
 | Scheduler | GitHub Action `.github/workflows/sync.yml` — cron `0 */3 * * *` (mỗi 3 giờ), chunk 60 SP |
@@ -55,7 +55,7 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 ```
 index.html                    trang chủ
 san-pham.html                 trang chi tiết sản phẩm (render bằng app.js)
-<slug>/index.html             11 trang danh mục (bo-chan-ga, vo-goi, tre-em, …)
+<slug>/index.html             12 trang danh mục (bo-chan-ga, vo-goi, tre-em, …)
 chinh-sach-*.html             4 trang chính sách
 dieu-khoan / huong-dan / faq / he-thong-cua-hang.html
 assets/css/style.css          token + toàn bộ style (v=7)

@@ -12,6 +12,12 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (tiếp)
+
+- **Bỏ cache-bust `app.js`** — toàn bộ 22 trang dùng đường dẫn trần `assets/js/app.js` (trước đó 20 trang còn `?v=2`, 2 trang `?v=3` do PR #33 chỉ bump một phần). Thêm check `check.mjs` chặn `app.js?v=` tái xuất hiện.
+- Sửa số đếm trang trong `README.md` (11 → 12 trang danh mục) và `AGENTS.md`; sửa câu tổng 22 trang cho đúng phép cộng.
+- Sửa `CLAUDE.md` §5: CNAME đã trỏ DNS, site live HTTP 200.
+
 ## 2026-11-28
 
 - **PR #35** — Sync: chia nhỏ theo file hàng đợi (chunk 60 SP, cron mỗi giờ, last chunk = discovery lại toàn nguồn).
