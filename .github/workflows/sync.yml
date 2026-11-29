@@ -5,10 +5,15 @@
 #     đầy đủ từng SP (tuần tự, kèm đủ biến thể, ngân sách 40 lần gọi biến
 #     thể giữ nguyên), ghi dấu last_crawl. Tốc độ đo được ~95 giây/SP
 #     (log run #12) nên 1 batch ~95 phút, vừa trong ~2 tiếng.
-#   - Cron MỖI GIỜ; job nào đang chạy thì job mới TỰ BỎ QUA (guard), không
-#     xếp hàng, không chạy chồng. Timeout job giữ 360 phút như cũ (để chạy
-#     tay full_scan khẩn cấp không bị cắt); chunk ~2 tiếng đạt được nhờ
-#     cỡ batch (60), không nhờ timeout.
+#   - Cron 3 TIẾNG/LẦN (0, 3, 6, 9, 12, 15, 18, 21h UTC = 7, 10, 13, 16,
+#     19, 22, 1, 4h giờ VN). Chunk ~2 tiếng nên thường xong trước tick sau.
+#     Nếu job chạy quá 3 tiếng thì job mới XẾP HÀNG chờ (concurrency của
+#     GitHub, cancel-in-progress: false) — không bỏ qua, không chạy chồng.
+#     Bỏ bước guard cũ (29/11): lệnh gh api trong guard thiếu GH_TOKEN nên
+#     lỗi exit 4, và guard mâu thuẫn với concurrency (job bị xếp hàng thì
+#     không bao giờ tới được guard). Timeout job giữ 360 phút như cũ (để
+#     chạy tay full_scan khẩn cấp không bị cắt); chunk ~2 tiếng đạt được
+#     nhờ cỡ batch (60), không nhờ timeout.
 #   - Hết file (không còn SP chưa cào) thì chạy LAST CHUNK: discovery lại
 #     toàn bộ nguồn, bổ sung SP mới vào file, ghi SP đã biến mất vào
 #     data/queue-removed.json (export áp dụng khi mở PR, qua safety gate),
@@ -27,7 +32,7 @@ name: Sync catalog from everon.com
 
 on:
   schedule:
-    - cron: "0 * * * *" # mỗi giờ
+    - cron: "0 */3 * * *" # 3 tiếng/lần
   workflow_dispatch:
     inputs:
       full_scan:
@@ -82,21 +87,8 @@ jobs:
             echo "[]" > /tmp/products-prev.json
           fi
 
-      - name: Bỏ qua nếu đang có job chạy (guard)
-        id: guard
-        run: |
-          RUNS=$(gh api "repos/${{ github.repository }}/actions/workflows/sync.yml/runs?status=in_progress&per_page=10" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')
-          if [ "$RUNS" != "0" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Đã có $RUNS job sync đang chạy — bỏ qua lần này, đợi tick cron sau."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            echo "Không có job sync nào đang chạy — tiếp tục."
-          fi
-
       - name: Xác định chế độ chạy (hàng đợi / chạy tay)
         id: mode
-        if: steps.guard.outputs.skip != 'true'
         run: |
           if [ "${{ inputs.full_scan }}" = "true" ]; then
             echo "mode=legacy" >> "$GITHUB_OUTPUT"
@@ -118,7 +110,7 @@ jobs:
 
       - name: Chọn batch từ file hàng đợi
         id: batch
-        if: steps.guard.outputs.skip != 'true' && steps.mode.outputs.mode == 'queue'
+        if: steps.mode.outputs.mode == 'queue'
         run: |
           node scripts/sync/queue.mjs select --batch-size "${{ inputs.batch_size || '60' }}" | tee /tmp/queue-select.log
           if grep -q '^LAST_CHUNK=true' /tmp/queue-select.log; then
@@ -138,7 +130,7 @@ jobs:
           "
 
       - name: Sync batch (hàng đợi)
-        if: steps.guard.outputs.skip != 'true' && steps.mode.outputs.mode == 'queue' && steps.batch.outputs.last_chunk != 'true'
+        if: steps.mode.outputs.mode == 'queue' && steps.batch.outputs.last_chunk != 'true'
         run: |
           set -u
           for CAT in ${{ steps.batch.outputs.batch_cats }}; do
@@ -148,7 +140,7 @@ jobs:
 
       - name: Last chunk — discovery + reset hàng đợi
         id: lastchunk
-        if: steps.guard.outputs.skip != 'true' && (steps.mode.outputs.mode == 'queue-last' || steps.batch.outputs.last_chunk == 'true')
+        if: steps.mode.outputs.mode == 'queue-last' || steps.batch.outputs.last_chunk == 'true'
         run: |
           node scripts/sync/scrape-full.mjs --discover-all
           node scripts/sync/queue.mjs merge-discovery
@@ -163,7 +155,7 @@ jobs:
           fi
 
       - name: Sync catalog (chế độ cũ — chạy tay)
-        if: steps.guard.outputs.skip != 'true' && steps.mode.outputs.mode == 'legacy'
+        if: steps.mode.outputs.mode == 'legacy'
         run: |
           set -u
           FULL_CATS=" ${{ steps.mode.outputs.full_cats }} "
@@ -178,7 +170,7 @@ jobs:
           done
 
       - name: Xuất dữ liệu site + cập nhật sync-state
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |
           if [ -n "${{ steps.lastchunk.outputs.removed_count }}" ] && [ "${{ steps.lastchunk.outputs.removed_count }}" != "0" ]; then
             echo "Last chunk: chỉ áp dụng danh sách xóa."
@@ -188,15 +180,17 @@ jobs:
           fi
 
       - name: Tải + chuyển ảnh sang WebP
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: node scripts/sync/images.mjs
 
       - name: Validate + safety gate
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: node scripts/sync/validate.mjs data/products.json --manifest data/image-manifest.json --prev /tmp/products-prev.json
 
       - name: Commit file hàng đợi lên main (trực tiếp)
-        if: steps.guard.outputs.skip != 'true' && (steps.mode.outputs.mode == 'queue' || steps.mode.outputs.mode == 'queue-last')
+        if: steps.mode.outputs.mode == 'queue' || steps.mode.outputs.mode == 'queue-last'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Chỉ file hàng đợi được commit thẳng (dữ liệu SP vẫn qua PR).
           # Dùng GitHub API để không phụ thuộc git history (checkout nông).
@@ -218,11 +212,11 @@ jobs:
           done
 
       - name: Diff vs trước đó
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: node scripts/sync/diff.mjs /tmp/products-prev.json data/products.json > data/sync-diff.json
 
       - name: Soạn mô tả PR
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |
           node -e "
           const fs = require('fs');
@@ -261,7 +255,7 @@ jobs:
           "
 
       - name: Dọn file trung gian (chỉ commit dữ liệu + ảnh)
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |
           # File trung gian chỉ dùng trong lần chạy, KHÔNG commit nữa.
           # Mỗi danh mục có 5 file: products-<id>.full.json(.jsonl),
@@ -280,7 +274,7 @@ jobs:
           ls -la data/
 
       - name: Mở PR để duyệt thủ công
-        if: steps.guard.outputs.skip != 'true' && steps.lastchunk.outputs.skip_pipeline != 'true'
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
         uses: peter-evans/create-pull-request@v6
         with:
           title: "Cập nhật catalog từ everon.com"
