@@ -245,13 +245,31 @@ async function main() {
     }
   }
 
+  // source_url dung chung cho >1 media (nhieu SP) — khong ghi de src
+  // o day, de export-site-data.mjs giu vai tro chon src chuan duy nhat.
+  const srcCount = new Map();
+  for (const p of products) {
+    for (const m of p.media ?? []) {
+      if (!m.source_url) continue;
+      srcCount.set(m.source_url, (srcCount.get(m.source_url) || 0) + 1);
+    }
+  }
+  const SHARED_SOURCES = new Set([...srcCount].filter(([, n]) => n > 1).map(([u]) => u));
+
   // Cap nhat src trong products.json neu co anh phai giu dinh dang goc.
+  // LUU Y: chi cap nhat khi duong dan KHONG bi chuan hoa boi export-site-data
+  // (tuc la khi src hien tai dung la duong dan cua chinh SP). Neu source_url
+  // dung chung cho nhieu SP, export da chon 1 src chuan; ghi de o day se pha
+  // chuan hoa va lam validate bao mismatch (loi chan sync 29/11/2026).
   if (srcUpdates.size > 0) {
     let changed = 0;
     for (const p of products) {
       for (const m of p.media ?? []) {
         const np = srcUpdates.get(m.source_url);
-        if (np && m.src !== np) { m.src = np; changed++; }
+        if (np && m.src !== np && !SHARED_SOURCES.has(m.source_url)) {
+          m.src = np;
+          changed++;
+        }
       }
     }
     if (changed > 0) {

@@ -294,6 +294,7 @@ if (existsSync(notFoundPath)) {
   check("404.html: lang=vi", nf.includes('lang="vi"') && nf.includes('data-page="spa"'));
 }
 check("app.js: có renderSpa + spaRoute", appJs.includes("function renderSpa") && appJs.includes("function spaRoute"));
+check("P3: app.js đưa ảnh về đường dẫn tuyệt đối (absAsset)", appJs.includes("function absAsset") && appJs.includes('return "/" + u;'));
 
 /* ---------- SPA Phase 2: URL sạch + canonical ---------- */
 check("P2: productUrl trả /san-pham/<sku>/ (URL sạch)", appJs.includes('ROOT + "san-pham/" + encodeURIComponent(p.sku) + "/"'));
@@ -304,7 +305,8 @@ check("P2: route notfound có noindex", appJs.includes("noindex, follow"));
 check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_ORIGIN__ || "https://everon.site"'));
 
 /* ---------- SPA Phase 3: prerender ---------- */
-const preRoot = join(root, ".prerender");
+/* Prerender ghi thẳng vào repo: san-pham/<sku>/index.html, sitemap.xml, robots.txt */
+const preRoot = root;
 check("P3: có scripts/prerender.mjs", existsSync(join(root, "scripts/prerender.mjs")));
 if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
@@ -335,6 +337,8 @@ if (existsSync(preRoot)) {
       /<h1>[^<]+<\/h1>/.test(html) && html.includes("variant-table") && html.includes('rel="canonical"'));
     check("P3: trang chi tiết mẫu có __SKU__ để app.js hydrate", html.includes("window.__SKU__"));
     check("P3: trang chi tiết mẫu có lang=vi", html.includes('lang="vi"'));
+    check("P3: ảnh sản phẩm dùng đường dẫn tuyệt đối (trang ở độ sâu 2)",
+      /src="\/assets\/img\/products\//.test(html) && !/src="assets\/img\/products\//.test(html));
   }
 } else {
   skip("P3: kiểm tra output prerender", "chưa chạy node scripts/prerender.mjs");
@@ -666,7 +670,10 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
   check("giá gốc: không có giá gạch ngang trong danh sách", !grid.innerHTML.includes('class="old"'));
-  check("ảnh: thẻ dùng đường dẫn tự lưu assets/img/products/", grid.innerHTML.includes('src="assets/img/products/'));
+  /* Ảnh tự lưu luôn được đưa về đường dẫn tuyệt đối từ root (/assets/...)
+     để đúng ở mọi độ sâu trang (sửa 29/11/2026 — trang chi tiết prerender
+     nằm ở san-pham/<sku>/ nên đường dẫn tương đối bị resolve sai). */
+  check("ảnh: thẻ dùng đường dẫn tự lưu /assets/img/products/", grid.innerHTML.includes('src="/assets/img/products/'));
   check("ảnh: thẻ có data-fallback về nguồn", grid.innerHTML.includes('data-fallback="https://everon.com/'));
   check("menu: categoryUrl('dem') trả ../dem/ (trang danh mục)", sandbox.window.EveronUI.categoryUrl("dem") === "../dem/");
   check("danh mục: Bộ chăn ga không có ô lọc loại (không có mattress_type/sub_type lọc được)", byId["filter-type"].children.length === 0 && byId["filter-type-wrap"].style.display !== "");
@@ -802,7 +809,7 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("chi tiết: có bảng giá 9 biến thể", (box.innerHTML.match(/<tr class="/g) || []).length === 9);
   check("chi tiết: mô tả đã cắt phần rác", !box.innerHTML.includes("Chính sách giao hàng"));
   check("chi tiết: có nút Nhắn Zalo kèm mã SP", box.innerHTML.includes("zalo.me") && box.innerHTML.includes("EPM22064"));
-  check("chi tiết: ảnh chính dùng đường dẫn tự lưu, có fallback", box.innerHTML.includes('src="assets/img/products/') && box.innerHTML.includes('data-fallback="https://everon.com/'));
+  check("chi tiết: ảnh chính dùng đường dẫn tự lưu, có fallback", box.innerHTML.includes('src="/assets/img/products/') && box.innerHTML.includes('data-fallback="https://everon.com/'));
   {
     const ui = sandbox.window.EveronUI;
     const fakeImg = doc.createElement("img");

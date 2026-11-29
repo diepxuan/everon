@@ -167,13 +167,31 @@ console.log(`[export] Trung SKU gop UNION: ${unionStats.collisions} SKU trung, +
 // manifest chi co 1 entry, validate het loi. Neu thu tu gop doi o lan
 // chay sau, src chuan co the doi theo — anh se tai lai 1 lan ve thu
 // muc moi, file cu thua lai tren dia (khong anh huong validate).
-const canonicalSrc = new Map(); // source_url -> src chuan (first-seen)
+// Quy tac chon src chuan PHAI on dinh giua cac lan chay: truoc day lay
+// "first-seen" theo thu tu gop, nen khi chi sync 1 danh muc (che do hang
+// doi) thu tu doi -> src chuan lat sang duong dan khac, trong khi manifest
+// van giu local_path cu (anh da tai truoc do) -> validate bao mismatch
+// (loi chan sync 29/11/2026, 6 media cua cac cap SP dung chung anh).
+// Nay chon theo thu tu xac dinh, khong phu thuoc thu tu gop:
+//   1. duong dan ngan hon (thu muc goc cua SP chinh, vd epm25028 < epm25028-tua)
+//   2. neu bang do dai thi so sanh chuoi (lexicographic) de on dinh.
+const canonicalSrc = new Map(); // source_url -> src chuan (deterministic)
+function betterCanon(a, b) {
+  if (!a) return b;
+  if (a.length !== b.length) return a.length < b.length ? a : b;
+  return a < b ? a : b;
+}
+for (const p of products) {
+  for (const m of (p.media ?? [])) {
+    if (!m.source_url || !m.src) continue;
+    canonicalSrc.set(m.source_url, betterCanon(canonicalSrc.get(m.source_url), m.src));
+  }
+}
 let rewrittenSrc = 0;
 for (const p of products) {
   for (const m of (p.media ?? [])) {
     if (!m.source_url || !m.src) continue;
-    let canon = canonicalSrc.get(m.source_url);
-    if (!canon) { canon = m.src; canonicalSrc.set(m.source_url, canon); }
+    const canon = canonicalSrc.get(m.source_url);
     if (m.src !== canon) { m.src = canon; rewrittenSrc++; }
   }
 }

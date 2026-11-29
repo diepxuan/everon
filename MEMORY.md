@@ -111,8 +111,9 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 
 ### Ưu tiên cao (P1)
 
-- [ ] **Pipeline sync đang lỗi:** 4 failure + 3 cancelled trong 10 run gần nhất; `sync-state.last_run_at` đứng từ 2026-11-26T07:40Z (~3,3 ngày). PR #36 đã bỏ guard + đổi cron 3h (merge 03:16Z) nhưng **chưa có run nào chạy theo cron mới để kiểm chứng**. Tick kế tiếp 06:00Z (13:00 VN 29/11). Cần theo dõi; nếu vẫn fail → đọc log sửa tiếp.
-- [ ] **248/437 SP thiếu ảnh local (57%)** — đang fallback hotlink `everon.com`. Có `source_url` nên UI không vỡ, nhưng phụ thuộc nguồn ngoài + chậm. Cần để Action tự tải dần theo hàng đợi, hoặc chạy `workflow_dispatch` đẩy nốt.
+- [x] **Pipeline sync đã sửa (29/11):** nguyên nhân là `export-site-data.mjs` chọn `src` chuẩn theo first-seen → lật khi sync từng danh mục, gây mismatch với manifest. Đã đổi sang chọn deterministic + `images.mjs` không ghi đè `src` của ảnh dùng chung. `validate.mjs` giờ 0 error.
+- [ ] ~~**Pipeline sync đang lỗi:**~~ 4 failure + 3 cancelled trong 10 run gần nhất; `sync-state.last_run_at` đứng từ 2026-11-26T07:40Z (~3,3 ngày). PR #36 đã bỏ guard + đổi cron 3h (merge 03:16Z) nhưng **chưa có run nào chạy theo cron mới để kiểm chứng**. Tick kế tiếp 06:00Z (13:00 VN 29/11). Cần theo dõi; nếu vẫn fail → đọc log sửa tiếp.
+- [x] **437/437 SP đã có ảnh local (29/11)** — `images.mjs` chạy 0 lỗi, tải 728 ảnh mới. Đồng thời sửa `app.js` dùng đường dẫn tuyệt đối `/assets/img/...` (trước đó trang chi tiết resolve sai → rơi về hotlink).
 - [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi được bước nào sau khi đổi cơ chế. Cần 1 run thành công đầu tiên để xác nhận.
 
 ### Ưu tiên trung (P2)
