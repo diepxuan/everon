@@ -16,12 +16,18 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 
 | Ưu tiên | Vị trí | Ghi chú |
 |---------|--------|---------|
-| Chính | `index.html` + các trang HTML trong root hoặc `pages/` | copy + cấu trúc section |
-| Chính | `assets/css/main.css` (token màu/typography, responsive) | khi có file thật |
-| Hạn chế | Logo Everon, favicon, ảnh sản phẩm trong `assets/img/` | chỉ thay khi Sếp duyệt bộ asset mới từ `everon.com` |
+| Chính | `index.html`, `san-pham.html` (chi tiết SP) | copy + cấu trúc section |
+| Chính | `<slug>/index.html` — 11 trang danh mục (bo-chan-ga, vo-goi, tre-em, k-bedding, phu-kien, …) | render bằng `app.js` từ `data/products.json` |
+| Chính | 4 trang chính sách `chinh-sach-*.html` + `dieu-khoan-dich-vu.html`, `huong-dan-mua-hang.html`, `cau-hoi-thuong-gap.html`, `he-thong-cua-hang.html` | static HTML |
+| Chính | `assets/css/style.css` (token + toàn bộ style) | cache-bust `?v=7` — đổi CSS phải tăng version trên mọi trang |
+| Chính | `assets/js/app.js` (render client) | cache-bust `?v=3`; thuần JS, fallback ảnh 2 cấp |
+| Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
+| Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
+| Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |
+| Hạn chế | Logo `assets/img/logo-diep-xuan.svg`, favicon, ảnh sản phẩm trong `assets/img/` | chỉ thay khi Sếp duyệt bộ asset mới |
 | Hạn chế | `LICENSE`, `CNAME`, `README.md` (mục Brand/License) | chỉ Sếp đổi |
-| Hạn chế | Thông tin pháp nhân trong `README.md` và `MEMORY.md` §0 | đối chiếu công bố trên `everon.com` và chỉ thị của Sếp |
-| Tài liệu | `README.md`, `CHANGELOG.md`, `MEMORY.md` | cập nhật khi cấu trúc/cơ chế/thông tin pháp nhân đổi |
+| Hạn chế | Thông tin pháp nhân trong `README.md`, `data/site.json`, `MEMORY.md` §0 | đối chiếu công bố trên `everon.com` và chỉ thị của Sếp |
+| Tài liệu | `README.md`, `CHANGELOG.md`, `MEMORY.md`, `scripts/sync/README.md` | cập nhật khi cấu trúc/cơ chế/thông tin pháp nhân đổi |
 
 ### Quy tắc biên tập nội dung
 
@@ -29,8 +35,10 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 - Số liệu sản phẩm (tên, mã SKU, giá, mô tả, danh mục, BST, hình ảnh) phải khớp `everon.com`; trước khi đổi, fetch lại trang nguồn và xác nhận với Sếp khi có sai lệch.
 - Thông tin pháp nhân (Công ty TNHH Điệp Xuân, Công ty Cổ phần Everpia) chỉ Sếp xác nhận khi đổi. Em không tự sửa, không suy luận quan hệ ngoài phạm vi Sếp đã xác nhận (hiện tại: Điệp Xuân là nhà phân phối tại Quảng Bình, Quảng Trị).
 - Khu vực phục vụ ghi rõ **Quảng Bình, Quảng Trị** khi site đề cập phạm vi khách hàng. Không tự mở rộng sang tỉnh khác khi chưa được Sếp duyệt.
-- Không thêm framework, build step, hay dependencies runtime khi chưa có yêu cầu rõ.
+- Không thêm framework, build step runtime, hay dependencies runtime khi chưa có yêu cầu rõ. Build-time script sync (Node.js) được phép có dependency riêng.
+- **Client JS KHÔNG gọi trực tiếp `everon.com`**: CORS chặn, CSP `frame-ancestors 'self'` chặn iframe, không có public JSON API. Dùng build-time fetch qua `scripts/sync/` + GitHub Action.
 - Token CSS là nguồn sự thật — KHÔNG hardcode giá trị ngoài token ở view mới.
+- **Trước mỗi commit chạy `node scripts/check.mjs` — phải 0 FAIL.** Sửa logo/version/markup mà gate đỏ thì sửa gate cùng PR.
 
 ---
 
@@ -74,7 +82,7 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 
 - `README.md` — mô tả dự án, license, liên kết.
 - `MEMORY.md` — long-term memory, quy tắc cố định, nhật ký.
-- `CHANGELOG.md` — **chưa tạo**, bổ sung khi có release đầu tiên.
+- `CHANGELOG.md` — nhật ký release, tạo 2026-11-29.
 - `LICENSE` — MIT, copyright 2026 DXVN.
 - `SOUL.md`, `USER.md`, `IDENTITY.md`, `TOOLS.md`, `AGENTS.md`, `HEARTBEAT.md`, `CLAUDE.md` — bộ instruction Bột.
 
