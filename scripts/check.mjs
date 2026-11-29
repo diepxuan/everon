@@ -14,6 +14,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { pathToFileURL } from "node:url";
 
 const root = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 let failures = 0;
@@ -82,7 +83,10 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
-  const prefix = rel.includes("/") ? "../" : "";
+  /* 404.html là shell SPA: route tuyệt đối từ gốc domain ("/"), không
+     dùng đường dẫn tương đối như 22 trang tĩnh. */
+  const isShell = rel === "404.html";
+  const prefix = isShell ? "/" : rel.includes("/") ? "../" : "";
   const isCat = CAT_SLUGS.some((s) => rel === s + "/index.html");
   check("menu: có nút hamburger + nav#main-nav: " + rel, src.includes('id="nav-toggle"') && src.includes('id="main-nav"'));
   check("menu: có mục Sản phẩm và Bộ sưu tập: " + rel, src.includes('id="nav-san-pham"') && src.includes('id="nav-bo-suu-tap"'));
@@ -95,8 +99,10 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
      chung chung). Logo vẫn là link về trang chủ. */
   const navBlock = (src.match(/<nav class="main-nav"[\s\S]*?<\/nav>/) || [""])[0];
   check("header gọn: nav không còn Trang chủ/Liên hệ/Showroom: " + rel, !navBlock.includes(">Trang chủ<") && !navBlock.includes(">Liên hệ<") && !navBlock.includes('href="#showroom"') && !navBlock.includes(">Showroom<"));
-  check("header gọn: logo vẫn link về trang chủ: " + rel, src.includes('class="brand" href="' + prefix + 'index.html"'));
-  check("header gọn: header có ô tìm kiếm (?q=): " + rel, src.includes('class="header-search"') && src.includes('name="q"') && src.includes('action="' + (isCat ? "./" : "bo-chan-ga/") + '"'));
+  check("header gọn: logo vẫn link về trang chủ: " + rel, isShell
+    ? src.includes('class="brand" href="/"')
+    : src.includes('class="brand" href="' + prefix + 'index.html"'));
+  check("header gọn: header có ô tìm kiếm (?q=): " + rel, src.includes('class="header-search"') && src.includes('name="q"') && src.includes('action="' + (isShell ? "/bo-chan-ga/" : isCat ? "./" : "bo-chan-ga/") + '"'));
   if (isCat) {
     check("danh mục: trang không còn class active tĩnh: " + rel, !/class="active">/.test(src));
   }
@@ -156,7 +162,10 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   check("HTML có cả 2 địa chỉ showroom: " + rel, src.includes("241 Trần Hưng Đạo") && src.includes("MG15 Shophouse Vincom"));
-  check("HTML có giờ cả 2 showroom (07:30–21:00): " + rel, (src.match(/07:30–21:00/g) || []).length === 2);
+  /* Shell SPA dựng showroom bằng JS từ site.json -> chỉ kiểm tra 22 trang tĩnh. */
+  if (rel !== "404.html") {
+    check("HTML có giờ cả 2 showroom (07:30–21:00): " + rel, (src.match(/07:30–21:00/g) || []).length === 2);
+  }
   check("HTML footer ghi cả 2 showroom: " + rel, src.includes("241 Trần Hưng Đạo · MG15 Shophouse Vincom"));
 }
 check("CSS có lưới 2 địa điểm", css.includes(".loc-grid") && css.includes(".loc-card"));
@@ -176,7 +185,7 @@ check("B: drawer hiện đủ cụm logo (chip Đ + EVERON/ĐIỆP XUÂN, không
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
-  const pfx = rel.includes("/") ? "../" : "";
+  const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
   check("logo header: lockup chip Đ + EVERON/ĐIỆP XUÂN xếp chồng: " + rel, src.includes('<span class="brand-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="34"'));
   check("logo drawer: đầu drawer chip Đ + EVERON/ĐIỆP XUÂN: " + rel, src.includes('<span class="drawer-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="30"'));
   check("logo header: không còn brand-logo-dx / wordmark Everon trong header+drawer (footer-logo-dx giữ nguyên): " + rel, !src.includes("brand-logo-dx") && !src.includes("logo-everon-trang.png") && src.includes('class="footer-logo-dx"'));
@@ -208,10 +217,79 @@ if (existsSync(join(root, "huong-dan-mua-hang.html"))) {
   skip("chính sách: trang hướng dẫn mua hàng viết theo luồng Zalo", "không có trong gói UI (có trên main)");
 }
 const appJs = readFileSync(join(root, "assets/js/app.js"), "utf8");
+
+/* ---------- SPA shell (Phase 1: router + views + 404 fallback) ---------- */
+const routerPath = join(root, "assets/js/router.js");
+const viewsPath = join(root, "assets/js/views.js");
+const notFoundPath = join(root, "404.html");
+check("SPA: có assets/js/router.js", existsSync(routerPath));
+check("SPA: có assets/js/views.js", existsSync(viewsPath));
+check("SPA: có 404.html fallback cho GitHub Pages", existsSync(notFoundPath));
+if (existsSync(routerPath)) {
+  const R = await import(pathToFileURL(routerPath).href).then((m) => m.default || m);
+  const cats = CAT_SLUGS;
+  const rHome = R.resolve("/", "", "/", cats);
+  check("router: / -> home", rHome && rHome.name === "home");
+  check("router: /<slug>/ -> category đúng slug", (() => {
+    const r = R.resolve("/goi/", "", "/", cats);
+    return r && r.name === "category" && r.slug === "goi";
+  })());
+  check("router: /<slug>/?collection=x giữ query", (() => {
+    const r = R.resolve("/dem/", "?collection=everon-2027", "/", cats);
+    return r && r.name === "category" && r.query.collection === "everon-2027";
+  })());
+  check("router: /san-pham/<sku>/ -> detail", (() => {
+    const r = R.resolve("/san-pham/EPM25028/", "", "/", cats);
+    return r && r.name === "detail" && r.sku === "EPM25028";
+  })());
+  check("router: URL cũ /san-pham.html?sku= -> detail legacy", (() => {
+    const r = R.resolve("/san-pham.html", "?sku=EPM25028", "/", cats);
+    return r && r.name === "detail" && r.sku === "EPM25028" && r.legacy === true;
+  })());
+  check("router: /<trang>.html (URL cũ) -> page legacy", (() => {
+    const r = R.resolve("/chinh-sach-doi-tra.html", "", "/", cats);
+    return r && r.name === "page" && r.slug === "chinh-sach-doi-tra" && r.legacy === true;
+  })());
+  check("router: slug lạ -> notfound", (() => {
+    const r = R.resolve("/khong-ton-tai/", "", "/", cats);
+    return r && r.name === "notfound";
+  })());
+  check("router: strip base khi chạy dưới subpath", (() => {
+    const r = R.resolve("/everon/goi/", "", "/everon", cats);
+    return r && r.name === "category" && r.slug === "goi";
+  })());
+  check("router: toUrl detail dạng sạch /san-pham/<sku>/", R.toUrl({ name: "detail", sku: "EPM25028" }, "/") === "/san-pham/EPM25028/");
+  check("router: toUrl category /<slug>/", R.toUrl({ name: "category", slug: "goi" }, "/") === "/goi/");
+  check("router: STATIC_PAGES đủ 8 trang", Array.isArray(R.STATIC_PAGES) && R.STATIC_PAGES.length === 8);
+}
+if (existsSync(viewsPath)) {
+  const V = await import(pathToFileURL(viewsPath).href).then((m) => m.default || m);
+  const catView = V.categoryView("goi", { name: "Gối", slug: "goi", product_count_on_source: 14 });
+  check("views: categoryView có filter-q + product-grid + result-count",
+    catView.includes('id="filter-q"') && catView.includes('id="product-grid"') && catView.includes('id="result-count"'));
+  check("views: categoryView có filter-type-wrap (bộ lọc loại)", catView.includes('id="filter-type-wrap"'));
+  const detView = V.detailView();
+  check("views: detailView có product-detail + not-found",
+    detView.includes('id="product-detail"') && detView.includes('id="not-found"'));
+  check("views: notFoundView có thông báo không tìm thấy", V.notFoundView("/xyz/").includes("Không tìm thấy trang"));
+}
+if (existsSync(notFoundPath)) {
+  const nf = readFileSync(notFoundPath, "utf8");
+  check("404.html: bật chế độ SPA", nf.includes("window.__EVERON_SPA__ = true"));
+  check("404.html: có main#app", nf.includes('<main id="app">'));
+  check("404.html: nạp router + views + app.js", nf.includes("/assets/js/router.js") && nf.includes("/assets/js/views.js") && nf.includes("/assets/js/app.js"));
+  check("404.html: lang=vi", nf.includes('lang="vi"') && nf.includes('data-page="spa"'));
+}
+check("app.js: có renderSpa + spaRoute", appJs.includes("function renderSpa") && appJs.includes("function spaRoute"));
+check("app.js: initDetail đọc window.__SKU__ (SPA) và vẫn đọc ?sku= (cũ)", appJs.includes("window.__SKU__") && appJs.includes('params.get("sku")'));
+check("index.html: main có id=app (dùng chung shell)", (() => {
+  const s = readFileSync(join(root, "index.html"), "utf8");
+  return s.includes('<main id="app">') || s.includes("<main id='app'>");
+})());
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
-  const pfx = rel.includes("/") ? "../" : "";
+  const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
   check("D: footer có GPDKKD + địa chỉ xưởng (dòng cuối footer): " + rel, src.includes("GPDKKD 3100349022") && src.includes("Địa chỉ: Khu làng nghề Thuận Đức, Đồng Hới, Quảng Trị"));
   check("D: footer có đủ 8 link chính sách + cửa hàng: " + rel, POLICY_PAGES.every((p) => src.includes('href="' + pfx + p + '"')));
 /* Footer mới (gói 26/11/2026): 2 dòng cuối + bỏ dòng Zalo bán hàng. */

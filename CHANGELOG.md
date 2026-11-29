@@ -12,6 +12,16 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (SPA Phase 1)
+
+- **Router SPA**: thêm `assets/js/router.js` — resolve `pathname` → route (home / category / detail / page / notfound), hỗ trợ cả URL cũ (`san-pham.html?sku=`, `<trang>.html`) và chạy dưới subpath. Không framework.
+- **View templates**: thêm `assets/js/views.js` — sinh markup trang danh mục/chi tiết/404 giống hệt trang tĩnh, để tái dùng `initCategory`/`initDetail`.
+- **Shell SPA**: thêm `404.html` — GitHub Pages fallback cho deep link (`/<slug>/`, `/san-pham/<sku>/`), nạp router + views + app.js.
+- `app.js`: thêm `spaRoute()` + `renderSpa()`, giữ nguyên đường chạy cũ cho 22 trang tĩnh; `initDetail` đọc `window.__SKU__` (SPA) hoặc `?sku=` (cũ); 404 khi SKU không tồn tại có `<title>` riêng.
+- `index.html`: `<main id="app">` để shell và trang chủ tĩnh dùng chung.
+- `scripts/check.mjs`: +44 check (router unit test 11, views 4, 404 shell 4, app.js SPA 2, …) và cho phép `404.html` dùng đường dẫn tuyệt đối. Tổng: 862 → **911**.
+- **Phase 1 chưa xoá trang tĩnh nào** — 22 trang cũ vẫn là đường chính, SPA là fallback cho deep link.
+
 ## 2026-11-29 (tiếp)
 
 - **Bỏ cache-bust `app.js`** — toàn bộ 22 trang dùng đường dẫn trần `assets/js/app.js` (trước đó 20 trang còn `?v=2`, 2 trang `?v=3` do PR #33 chỉ bump một phần). Thêm check `check.mjs` chặn `app.js?v=` tái xuất hiện.

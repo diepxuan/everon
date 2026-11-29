@@ -38,7 +38,10 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 |---|---|
 | Markup | HTML5 thuần, `lang="vi"`, không framework |
 | Style | CSS3 thuần + token (`--rust`, `--rust-light`, …) trong `assets/css/style.css?v=7` |
-| Script client | **Thuần JS** `assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp (local → `source_url` → ẩn) |
+| Script client | **Thuần JS** `assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp |
+| Router SPA | `assets/js/router.js` — resolve pathname → route (home/category/detail/page/notfound), không framework |
+| View templates | `assets/js/views.js` — sinh markup cho route động, tái dùng `initCategory`/`initDetail` |
+| Shell SPA | `404.html` — GitHub Pages fallback, nạp router + views + app.js |
 | Data tĩnh | `data/products.json` (437 SP), `categories.json`, `site.json`, `sku-pins.json`, `sync-state.json`, `image-manifest.json`, `crawl-queue.json` |
 | Build-time fetch | `scripts/sync/*.mjs` (Node.js) — scrape theo `lastmod` sitemap, tải ảnh WebP qua ffmpeg, validate, diff |
 | Scheduler | GitHub Action `.github/workflows/sync.yml` — cron `0 */3 * * *` (mỗi 3 giờ), chunk 60 SP |
@@ -59,7 +62,10 @@ san-pham.html                 trang chi tiết sản phẩm (render bằng app.j
 chinh-sach-*.html             4 trang chính sách
 dieu-khoan / huong-dan / faq / he-thong-cua-hang.html
 assets/css/style.css          token + toàn bộ style (v=7)
-assets/js/app.js              render trang chủ/danh mục/chi tiết (v=3)
+assets/js/app.js              render trang chủ/danh mục/chi tiết
+assets/js/router.js           router pathname -> route (Phase 1 SPA)
+assets/js/views.js            view templates cho route động (Phase 1 SPA)
+404.html                      shell SPA + fallback GitHub Pages
 assets/img/                   logo, favicon, 1.182 ảnh WebP sản phẩm
 data/                         products.json + 6 file trạng thái sync
 scripts/check.mjs             verification gate (840 kiểm tra)
