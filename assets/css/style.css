@@ -602,6 +602,20 @@ main { padding: 8px 0 40px; }
   /* Nút Gọi showroom đã ẩn từ 480px, ẩn luôn tới 720px cho vừa nút
      hamburger; số điện thoại vẫn có trong thẻ showroom + cuối drawer. */
   .header-call { display: none; }
+  /* Trang chi tiết: .detail là grid 1 cột; grid item mặc định có
+     min-width: auto nên không thu nhỏ dưới min-content của nội dung.
+     Hàng ảnh nhỏ (.thumbs, 8 nút nowrap) có min-content ~520px nên
+     kéo .gallery (và cả track 1fr) rộng tới 546px, làm viewport mobile
+     nở ra 562px, ảnh chính và nút Zalo thứ 2 bị cắt mất bên phải.
+     min-width: 0 cho phép item thu nhỏ; .thumbs cuộn ngang trong
+     khung gallery như thiết kế (đã có overflow-x: auto). */
+  .detail > * { min-width: 0; }
+  /* Nút liên hệ nổi nhỏ lại trên mobile (60px → 52px) cho đỡ che
+     nội dung; footer thêm đệm dưới để chữ cuối trang cuộn lên
+     khỏi nút khi kéo tới đáy. */
+  .contact-fab-btn { width: 52px; height: 52px; }
+  .contact-fab-btn svg { width: 24px; height: 24px; }
+  .site-footer { padding-bottom: 84px; }
   /* Drawer trượt từ phải (kiểu Facebook): nav thành panel fixed neo
      mép phải, mặc định trượt ra ngoài màn hình, mở bằng transform. */
   .main-nav {
@@ -729,8 +743,9 @@ main { padding: 8px 0 40px; }
 
 /* ---------- Mobile nhỏ ---------- */
 @media (max-width: 480px) {
-  .hero { padding: 26px 0 30px; }
-  .hero h1 { font-size: 25px; }
+  .hero { padding: 22px 0 24px; }
+  .hero h1 { font-size: 24px; }
+  .hero p { font-size: 15px; }
   .hero-stats b { font-size: 20px; }
   /* 3 chỉ số vừa 1 hàng ở màn 360px: 3 x 96 + 2 x 14 = 316 <= 328. */
   .hero-stats { gap: 14px; }
@@ -741,6 +756,9 @@ main { padding: 8px 0 40px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
   .card-body { padding: 10px 12px 12px; }
   .card-body h3 { font-size: 15.5px; }
+  /* Thẻ gọn hơn: 3 dòng thông số nhỏ lại, chữ vừa, không chiếm chỗ. */
+  .attrs { font-size: 13px; margin: 2px 0; }
+  .attrs li { margin: 1px 0; }
   .price { font-size: 17px; }
   .price .old { display: block; margin-left: 0; }
   /* Thẻ 2 cột hẹp (~158px): 2 nút cạnh nhau bị bóp, chữ gãy 2-3 dòng.
@@ -757,7 +775,7 @@ main { padding: 8px 0 40px; }
   .opt { padding: 10px 12px; }
   /* Bảng thông số / bảng giá: thu nhỏ để vừa màn 360px, không tràn ngang. */
   .price-table, .spec { font-size: 13.5px; }
-  .spec th { width: 100px; }
+  .spec th { width: 100px; white-space: nowrap; }
   .price-table th, .price-table td { padding: 6px; }
 }
 
