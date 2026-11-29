@@ -12,6 +12,15 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (SPA Phase 3)
+
+- **Prerender**: thêm `scripts/prerender.mjs` — sinh **437 trang chi tiết tĩnh** tại `san-pham/<sku>/index.html` để bot không chạy JS vẫn đọc được nội dung (tên, giá, bảng giá theo kích thước, chất liệu, ảnh). Vẫn hydrate bằng `app.js` khi khách mở trang.
+- **sitemap.xml**: 458 URL (1 trang chủ + 12 danh mục + 437 sản phẩm + 8 trang chính sách) — sinh tự động, `lastmod` theo ngày chạy.
+- **robots.txt**: allow toàn bộ, `Disallow: /404.html`, trỏ `Sitemap`.
+- **Workflow**: thêm bước `Prerender trang chi tiết` vào `sync.yml` (chạy trước bước dọn file + mở PR).
+- `scripts/check.mjs`: +13 check cho prerender/sitemap/robots; loại trang prerender khỏi vòng check markup 22 trang tĩnh (chúng là output sinh tự động, không phải trang viết tay). Tổng: 939 → **1814** (tăng do đếm thêm file).
+- **Không đổi URL, không xoá trang nào** — 12 trang danh mục và 8 trang policy vẫn là HTML tĩnh viết tay.
+
 ## 2026-11-29 (SPA Phase 2)
 
 - **URL sản phẩm dạng sạch**: `productUrl()` trả `/san-pham/<sku>/` thay cho `san-pham.html?sku=`. Link trong card/tên/nút chi tiết đều dùng URL sạch.
