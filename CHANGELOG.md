@@ -12,6 +12,15 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (SPA Phase 2)
+
+- **URL sản phẩm dạng sạch**: `productUrl()` trả `/san-pham/<sku>/` thay cho `san-pham.html?sku=`. Link trong card/tên/nút chi tiết đều dùng URL sạch.
+- **Redirect 301 phía client**: truy cập `san-pham.html?sku=X` (URL cũ) tự chuyển sang `/san-pham/X/` bằng `location.replace` (không thêm history entry).
+- **SEO canonical**: thêm `<link rel="canonical">` cho 22 trang tĩnh (đúng URL tuyệt đối `https://everon.site/...`), canonical động theo route cho SPA, `noindex, follow` cho trang 404.
+- **Meta động**: `setMeta()` cập nhật canonical + `meta description` + `og:url` theo route danh mục/chi tiết.
+- `scripts/check.mjs`: +28 check mới (productUrl sạch, redirect legacy, canonical từng trang, noindex); check "link ngoài" cho phép canonical của chính site. Tổng: 911 → **939**.
+- **Chưa xoá trang tĩnh nào** — Phase 4 mới xoá.
+
 ## 2026-11-29 (SPA Phase 1)
 
 - **Router SPA**: thêm `assets/js/router.js` — resolve `pathname` → route (home / category / detail / page / notfound), hỗ trợ cả URL cũ (`san-pham.html?sku=`, `<trang>.html`) và chạy dưới subpath. Không framework.

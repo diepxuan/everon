@@ -40,6 +40,8 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 | Style | CSS3 thuần + token (`--rust`, `--rust-light`, …) trong `assets/css/style.css?v=7` |
 | Script client | **Thuần JS** `assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp |
 | Router SPA | `assets/js/router.js` — resolve pathname → route (home/category/detail/page/notfound), không framework |
+| URL sản phẩm | Dạng sạch `/san-pham/<sku>/` (Phase 2); URL cũ `san-pham.html?sku=` redirect sang URL sạch |
+| SEO | `<link rel="canonical">` trên 22 trang tĩnh + canonical động theo route SPA; 404 có `noindex, follow` |
 | View templates | `assets/js/views.js` — sinh markup cho route động, tái dùng `initCategory`/`initDetail` |
 | Shell SPA | `404.html` — GitHub Pages fallback, nạp router + views + app.js |
 | Data tĩnh | `data/products.json` (437 SP), `categories.json`, `site.json`, `sku-pins.json`, `sync-state.json`, `image-manifest.json`, `crawl-queue.json` |
