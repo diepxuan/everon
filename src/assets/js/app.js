@@ -1267,7 +1267,46 @@
   }
 
   /* API phục vụ kiểm thử (không dùng trong giao diện). */
+  /* ---------- API cho SPA router (src/assets/js/spa.js) ----------
+     Router hoán đổi <main> rồi gọi reboot() để render lại theo
+     body[data-page] mới. closeDrawerIfOpen() đóng drawer mobile TRƯỚC khi
+     render — nếu để mở, trang mới bị drawer che và body.overflow="hidden"
+     khoá cuộn (lỗi dreamland gặp, đã sửa ở đó). */
+  function bootPage(data, page) {
+    bindSite(data.site);
+    initMenu(data);
+    if (page === "home") initHome(data);
+    else if (page === "category") initCategory(data);
+    else if (page === "detail") initDetail(data);
+    else if (page === "notfound") {
+      var main = document.getElementById("app");
+      if (main && window.EveronViews) main.innerHTML = window.EveronViews.notFoundView(location.pathname);
+    }
+  }
+
+  function reboot() {
+    var page = document.body ? document.body.getAttribute("data-page") : null;
+    return loadData()
+      .then(function (data) { bootPage(data, page); })
+      .catch(function (err) {
+        var el = document.getElementById("load-error");
+        if (el) {
+          el.style.display = "block";
+          el.textContent = "Không tải được dữ liệu sản phẩm. Vui lòng thử tải lại trang hoặc nhắn Zalo cho showroom.";
+        }
+        if (window.console) console.error(err);
+      });
+  }
+
+  function closeDrawerIfOpen() {
+    var nav = document.getElementById("main-nav");
+    if (nav && nav.classList && nav.classList.contains("open")) closeDrawer();
+  }
+
   window.EveronUI = {
+    reboot: reboot,
+    bootPage: bootPage,
+    closeDrawerIfOpen: closeDrawerIfOpen,
     cleanDescription: cleanDescription,
     norm: norm,
     vnd: vnd,
