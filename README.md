@@ -38,11 +38,12 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 |---|---|
 | Markup | HTML5 thuần, `lang="vi"`, không framework |
 | Style | CSS3 thuần + token (`--rust`, `--rust-light`, …) trong `assets/css/style.css?v=7` |
-| Script client | **Thuần JS** `assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp |
+| Script client | **Thuần JS** `src/assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp |
 | Router SPA | `assets/js/router.js` — resolve pathname → route (home/category/detail/page/notfound), không framework |
 | URL sản phẩm | Dạng sạch `/san-pham/<sku>/` (Phase 2); URL cũ `san-pham.html?sku=` redirect sang URL sạch |
 | SEO | `<link rel="canonical">` trên 22 trang tĩnh + canonical động theo route SPA; 404 có `noindex, follow` |
-| Prerender | `scripts/prerender.mjs` sinh 437 trang chi tiết tĩnh `san-pham/<sku>/index.html` + `sitemap.xml` + `robots.txt` (SEO cho bot không chạy JS) |
+| Build | `scripts/build.mjs` — src/ → docs/ (12 danh mục + 437 SP + 8 policy + sitemap + robots) |
+| Hosting | GitHub Pages phục vụ thư mục `/docs` (Pages legacy chỉ cho chọn root hoặc /docs) |
 | View templates | `assets/js/views.js` — sinh markup cho route động, tái dùng `initCategory`/`initDetail` |
 | Shell SPA | `404.html` — GitHub Pages fallback, nạp router + views + app.js |
 | Data tĩnh | `data/products.json` (437 SP), `categories.json`, `site.json`, `sku-pins.json`, `sync-state.json`, `image-manifest.json`, `crawl-queue.json` |
@@ -58,14 +59,25 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 
 ## Cấu trúc repo
 
+**Nguồn (`src/`):**
+
 ```
-index.html                    trang chủ
+src/templates/layout.mjs      head + header + footer dùng chung (sửa 1 chỗ)
+src/pages/*.mjs               nội dung từng trang + meta
+src/assets/css|js|img         CSS, JS, logo (KHÔNG chứa ảnh sản phẩm)
+src/data/*.json               products, categories, site, manifest, ...
+```
+
+**Output (`docs/` — GitHub Pages phục vụ trực tiếp, KHÔNG sửa tay):**
+
+```
+docs/index.html               trang chủ
 san-pham.html                 trang chi tiết sản phẩm (render bằng app.js)
 <slug>/index.html             12 trang danh mục (bo-chan-ga, vo-goi, tre-em, …)
 chinh-sach-*.html             4 trang chính sách
 dieu-khoan / huong-dan / faq / he-thong-cua-hang.html
 assets/css/style.css          token + toàn bộ style (v=7)
-assets/js/app.js              render trang chủ/danh mục/chi tiết
+docs/assets/js/app.js         render trang chủ/danh mục/chi tiết
 assets/js/router.js           router pathname -> route (Phase 1 SPA)
 assets/js/views.js            view templates cho route động (Phase 1 SPA)
 404.html                      shell SPA + fallback GitHub Pages

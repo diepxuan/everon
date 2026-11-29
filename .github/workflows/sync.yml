@@ -254,11 +254,12 @@ jobs:
           console.log('Da soan mo ta PR (' + lines.length + ' dong).');
           "
 
-      - name: Prerender trang chi tiết (SPA Phase 3, SEO cho bot không chạy JS)
+      - name: Build site (src -> docs, gồm prerender)
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |
-          node scripts/prerender.mjs
-          echo "Số trang chi tiết đã sinh: $(find san-pham -name index.html | wc -l)"
+          node scripts/build.mjs
+          echo "Số trang chi tiết: $(find docs/san-pham -name index.html | wc -l)"
+          echo "Tổng file docs/: $(find docs -type f | wc -l)"
 
       - name: Dọn file trung gian (chỉ commit dữ liệu + ảnh)
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
@@ -269,15 +270,15 @@ jobs:
           # (export-site-data đã đọc xong wrapper ở bước trước; lần chạy sau
           # lấy batch từ file hàng đợi, không dùng state.json.)
           for CAT in dem dem-k-bedding k-bedding tre-em bo-chan-ga-artemis bo-chan-ga ga vo-goi chan-va-vo-chan ruot goi phu-kien; do
-            rm -f "data/products-${CAT}.full.json" "data/products-${CAT}.full.jsonl" "data/state-${CAT}.json" "data/run-stats-${CAT}.json" "data/discovery-${CAT}.json"
+            rm -f "src/data/products-${CAT}.full.json" "src/data/products-${CAT}.full.jsonl" "src/data/state-${CAT}.json" "src/data/run-stats-${CAT}.json" "src/data/discovery-${CAT}.json"
           done
-          rm -f data/sync-diff.json data/queue-batch.json data/queue-urls-*.txt data/queue-discovery.json data/queue-removed.json
+          rm -f src/data/sync-diff.json src/data/queue-batch.json src/data/queue-urls-*.txt src/data/queue-discovery.json src/data/queue-removed.json
           # sync-state.json không đưa vào PR chunk (mỗi job đều ghi lại
           # last_run_at/totals -> 2 PR sẽ conflict nhau khi merge).
           # Tiến độ vòng crawl giờ nằm ở data/crawl-queue.json (commit thẳng main).
-          git checkout -- data/sync-state.json 2>/dev/null || true
-          echo "Đã dọn file trung gian. File data/ còn lại:"
-          ls -la data/
+          git checkout -- src/data/sync-state.json 2>/dev/null || true
+          echo "Đã dọn file trung gian. File src/data/ còn lại:"
+          ls -la src/data/
 
       - name: Mở PR để duyệt thủ công
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
@@ -285,5 +286,10 @@ jobs:
         with:
           title: "Cập nhật catalog từ everon.com"
           branch: "sync/catalog-${{ github.run_id }}"
-          commit-message: "sync: cập nhật catalog từ everon.com"
+          commit-message: "sync: cập nhật catalog + build docs/"
+          # Ảnh crawl về là OUTPUT -> nằm trong docs/assets/img/products/.
+          # src/assets/img/ chỉ còn logo (nguồn) nên không cần đưa vào đây.
+          add-paths: |
+            src/data
+            docs
           body-path: /tmp/PR_BODY.md

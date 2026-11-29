@@ -12,6 +12,54 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-29 (tách src/ + docs/)
+
+**Tái cấu trúc để tách nguồn khỏi output.** Trước đây 22 trang HTML, assets, data, san-pham/ (437 trang sinh tự động) trộn chung ở root.
+
+| Trước | Sau |
+|---|---|
+| root chứa mọi thứ | `src/` = nguồn, `docs/` = output |
+| header/footer copy-paste 22 lần | `src/templates/layout.mjs` — 1 chỗ |
+| `san-pham/` sinh bởi prerender.mjs | `docs/` sinh bởi `scripts/build.mjs` |
+
+**Cấu trúc mới:**
+
+```
+src/
+  templates/layout.mjs    head + header + footer dùng chung
+  pages/*.mjs             21 trang (nội dung + meta), kể cả 12 danh mục
+  assets/css|js|img       CSS, JS, ảnh crawl
+  data/*.json             sản phẩm, danh mục, site, manifest
+docs/                     OUTPUT — GitHub Pages phục vụ trực tiếp
+scripts/build.mjs         src -> docs
+```
+
+**Vì sao `/docs` chứ không `/dist`:** GitHub Pages legacy chỉ cho chọn root `/` hoặc `/docs`. Chọn `/docs` không phải đổi cấu hình Pages, không cần workflow deploy artifact.
+
+**Đã xoá:** `scripts/prerender.mjs` (gộp vào `build.mjs`), `san-pham/` ở root.
+
+**Ảnh crawl → `docs/` ngay từ đầu (không nhân đôi):**
+
+| Loại | Nơi lưu | Ai ghi |
+|---|---|---|
+| Logo, favicon, css, js | `src/assets/` (nguồn) | người sửa tay |
+| **Ảnh sản phẩm crawl về** | **`docs/assets/img/products/`** | `scripts/sync/images.mjs` |
+
+- `images.mjs`: `DOCS_ROOT` riêng cho ảnh, `ROOT` (src) chỉ cho data/manifest.
+- `validate.mjs`: kiểm tra file ảnh neo vào `docs/`.
+- `build.mjs`: **preserve** `docs/assets/img/products/` khi dựng lại docs (nếu xoá sẽ mất 1900+ ảnh, lần sync sau phải tải lại toàn bộ).
+- `sync.yml`: commit `src/data` + `docs` (bỏ `src/assets/img`).
+- `src/assets/img/products/` được gitignore — không bao giờ tồn tại 2 bản.
+
+**Đã sửa cho cấu trúc mới:**
+
+- `scripts/sync/*.mjs`: `ROOT` trỏ `src/` — sync ghi vào nguồn, không ghi vào output.
+- `scripts/check.mjs`: chạy trên `docs/` (output thật Pages phục vụ); cho phép `everon.com` chỉ trong `data-fallback` và email `cskh@`; đường dẫn tuyệt đối.
+- `sync.yml`: thay bước prerender bằng `node scripts/build.mjs`; commit `src/data`, `src/assets/img`, `docs`.
+- `.gitignore`: KHÔNG ignore `docs/` (Pages cần nó).
+
+**Kiểm chứng:** build ra **2385 file** trong `docs/` (12 danh mục + 437 SP + 8 policy + 404 + sitemap + robots), gate **2260 PASS / 0 FAIL**, render Chromium headless `/goi/` 14 card 14 ảnh local.
+
 ## 2026-11-29 (fix sync fail + ảnh)
 
 **Nguyên nhân sync fail (3 run gần nhất):** `validate.mjs` báo 2–6 lỗi `manifest local_path khac media.src`.

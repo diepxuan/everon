@@ -16,7 +16,10 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 
-const root = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
+/* Verification chạy trên OUTPUT THẬT (docs/) vì đó là thứ GitHub Pages
+   phục vụ. Nếu docs/ chưa build thì fallback về gốc repo (tương thích cũ). */
+const repoRoot = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
+const root = existsSync(join(repoRoot, "docs/index.html")) ? join(repoRoot, "docs") : repoRoot;
 let failures = 0;
 let skipped = 0;
 function check(name, ok, extra) {
@@ -68,12 +71,18 @@ const files = walk(root, []).filter(
 const isPrerenderedDetail = (rel) => /^san-pham\/[^/]+\/index\.html$/.test(rel);
 for (const f of files) {
   const relF = f.replace(root + "/", "");
-  /* Ảnh fallback source_url của SP chưa tải về vẫn trỏ everon.com (hợp lệ). */
-  if (isPrerenderedDetail(relF)) continue;
   const src = readFileSync(f, "utf8");
+  /* everon.com chỉ được xuất hiện trong data-fallback của ảnh (nguồn gốc
+     để hiển thị khi ảnh tự lưu lỗi) — KHÔNG được là link điều hướng.
+     dreamland.vn không được xuất hiện ở bất kỳ đâu. */
+  /* Bỏ data-fallback (URL ảnh gốc) và email hỗ trợ cskh@everon.com —
+     cả hai là dữ liệu nguồn hợp lệ, không phải link điều hướng. */
+  const withoutFallback = src
+    .replace(/data-fallback="[^"]*"/g, "")
+    .replace(/cskh@everon\.com/gi, "");
   check(
-    "không chứa everon.com/dreamland.vn: " + relF,
-    !/everon\.com|dreamland\.vn/i.test(src)
+    "không link ra everon.com/dreamland.vn: " + relF,
+    !/everon\.com|dreamland\.vn/i.test(withoutFallback)
   );
 }
 /* Link href trong HTML: chỉ cho phép nội bộ, #..., zalo.me, tel:, mailto:,
@@ -99,7 +108,7 @@ for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(
   /* 404.html là shell SPA: route tuyệt đối từ gốc domain ("/"), không
      dùng đường dẫn tương đối như 22 trang tĩnh. */
   const isShell = rel === "404.html";
-  const prefix = isShell ? "/" : rel.includes("/") ? "../" : "";
+  const prefix = "/";
   const isCat = CAT_SLUGS.some((s) => rel === s + "/index.html");
   check("menu: có nút hamburger + nav#main-nav: " + rel, src.includes('id="nav-toggle"') && src.includes('id="main-nav"'));
   check("menu: có mục Sản phẩm và Bộ sưu tập: " + rel, src.includes('id="nav-san-pham"') && src.includes('id="nav-bo-suu-tap"'));
@@ -112,10 +121,9 @@ for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(
      chung chung). Logo vẫn là link về trang chủ. */
   const navBlock = (src.match(/<nav class="main-nav"[\s\S]*?<\/nav>/) || [""])[0];
   check("header gọn: nav không còn Trang chủ/Liên hệ/Showroom: " + rel, !navBlock.includes(">Trang chủ<") && !navBlock.includes(">Liên hệ<") && !navBlock.includes('href="#showroom"') && !navBlock.includes(">Showroom<"));
-  check("header gọn: logo vẫn link về trang chủ: " + rel, isShell
-    ? src.includes('class="brand" href="/"')
-    : src.includes('class="brand" href="' + prefix + 'index.html"'));
-  check("header gọn: header có ô tìm kiếm (?q=): " + rel, src.includes('class="header-search"') && src.includes('name="q"') && src.includes('action="' + (isShell ? "/bo-chan-ga/" : isCat ? "./" : "bo-chan-ga/") + '"'));
+  /* Template layout.mjs dùng đường dẫn tuyệt đối từ root cho mọi trang. */
+  check("header gọn: logo link về trang chủ: " + rel, src.includes('class="brand" href="/"'));
+  check("header gọn: header có ô tìm kiếm (?q=): " + rel, src.includes('class="header-search"') && src.includes('name="q"') && src.includes('action="/bo-chan-ga/"'));
   if (isCat) {
     check("danh mục: trang không còn class active tĩnh: " + rel, !/class="active">/.test(src));
   }
@@ -198,7 +206,7 @@ check("B: drawer hiện đủ cụm logo (chip Đ + EVERON/ĐIỆP XUÂN, không
 for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
-  const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
+  const pfx = "/";
   check("logo header: lockup chip Đ + EVERON/ĐIỆP XUÂN xếp chồng: " + rel, src.includes('<span class="brand-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="34"'));
   check("logo drawer: đầu drawer chip Đ + EVERON/ĐIỆP XUÂN: " + rel, src.includes('<span class="drawer-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="30"'));
   check("logo header: không còn brand-logo-dx / wordmark Everon trong header+drawer (footer-logo-dx giữ nguyên): " + rel, !src.includes("brand-logo-dx") && !src.includes("logo-everon-trang.png") && src.includes('class="footer-logo-dx"'));
@@ -307,7 +315,7 @@ check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_OR
 /* ---------- SPA Phase 3: prerender ---------- */
 /* Prerender ghi thẳng vào repo: san-pham/<sku>/index.html, sitemap.xml, robots.txt */
 const preRoot = root;
-check("P3: có scripts/prerender.mjs", existsSync(join(root, "scripts/prerender.mjs")));
+check("P3: có scripts/build.mjs (prerender gộp trong build)", existsSync(join(repoRoot, "scripts/build.mjs")));
 if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   const details = [...new Set(preProducts.map((p) => p.sku))];
@@ -366,7 +374,7 @@ check("index.html: main có id=app (dùng chung shell)", (() => {
 for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
-  const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
+  const pfx = "/";
   check("D: footer có GPDKKD + địa chỉ xưởng (dòng cuối footer): " + rel, src.includes("GPDKKD 3100349022") && src.includes("Địa chỉ: Khu làng nghề Thuận Đức, Đồng Hới, Quảng Trị"));
   check("D: footer có đủ 8 link chính sách + cửa hàng: " + rel, POLICY_PAGES.every((p) => src.includes('href="' + pfx + p + '"')));
 /* Footer mới (gói 26/11/2026): 2 dòng cuối + bỏ dòng Zalo bán hàng. */
