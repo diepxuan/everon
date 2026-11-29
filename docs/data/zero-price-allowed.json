@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "note": "SP giá 0đ được phép GIỮ LẠI và hiển thị 'Liên hệ' trên web (hàng trưng bày / không bán trên nguồn). Giá 0 ngoài danh sách này là LỖI — validate.mjs chặn. Hiện everon.com không có SP giá 0 nên danh sách rỗng.",
+  "decided_at": null,
+  "allowed_zero_price_product_ids": []
+}

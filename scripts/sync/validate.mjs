@@ -28,6 +28,23 @@ import { fileURLToPath } from 'node:url';
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const flat = (p) => resolve(REPO_ROOT, 'docs', String(p).replace(/^\/+/, ''));
 
+/* SP giá 0 được phép GIỮ LẠI (hàng trưng bày / không bán trên nguồn).
+   Danh sách do anh chốt trong src/data/zero-price-allowed.json.
+   Giá 0 ngoài danh sách này vẫn là LỖI. */
+function loadZeroPriceAllowlist() {
+  try {
+    const raw = JSON.parse(readFileSync(resolve(REPO_ROOT, 'src/data/zero-price-allowed.json'), 'utf8'));
+    const list = raw.allowed_zero_price_product_ids ?? raw.allowed ?? raw;
+    if (!Array.isArray(list)) return new Set();
+    return new Set(list.filter((s) => typeof s === 'string' && s));
+  } catch {
+    return new Set();
+  }
+}
+const ZERO_PRICE_ALLOWED = loadZeroPriceAllowlist();
+const isZeroAllowed = (p) =>
+  ZERO_PRICE_ALLOWED.has(p.id) || ZERO_PRICE_ALLOWED.has(p.sku) || ZERO_PRICE_ALLOWED.has(p.slug);
+
 const KNOWN_CATEGORIES = new Set(['bo-chan-ga', 'dem', 'dem-k-bedding', 'k-bedding', 'tre-em', 'bo-chan-ga-artemis', 'ga', 'vo-goi', 'chan-va-vo-chan', 'ruot', 'goi', 'phu-kien']); // mo 26/11/2026: toan bo catalog (12 danh muc)
 
 const argv = process.argv.slice(2);
@@ -86,7 +103,11 @@ for (const p of products) {
     if (seenSku.has(p.sku)) errors.push(`${tag}: SKU trung lap`);
     seenSku.add(p.sku);
   }
-  if (!p.price || !Number.isInteger(p.price?.amount) || p.price.amount <= 0) errors.push(`${tag}: gia khong hop le`);
+  /* Giá 0 hợp lệ nếu SP nằm trong zero-price-allowed.json (hiển thị 'Liên hệ'). */
+  const zeroOk = isZeroAllowed(p);
+  if (!p.price || !Number.isInteger(p.price?.amount) || (p.price.amount <= 0 && !zeroOk)) {
+    errors.push(`${tag}: gia khong hop le`);
+  }
   if (p.compare_at_price && p.compare_at_price.amount < p.price?.amount) errors.push(`${tag}: gia goc nho hon gia ban`);
   if (!(p.discount_percent >= 0 && p.discount_percent <= 100)) errors.push(`${tag}: discount_percent ngoai 0-100`);
   if (p.local_override !== null && p.local_override !== undefined) errors.push(`${tag}: local_override phai null (da chot dung gia everon.com)`);
@@ -100,7 +121,7 @@ for (const p of products) {
   if (!Array.isArray(p.variants) || p.variants.length === 0) errors.push(`${tag}: khong co bien the nao`);
   else for (const v of p.variants) {
     if (!v.size || !v.set_type) errors.push(`${tag}: bien the thieu size/set_type`);
-    if (!Number.isInteger(v.price?.amount) || v.price.amount <= 0) errors.push(`${tag}: bien the ${v.size}/${v.set_type} gia khong hop le`);
+    if (!Number.isInteger(v.price?.amount) || (v.price.amount <= 0 && !zeroOk)) errors.push(`${tag}: bien the ${v.size}/${v.set_type} gia khong hop le`);
   }
   if (!Array.isArray(p.media) || p.media.length === 0) errors.push(`${tag}: khong co anh`);
   else for (const m of p.media) {
@@ -137,8 +158,10 @@ if (prevFile) {
     const prevProducts = Array.isArray(prevRaw) ? prevRaw : prevRaw.products ?? [];
     const prevCount = prevProducts.length;
     const loss = prevCount ? ((prevCount - products.length) / prevCount) * 100 : 0;
-    const zeroPrice = products.filter((p) => p.price?.amount === 0).length;
-    gate = { prev_count: prevCount, new_count: products.length, loss_percent: Number(loss.toFixed(1)), zero_price_products: zeroPrice };
+    /* SP trong zero-price-allowed.json không tính là lỗi giá 0. */
+    const zeroPrice = products.filter((p) => p.price?.amount === 0 && !isZeroAllowed(p)).length;
+    const zeroAllowedCount = products.filter((p) => p.price?.amount === 0 && isZeroAllowed(p)).length;
+    gate = { prev_count: prevCount, new_count: products.length, loss_percent: Number(loss.toFixed(1)), zero_price_products: zeroPrice, zero_price_allowed: zeroAllowedCount };
     if (prevCount > 0 && products.length < prevCount * 0.9) {
       errors.push(`safety-gate: catalog mat ${loss.toFixed(1)}% (${prevCount} -> ${products.length}), vuot nguong 10%`);
     }

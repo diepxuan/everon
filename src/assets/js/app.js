@@ -10,8 +10,12 @@
   var DATA_BASE = window.__DATA_BASE__ || "data/";
 
   /* ---------- tiện ích ---------- */
+  /* Giá 0 = hàng trưng bày / không bán trên nguồn -> hiển thị "Liên hệ"
+     thay vì "0đ". Chỉ hiện "Liên hệ" khi giá thật sự 0; SP có giá vẫn như cũ. */
   function vnd(n) {
-    return Number(n || 0).toLocaleString("vi-VN") + "đ";
+    var num = Number(n || 0);
+    if (num <= 0) return "Liên hệ";
+    return num.toLocaleString("vi-VN") + "đ";
   }
   function esc(s) {
     return String(s == null ? "" : s)

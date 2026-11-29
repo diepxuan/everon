@@ -1,0 +1,50 @@
+name: Check site
+
+# Chạy verification gate trên mọi push/PR để PR làm đỏ gate bị chặn tự động,
+# không phụ thuộc việc nhớ chạy `node scripts/check.mjs` bằng tay.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build docs/ từ src/
+        run: node scripts/build.mjs
+
+      - name: Verification gate
+        run: node scripts/check.mjs
+
+      - name: Kiểm tra build có thật sự sinh file (không được rỗng)
+        run: |
+          test -f docs/index.html
+          test -f docs/sitemap.xml
+          test -f docs/CNAME
+          test -f docs/404.html
+          n=$(find docs/san-pham -name index.html | wc -l)
+          echo "Số trang chi tiết: $n"
+          test "$n" -ge 400
+
+      - name: Tóm tắt
+        if: always()
+        run: |
+          echo "### Kết quả" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Check: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Build: $(find docs -type f 2>/dev/null | wc -l) file trong docs/" >> "$GITHUB_STEP_SUMMARY"

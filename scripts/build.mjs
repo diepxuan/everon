@@ -42,7 +42,9 @@ const layout = await import(pathToFileURL(join(SRC, "templates/layout.mjs")).hre
 const { page, esc, POLICY_LINKS, ORIGIN } = layout;
 
 /* ---------- helpers dùng chung ---------- */
-const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+/* Giá 0 = hàng trưng bày -> "Liên hệ" (khớp app.js để HTML tĩnh và bản
+   render bằng JS hiển thị giống nhau). */
+const vnd = (n) => (Number(n || 0) <= 0 ? "Liên hệ" : Number(n || 0).toLocaleString("vi-VN") + "đ");
 
 function isOOS(p) {
   const vs = p.variants || [];
@@ -342,18 +344,33 @@ if (existsSync(join(SRC, "pages/404.html"))) {
 
 // 8. sitemap + robots
 {
-  const urls = [
-    ORIGIN + "/",
-    ...categories.map((c) => ORIGIN + "/" + c.slug + "/"),
-    ...products.map((p) => ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/"),
-    ...POLICY_LINKS.map(([h]) => ORIGIN + "/" + h),
-  ];
-  const today = new Date().toISOString().slice(0, 10);
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-</urlset>
-`);
+  /* lastmod lấy từ sync-state (thời điểm CÀO), KHÔNG dùng ngày build: build
+     chạy mỗi lần deploy nên nếu lấy ngày build thì Google thấy trang nào
+     cũng "mới hôm nay" -> giảm độ tin cậy của lastmod. */
+  let siteLastmod = "2026-11-29";
+  try {
+    const st = JSON.parse(read("data/sync-state.json"));
+    if (st.last_run_at) siteLastmod = String(st.last_run_at).slice(0, 10);
+  } catch { /* chưa có sync-state: dùng mốc mặc định */ }
+
+  /* priority giúp Google hiểu trang nào quan trọng hơn trong 458 URL. */
+  const entries = [];
+  entries.push({ loc: ORIGIN + "/", prio: "1.0", freq: "daily" });
+  for (const c of categories) entries.push({ loc: ORIGIN + "/" + c.slug + "/", prio: "0.8", freq: "weekly" });
+  for (const pr of products) entries.push({ loc: ORIGIN + "/san-pham/" + encodeURIComponent(pr.sku) + "/", prio: "0.6", freq: "weekly" });
+  for (const [h] of POLICY_LINKS) {
+    const prio = ["he-thong-cua-hang.html", "huong-dan-mua-hang.html", "cau-hoi-thuong-gap.html"].includes(h) ? "0.5" : "0.3";
+    entries.push({ loc: ORIGIN + "/" + h, prio, freq: "monthly" });
+  }
+  const body = entries.map((x) =>
+    "  <url>\n" +
+    "    <loc>" + x.loc + "</loc>\n" +
+    "    <lastmod>" + siteLastmod + "</lastmod>\n" +
+    "    <changefreq>" + x.freq + "</changefreq>\n" +
+    "    <priority>" + x.prio + "</priority>\n" +
+    "  </url>"
+  ).join("\n");
+  write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n");
   write("robots.txt", `User-agent: *
 Allow: /
 Disallow: /404.html

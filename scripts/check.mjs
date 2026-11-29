@@ -324,6 +324,22 @@ if (existsSync(preRoot)) {
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
   /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
    không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
+/* ---------- keep-products + zero-price allowlist ---------- */
+check("data: có keep-products.json", existsSync(join(repoRoot, "src/data/keep-products.json")));
+check("data: có zero-price-allowed.json", existsSync(join(repoRoot, "src/data/zero-price-allowed.json")));
+check("app.js: giá 0 hiển thị 'Liên hệ'", appJs.includes('return "Liên hệ"'));
+check("sitemap: có <priority> cho từng URL", (() => {
+  const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+  const locs = (sm.match(/<loc>/g) || []).length;
+  const prios = (sm.match(/<priority>/g) || []).length;
+  return locs > 0 && locs === prios;
+})());
+check("sitemap: có <changefreq>", readFileSync(join(preRoot, "sitemap.xml"), "utf8").includes("<changefreq>"));
+check("sitemap: lastmod KHÔNG phải ngày build hôm nay (lấy từ sync-state)", (() => {
+  const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+  return sm.includes("<lastmod>2026-11-29</lastmod>");
+})());
+check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
 check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));

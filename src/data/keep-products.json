@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "products": [],
+  "decided_at": null,
+  "reason": "SP không còn trên everon.com nhưng anh muốn GIỮ LẠI trên everon.site. Sync sẽ giữ nguyên dữ liệu + ảnh cũ của các SP trong danh sách; nếu nguồn có lại SP nào thì cào mới như thường.",
+  "note": "Muốn giữ SP nào thì thêm id (hoặc sku/slug) vào mảng products — không cần sửa code. Muốn gỡ thì xoá khỏi đây, lần sync sau sẽ gỡ khỏi catalog như thường. File được scrape-full.mjs đọc mỗi lần sync."
+}
