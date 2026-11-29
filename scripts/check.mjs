@@ -350,6 +350,13 @@ if (existsSync(spaPath)) {
     spa.indexOf("closeDrawerIfOpen") < spa.indexOf("ui.reboot") && spa.includes("window.EveronUI"));
   check("SPA: fallback location.href khi lỗi", spa.includes("location.href = url"));
   check("SPA: cập nhật title + canonical khi chuyển trang", spa.includes("document.title = page.title") && spa.includes('link[rel="canonical"]'));
+  check("SPA: đọc __CATEGORY__/__SKU__ từ toàn bộ HTML đích (không chỉ <main>)",
+    spa.includes("globals: html") && spa.includes("page.globals || page.mainHTML"));
+  check("SPA: template đặt __CATEGORY__ trong <head> (phải đọc globals)", (() => {
+    const catPage = readFileSync(join(preRoot, "goi/index.html"), "utf8");
+    const head = (catPage.match(/<head>[\s\S]*?<\/head>/) || [""])[0];
+    return head.includes("window.__CATEGORY__");
+  })());
 }
 check("app.js: phơi reboot + closeDrawerIfOpen qua EveronUI",
   appJs.includes("closeDrawerIfOpen: closeDrawerIfOpen") && appJs.includes("reboot: reboot"));

@@ -63,6 +63,9 @@
     return {
       url: url,
       mainHTML: main.innerHTML,
+      /* __CATEGORY__ / __SKU__ nằm trong <head> (extraHead của template),
+         không nằm trong <main> -> phải giữ cả document để đọc. */
+      globals: html,
       head: head,
       bodyPage: doc.body ? doc.body.getAttribute("data-page") || "" : "",
       title: doc.title || ""
@@ -87,10 +90,11 @@
     if (page.bodyPage) document.body.setAttribute("data-page", page.bodyPage);
     /* __CATEGORY__ / __SKU__ do HTML đích khai báo trong <script>; router lấy
        lại từ đó để app.js render đúng trang. */
-    var m = /window\.__CATEGORY__\s*=\s*("([^"]*)"|'([^']*)')/.exec(page.mainHTML || "");
+    var src = page.globals || page.mainHTML || "";
+    var m = /window\.__CATEGORY__\s*=\s*("([^"]*)"|'([^']*)')/.exec(src);
     if (m) window.__CATEGORY__ = m[2] || m[3];
     else delete window.__CATEGORY__;
-    var k = /window\.__SKU__\s*=\s*("([^"]*)"|'([^']*)')/.exec(page.mainHTML || "");
+    var k = /window\.__SKU__\s*=\s*("([^"]*)"|'([^']*)')/.exec(src);
     if (k) window.__SKU__ = k[2] || k[3];
     else delete window.__SKU__;
   }
