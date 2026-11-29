@@ -1,5 +1,10 @@
 # KHÔNG ignore docs/ — GitHub Pages phục vụ trực tiếp từ /docs.
-# docs/ là output sinh bởi scripts/build.mjs nhưng PHẢI commit để Pages deploy.
+# docs/ là output sinh bởi scripts/build.mjs; ảnh crawl cũng nằm trong
+# docs/assets/img/products/ (do scripts/sync/images.mjs ghi). PHẢI commit
+# để Pages deploy và để lần sync sau không phải tải lại 1900+ ảnh.
+
+# src/assets/img/ CHỈ chứa logo (nguồn). Ảnh sản phẩm KHÔNG thuộc src.
+src/assets/img/products/
 
 # File tạm của sync (chỉ dùng trong lần chạy)
 src/data/*.full.json

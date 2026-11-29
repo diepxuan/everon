@@ -64,7 +64,7 @@ Site là alias nội dung của [everon.com](https://everon.com): mirror thông 
 ```
 src/templates/layout.mjs      head + header + footer dùng chung (sửa 1 chỗ)
 src/pages/*.mjs               nội dung từng trang + meta
-src/assets/css|js|img         CSS, JS, ảnh (kể cả ảnh crawl)
+src/assets/css|js|img         CSS, JS, logo (KHÔNG chứa ảnh sản phẩm)
 src/data/*.json               products, categories, site, manifest, ...
 ```
 

@@ -287,8 +287,9 @@ jobs:
           title: "Cập nhật catalog từ everon.com"
           branch: "sync/catalog-${{ github.run_id }}"
           commit-message: "sync: cập nhật catalog + build docs/"
+          # Ảnh crawl về là OUTPUT -> nằm trong docs/assets/img/products/.
+          # src/assets/img/ chỉ còn logo (nguồn) nên không cần đưa vào đây.
           add-paths: |
             src/data
-            src/assets/img
             docs
           body-path: /tmp/PR_BODY.md

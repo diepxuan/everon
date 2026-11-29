@@ -25,13 +25,15 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Chính | `404.html` | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
 | Chính | URL sản phẩm dạng `/san-pham/<sku>/` | `productUrl()` trong app.js; URL cũ `san-pham.html?sku=` redirect 301 phía client |
 | SEO | `<link rel="canonical">` bắt buộc | 22 trang tĩnh + canonical động cho route SPA; 404 `noindex, follow` |
-| Nguồn | `src/` | `templates/` (layout), `pages/` (nội dung), `assets/` (css/js/img), `data/` (JSON). Sửa nội dung ở đây |
-| Output | `docs/` | Sinh bởi `scripts/build.mjs`; **GitHub Pages phục vụ trực tiếp thư mục này**. KHÔNG sửa tay |
+| Nguồn | `src/` | `templates/` (layout), `pages/` (nội dung), `assets/` (**chỉ logo + css + js**), `data/` (JSON). Sửa nội dung ở đây |
+| Output | `docs/` | Sinh bởi `scripts/build.mjs`; **GitHub Pages phục vụ trực tiếp**. KHÔNG sửa tay |
+| Ảnh crawl | `docs/assets/img/products/` | **Output**, do `scripts/sync/images.mjs` ghi. KHÔNG nằm trong `src/`. Build preserve thư mục này |
 | Build | `scripts/build.mjs` | src → docs: 12 danh mục + 437 SP + 8 policy + sitemap + robots |
 | Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
 | Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
 | Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |
-| Hạn chế | Logo `assets/img/logo-diep-xuan.svg`, favicon, ảnh sản phẩm trong `assets/img/` | chỉ thay khi Sếp duyệt bộ asset mới |
+| Hạn chế | Logo `src/assets/img/logo-diep-xuan.svg`, favicon trong `src/` | chỉ thay khi Sếp duyệt bộ asset mới |
+| Hạn chế | Ảnh sản phẩm `docs/assets/img/products/` | là output crawl — không sửa tay, không di chuyển |
 | Hạn chế | `LICENSE`, `CNAME`, `README.md` (mục Brand/License) | chỉ Sếp đổi |
 | Hạn chế | Thông tin pháp nhân trong `README.md`, `data/site.json`, `MEMORY.md` §0 | đối chiếu công bố trên `everon.com` và chỉ thị của Sếp |
 | Tài liệu | `README.md`, `CHANGELOG.md`, `MEMORY.md`, `scripts/sync/README.md` | cập nhật khi cấu trúc/cơ chế/thông tin pháp nhân đổi |

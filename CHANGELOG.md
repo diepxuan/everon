@@ -38,6 +38,19 @@ scripts/build.mjs         src -> docs
 
 **Đã xoá:** `scripts/prerender.mjs` (gộp vào `build.mjs`), `san-pham/` ở root.
 
+**Ảnh crawl → `docs/` ngay từ đầu (không nhân đôi):**
+
+| Loại | Nơi lưu | Ai ghi |
+|---|---|---|
+| Logo, favicon, css, js | `src/assets/` (nguồn) | người sửa tay |
+| **Ảnh sản phẩm crawl về** | **`docs/assets/img/products/`** | `scripts/sync/images.mjs` |
+
+- `images.mjs`: `DOCS_ROOT` riêng cho ảnh, `ROOT` (src) chỉ cho data/manifest.
+- `validate.mjs`: kiểm tra file ảnh neo vào `docs/`.
+- `build.mjs`: **preserve** `docs/assets/img/products/` khi dựng lại docs (nếu xoá sẽ mất 1900+ ảnh, lần sync sau phải tải lại toàn bộ).
+- `sync.yml`: commit `src/data` + `docs` (bỏ `src/assets/img`).
+- `src/assets/img/products/` được gitignore — không bao giờ tồn tại 2 bản.
+
 **Đã sửa cho cấu trúc mới:**
 
 - `scripts/sync/*.mjs`: `ROOT` trỏ `src/` — sync ghi vào nguồn, không ghi vào output.

@@ -221,6 +221,18 @@ function detailContent(p) {
 }
 
 /* ---------- dựng dist ---------- */
+/* Ảnh crawl là OUTPUT sống trong docs/assets/img/products/ — CHỈ do
+   scripts/sync/images.mjs ghi. Build không được xoá nó (nếu xoá thì mất
+   1900+ ảnh đã tải, lần sync sau phải tải lại toàn bộ). Vì vậy:
+   - giữ nguyên thư mục ảnh sản phẩm,
+   - xoá phần còn lại của docs/ rồi dựng lại. */
+const PRESERVE_IMG = join(DIST, "assets/img/products");
+const preserveTmp = join(root, ".preserve-img");
+if (existsSync(PRESERVE_IMG)) {
+  if (existsSync(preserveTmp)) rmSync(preserveTmp, { recursive: true, force: true });
+  mkdirSync(preserveTmp, { recursive: true });
+  cpSync(PRESERVE_IMG, join(preserveTmp, "products"), { recursive: true });
+}
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
@@ -232,6 +244,11 @@ const write = (rel, content) => {
 
 // 1. assets + data (copy nguyên)
 cpSync(join(SRC, "assets"), join(DIST, "assets"), { recursive: true });
+/* trả ảnh crawl về chỗ cũ sau khi dựng lại docs/ */
+if (existsSync(preserveTmp)) {
+  cpSync(join(preserveTmp, "products"), PRESERVE_IMG, { recursive: true });
+  rmSync(preserveTmp, { recursive: true, force: true });
+}
 cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
 for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
   cpSync(join(SRC, f), join(DIST, f));

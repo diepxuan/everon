@@ -19,6 +19,14 @@
 // so với 189 SP cũ sẽ kích gate oan). Workflow chạy: validate từng
 // wrapper (không --prev) -> export gộp -> validate products.json --prev.
 import { readFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/* Ảnh crawl là OUTPUT -> nằm trong docs/. local_path trong manifest ghi dạng
+   "assets/img/products/..." (giống URL), nên khi kiểm tra file phải neo vào
+   docs/, không phải gốc repo. */
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const flat = (p) => resolve(REPO_ROOT, 'docs', String(p).replace(/^\/+/, ''));
 
 const KNOWN_CATEGORIES = new Set(['bo-chan-ga', 'dem', 'dem-k-bedding', 'k-bedding', 'tre-em', 'bo-chan-ga-artemis', 'ga', 'vo-goi', 'chan-va-vo-chan', 'ruot', 'goi', 'phu-kien']); // mo 26/11/2026: toan bo catalog (12 danh muc)
 
@@ -158,7 +166,7 @@ if (manifestFile) {
           const e = entries[m.source_url];
           if (!e) { missing++; continue; }
           if (e.local_path !== m.src) { mismatch++; errors.push(`${p.sku}: manifest local_path ${e.local_path} khac media.src ${m.src}`); }
-          if (!existsSync(e.local_path)) { missingFile++; errors.push(`${p.sku}: file anh tu luu khong ton tai: ${e.local_path}`); }
+          if (!existsSync(flat(e.local_path))) { missingFile++; errors.push(`${p.sku}: file anh tu luu khong ton tai: ${e.local_path}`); }
         }
       }
       let orphans = 0;

@@ -31,10 +31,15 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-/* Repo đã tách src/ (nguồn) và dist/ (output build). Script sync làm việc
-   trên NGUỒN: data/ và assets/ nằm trong src/. Vì vậy ROOT trỏ vào src/,
-   không phải gốc repo. */
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
+/* Repo tách src/ (nguồn) và docs/ (output — GitHub Pages phục vụ trực tiếp).
+   - Dữ liệu catalog (products.json, image-manifest.json, ...) là NGUỒN -> src/
+   - Ảnh crawl về là OUTPUT (sinh tự động, 1900+ file) -> docs/assets/img/
+     để KHÔNG tồn tại 2 bản trong repo.
+   Runtime local_path vẫn ghi dạng "assets/img/products/..." (giống URL site);
+   khi ghi/kiểm tra file thì neo vào DOCS_ROOT. */
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOT = resolve(REPO_ROOT, 'src');       // data/, manifest
+const DOCS_ROOT = resolve(REPO_ROOT, 'docs'); // ảnh crawl về
 const USER_AGENT =
   'everon-site-sync-images/1.0 (+https://everon.site; distributor: Cong ty TNHH Diep Xuan; contact via everon.site)';
 
@@ -167,7 +172,7 @@ async function main() {
   let done = 0;
 
   async function processOne(job, idx) {
-    const outPath = resolve(ROOT, job.local_path);
+    const outPath = resolve(DOCS_ROOT, job.local_path);
     const entry = manifest.images[job.source_url];
     if (!FORCE && entry && entry.local_path === job.local_path && existsSync(outPath)) {
       stats.skipped++;
@@ -197,11 +202,11 @@ async function main() {
         const msg = `${job.sku} ${job.source_url}: chuyen WebP loi (${convErr.message}) — giu dinh dang goc ${finalPath}`;
         warnings.push(msg);
         console.log('  [canh-bao]', msg);
-        srcUpdates.set(job.source_url, finalPath.replace(ROOT + '/', ''));
+        srcUpdates.set(job.source_url, finalPath.replace(DOCS_ROOT + '/', ''));
       }
       const size = await probeSize(finalPath);
       manifest.images[job.source_url] = {
-        local_path: finalPath.replace(ROOT + '/', ''),
+        local_path: finalPath.replace(DOCS_ROOT + '/', ''),
         sha256: hash,
         bytes,
         format,
@@ -240,7 +245,7 @@ async function main() {
     if (!seenSource.has(url)) {
       const old = manifest.images[url];
       const p = resolve(ROOT, old.local_path);
-      if (p.startsWith(join(ROOT, 'assets', 'img', 'products') + '/') && existsSync(p)) {
+      if (p.startsWith(join(DOCS_ROOT, 'assets', 'img', 'products') + '/') && existsSync(p)) {
         try { rmSync(p); } catch { /* bo qua */ }
       }
       delete manifest.images[url];
