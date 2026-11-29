@@ -254,6 +254,12 @@ jobs:
           console.log('Da soan mo ta PR (' + lines.length + ' dong).');
           "
 
+      - name: Prerender trang chi tiết (SPA Phase 3, SEO cho bot không chạy JS)
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
+        run: |
+          node scripts/prerender.mjs
+          echo "Số trang chi tiết đã sinh: $(find san-pham -name index.html | wc -l)"
+
       - name: Dọn file trung gian (chỉ commit dữ liệu + ảnh)
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |

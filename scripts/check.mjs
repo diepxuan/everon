@@ -57,13 +57,22 @@ const EXPECTED_CATEGORIES = [
 const CAT_SLUGS = EXPECTED_CATEGORIES.map((c) => c.slug);
 
 /* ---------- 1. Kiểm tra tĩnh ---------- */
+/* .prerender/ là output build (sinh bởi scripts/prerender.mjs), không phải
+   source — không quét ở đây; có block kiểm tra riêng ở Phase 3. */
 const files = walk(root, []).filter(
-  (f) => /\.(html|css|js)$/.test(f) && !f.includes("/scripts/")
+  (f) => /\.(html|css|js)$/.test(f) && !f.includes("/scripts/") && !f.includes("/.prerender/")
 );
+/* Trang chi tiết prerender (san-pham/<sku>/index.html) là output sinh tự
+   động, không phải trang viết tay — không áp các check markup header/footer
+   của 22 trang tĩnh. Có block kiểm tra riêng cho chúng ở Phase 3. */
+const isPrerenderedDetail = (rel) => /^san-pham\/[^/]+\/index\.html$/.test(rel);
 for (const f of files) {
+  const relF = f.replace(root + "/", "");
+  /* Ảnh fallback source_url của SP chưa tải về vẫn trỏ everon.com (hợp lệ). */
+  if (isPrerenderedDetail(relF)) continue;
   const src = readFileSync(f, "utf8");
   check(
-    "không chứa everon.com/dreamland.vn: " + f.replace(root + "/", ""),
+    "không chứa everon.com/dreamland.vn: " + relF,
     !/everon\.com|dreamland\.vn/i.test(src)
   );
 }
@@ -84,7 +93,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 /* Menu header (gọn 2026-11-26): chỉ còn Sản phẩm ▾ | Bộ sưu tập ▾,
    logo link về trang chủ; ô tìm kiếm ở header (?q=). Link dùng đường
    dẫn tương đối theo từng trang ("../" ở trang danh mục). */
-for (const f of files.filter((x) => x.endsWith(".html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   /* 404.html là shell SPA: route tuyệt đối từ gốc domain ("/"), không
@@ -162,7 +171,7 @@ check(
   "site.json: 241 có đánh giá 4.7 (3 đánh giá), MG15 không ghi đánh giá",
   !!loc241 && loc241.rating === 4.7 && loc241.reviews === 3 && !!locMG && !("rating" in locMG)
 );
-for (const f of files.filter((x) => x.endsWith(".html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   check("HTML có cả 2 địa chỉ showroom: " + rel, src.includes("241 Trần Hưng Đạo") && src.includes("MG15 Shophouse Vincom"));
@@ -186,7 +195,7 @@ check("C: hero trang chủ có slogan Chăn ga gối đệm cao cấp!", indexSr
 check("B: logo Điệp Xuân tự host tồn tại (assets/img/logo-diep-xuan.svg)", existsSync(join(root, "assets/img/logo-diep-xuan.svg")) && statSync(join(root, "assets/img/logo-diep-xuan.svg")).size > 1000);
 check("B: logo Đ đặt trên chip trắng bo tròn (mẫu DreamLand: .brand-logo 34px)", /\.brand-logo \{[^}]*background: #fff;[^}]*border-radius: 9px/.test(cssSrc) && cssSrc.includes(".footer-logo-dx { height: 24px;"));
 check("B: drawer hiện đủ cụm logo (chip Đ + EVERON/ĐIỆP XUÂN, không ẩn logo)", !cssSrc.includes(".drawer-brand .brand-logo { display: none; }") && cssSrc.includes(".drawer-text { display: flex;") && /\.drawer-brand em \{[^}]*color: var\(--rust-light\)/.test(cssSrc));
-for (const f of files.filter((x) => x.endsWith(".html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
@@ -293,6 +302,43 @@ check("P2: redirect chỉ áp dụng cho san-pham.html cũ", appJs.includes("san
 check("P2: app.js có setMeta (canonical + description)", appJs.includes("function setMeta") && appJs.includes('rel="canonical"'));
 check("P2: route notfound có noindex", appJs.includes("noindex, follow"));
 check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_ORIGIN__ || "https://everon.site"'));
+
+/* ---------- SPA Phase 3: prerender ---------- */
+const preRoot = join(root, ".prerender");
+check("P3: có scripts/prerender.mjs", existsSync(join(root, "scripts/prerender.mjs")));
+if (existsSync(preRoot)) {
+  const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const details = [...new Set(preProducts.map((p) => p.sku))];
+  const missing = details.filter((sku) => !existsSync(join(preRoot, "san-pham", sku, "index.html")));
+  check("P3: prerender đủ 437 trang chi tiết", details.length === 437 && missing.length === 0,
+    missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
+  check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
+  check("P3: có robots.txt", existsSync(join(preRoot, "robots.txt")));
+  if (existsSync(join(preRoot, "sitemap.xml"))) {
+    const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+    const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    check("P3: sitemap có 458 URL (1 + 12 + 437 + 8)", locs.length === 458, "có " + locs.length);
+    check("P3: sitemap có URL sản phẩm dạng sạch", locs.some((u) => /\/san-pham\/[^/]+\/$/.test(u)));
+    check("P3: sitemap chứa đủ 12 danh mục", CAT_SLUGS.every((s) => locs.includes("https://everon.site/" + s + "/")));
+  }
+  if (existsSync(join(preRoot, "robots.txt"))) {
+    const rb = readFileSync(join(preRoot, "robots.txt"), "utf8");
+    check("P3: robots.txt trỏ sitemap", rb.includes("Sitemap: https://everon.site/sitemap.xml"));
+    check("P3: robots.txt chặn /404.html", rb.includes("Disallow: /404.html"));
+  }
+  /* Mẫu: trang chi tiết đầu tiên phải có nội dung thật, không phải shell rỗng. */
+  const sample = details[0];
+  const sp = join(preRoot, "san-pham", sample, "index.html");
+  if (existsSync(sp)) {
+    const html = readFileSync(sp, "utf8");
+    check("P3: trang chi tiết mẫu có <h1> + bảng giá + canonical",
+      /<h1>[^<]+<\/h1>/.test(html) && html.includes("variant-table") && html.includes('rel="canonical"'));
+    check("P3: trang chi tiết mẫu có __SKU__ để app.js hydrate", html.includes("window.__SKU__"));
+    check("P3: trang chi tiết mẫu có lang=vi", html.includes('lang="vi"'));
+  }
+} else {
+  skip("P3: kiểm tra output prerender", "chưa chạy node scripts/prerender.mjs");
+}
 /* Mọi trang tĩnh phải có canonical đúng (sau redirect 301 của Pages). */
 const EXPECT_CANON = {
   "index.html": "https://everon.site/",
@@ -313,7 +359,7 @@ check("index.html: main có id=app (dùng chung shell)", (() => {
   const s = readFileSync(join(root, "index.html"), "utf8");
   return s.includes('<main id="app">') || s.includes("<main id='app'>");
 })());
-for (const f of files.filter((x) => x.endsWith(".html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const pfx = rel === "404.html" ? "/" : rel.includes("/") ? "../" : "";
@@ -326,7 +372,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 /* Dọn dẹp 26/11/2026: bỏ 2 dòng GPDKKD/Xưởng cũ trong footer (đã có ở dòng cuối). */
   check("footer gọn: không còn 2 dòng GPDKKD/Xưởng cũ: " + rel, !footer.includes("Xưởng: Khu làng nghề") && !footer.includes("GPDKKD: 3100349022."));
 }
-for (const f of files.filter((x) => x.endsWith(".html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const s = (src.match(/<section class="showroom"[\s\S]*?<\/section>/) || [""])[0];
