@@ -64,23 +64,52 @@
   }
 
   /* ---------- tầng đọc dữ liệu (điểm duy nhất) ---------- */
-  var cache = null;
   function fetchJSON(rel) {
     return fetch(DATA_BASE + rel).then(function (r) {
       if (!r.ok) throw new Error("Không tải được " + rel + " (" + r.status + ")");
       return r.json();
     });
   }
+  /* Trang chủ + danh mục chỉ cần BẢN NHẸ data/catalog.json (~344 KB) thay vì
+     products.json đầy đủ (~5.7 MB): có id, tên, giá, danh mục, cover — đủ để
+     vẽ card. Trang chi tiết tải thêm đúng 1 file data/product/<sku>.json
+     (~2 KB) cho SP đang xem. products.json vẫn là nguồn sự thật cho sync +
+     build và là đường lui nếu thiếu file riêng.
+
+     Cache trong biến `cache` (persist qua các lần điều hướng SPA), nên bấm
+     tiếp nhiều trang không fetch lại. */
+  var cache = null;
+  var productCache = {};
   function loadData() {
     if (cache) return Promise.resolve(cache);
     return Promise.all([
-      fetchJSON("products.json"),
+      fetchJSON("catalog.json"),
       fetchJSON("site.json"),
       fetchJSON("categories.json")
     ]).then(function (res) {
       cache = { products: res[0], site: res[1], categories: res[2] };
       return cache;
     });
+  }
+
+  /* Tải đầy đủ 1 SP (có media + variants chi tiết). Ưu tiên file riêng;
+     thiếu/hỏng thì fallback products.json để trang chi tiết không chết. */
+  function loadProduct(sku) {
+    if (productCache[sku]) return Promise.resolve(productCache[sku]);
+    return fetchJSON("product/" + encodeURIComponent(sku) + ".json")
+      .catch(function () {
+        return fetchJSON("products.json").then(function (list) {
+          var hit = (list || []).filter(function (x) {
+            return x.sku === sku || x.slug === sku;
+          })[0];
+          if (!hit) throw new Error("Không tìm thấy sản phẩm " + sku);
+          return hit;
+        });
+      })
+      .then(function (p) {
+        productCache[sku] = p;
+        return p;
+      });
   }
 
   /* ---------- liên kết nội bộ + Zalo ---------- */
@@ -122,9 +151,15 @@
   }
 
   /* ---------- dữ liệu sản phẩm ---------- */
+  /* Bản đầy đủ (products.json / product/<sku>.json) có `media`; bản nhẹ
+     (catalog.json) chỉ có `cover` gọn. Đọc được cả hai để card trên trang
+     chủ/danh mục vẫn hiện ảnh khi dùng catalog nhẹ. */
   function coverMedia(p) {
-    var m = (p.media || []).find(function (x) { return x.role === "cover"; }) || (p.media || [])[0];
-    return m || null;
+    if (!p) return null;
+    var media = p.media || [];
+    var m = media.filter(function (x) { return x.role === "cover"; })[0] || media[0];
+    if (m) return m;
+    return p.cover || null;
   }
   /* Đường dẫn ảnh hiển thị: ưu tiên ảnh tự lưu trong repo (m.src),
      chưa có thì dùng source_url. Không hardcode tên miền nguồn ở đây —
@@ -771,9 +806,15 @@
     var sku = (window.__SKU__ || params.get("sku") || "").trim();
     var box = document.getElementById("product-detail");
     var notFound = document.getElementById("not-found");
-    var p = data.products.find(function (x) {
-      return x.sku.toLowerCase() === sku.toLowerCase() || x.slug === sku.toLowerCase();
-    });
+
+    /* catalog.json chỉ có thông tin card; trang chi tiết cần media + variants
+       -> tải đúng 1 file data/product/<sku>.json (~2 KB). */
+    loadProduct(sku)
+      .then(function (full) { renderDetail(site, sku, full); })
+      .catch(function () { renderDetail(site, sku, null); });
+    return;
+
+    function renderDetail(site, sku, p) {
     if (!p) {
       if (box) box.style.display = "none";
       if (notFound) {
@@ -1006,6 +1047,7 @@
       if (wrap) wrap.innerHTML = renderInfo();
       bindSite(site);
     });
+    } /* end renderDetail */
   }
 
   /* ---------- nút liên hệ nổi (1 nút tròn trắng góc dưới-phải) ---------- */

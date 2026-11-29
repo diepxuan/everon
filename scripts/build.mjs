@@ -252,6 +252,42 @@ if (existsSync(preserveTmp)) {
   rmSync(preserveTmp, { recursive: true, force: true });
 }
 cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
+
+/* ---------- payload tách nhẹ (học từ dreamland) ----------
+   products.json đầy đủ 5.7 MB, trong khi trang chủ/danh mục chỉ cần thông
+   tin card. Sinh thêm:
+     data/catalog.json          bản nhẹ (~250 KB) cho list
+     data/product/<sku>.json    ~2 KB mỗi SP, trang chi tiết tải đúng 1 file
+   products.json vẫn giữ trong docs/data/ làm nguồn sự thật + đường lui
+   (trang chi tiết có fallback tải products.json nếu thiếu file riêng). */
+{
+  const coverOf = (pr) => {
+    const media = pr.media || [];
+    const m = media.find((x) => x.role === "cover") || media[0];
+    if (!m) return null;
+    // chỉ giữ trường giao diện đọc
+    return { src: m.src || "", source_url: m.source_url || "", alt: m.alt || "" };
+  };
+  const catalog = products.map((pr) => ({
+    id: pr.id,
+    sku: pr.sku,
+    slug: pr.slug,
+    name: pr.name,
+    price: pr.price,
+    compare_at_price: pr.compare_at_price,
+    status: pr.status,
+    category_ids: pr.category_ids || [],
+    collection_ids: pr.collection_ids || [],
+    variant_count: (pr.variants || []).length,
+    attributes: pr.attributes || {},
+    cover: coverOf(pr),
+  }));
+  write("data/catalog.json", JSON.stringify(catalog) + "\n");
+  for (const pr of products) {
+    write("data/product/" + pr.sku + ".json", JSON.stringify(pr) + "\n");
+  }
+  console.log(`[build] payload nhẹ: catalog.json ${catalog.length} SP + ${products.length} file product/`);
+}
 for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
   cpSync(join(SRC, f), join(DIST, f));
 }
