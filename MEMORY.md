@@ -28,7 +28,7 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 - **Ảnh 2 cấp fallback:** local `assets/img/products/<sku>/*.webp` → `source_url` trên `everon.com` → ẩn. 189/437 SP đủ ảnh local; 248 SP còn dùng fallback.
 - **Sync tự động:** GitHub Action `sync.yml`, cron `0 */3 * * *`, chunk 60 SP từ `data/crawl-queue.json` (735 URL), mở PR để Sếp duyệt, safety gate chặn mất catalog >10% hoặc giá = 0.
 - **Verification gate bắt buộc trước commit:** `node scripts/check.mjs` phải 0 FAIL.
-- **Cache-bust version hiện tại:** `style.css?v=7`, `app.js?v=3`. Đổi CSS/JS phải tăng version trên mọi trang.
+- **Cache-bust:** chỉ áp dụng cho CSS (`style.css?v=7`, tăng version khi đổi CSS trên mọi trang). **`app.js` KHÔNG dùng cache-bust** — luôn là đường dẫn trần `assets/js/app.js` (Sếp chốt 2026-11-29).
 - **Số liệu sản phẩm lấy từ `everon.com`** là nguồn sự thật. Không tự sửa, không bịa.
 - **Phạm vi site là "giới thiệu"** — không đặt hàng/thanh toán trên site.
 - **Hosting:** GitHub Pages, build từ `main` (root), custom domain `everon.site` (file `CNAME` có trên `main`).
@@ -120,7 +120,7 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 - [ ] **Dọn 33 branch remote** — squash-merge không xoá branch nguồn. Làm bằng tay theo danh sách PR đã merge (`gh pr list --state merged`), không dùng `git branch --merged`.
 - [ ] **Dữ liệu lệch giữa `sync-state.json` (743 SP nguồn) và `categories.json` (650)** — chốt file nào là chuẩn trước lần sync tới, tránh safety gate hiểu sai.
 - [ ] **Pháp lý scraping everon.com** — chưa có văn bản đồng ý của Everpia trong repo. Sếp tự chịu trách nhiệm; nên xin phép chính thức.
-- [ ] **Số `app.js?v=3` chưa được check.mjs kiểm tra** — bổ sung check cache-bust cho JS tương tự CSS nếu muốn chặt hơn.
+- [x] **Đã bỏ cache-bust `app.js`** (2026-11-29) và thêm check `check.mjs` chặn `app.js?v=` tái xuất hiện.
 
 ### Ưu tiên thấp (P3)
 
