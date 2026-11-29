@@ -98,6 +98,8 @@ export const SCRIPTS = [
   "assets/js/router.js",
   "assets/js/views.js",
   "assets/js/app.js",
+  /* spa.js sau app.js: cần window.EveronUI đã có để gọi reboot(). */
+  "assets/js/spa.js",
 ];
 
 /* ---------- ghép trang hoàn chỉnh ---------- */

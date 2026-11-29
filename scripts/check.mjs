@@ -324,6 +324,50 @@ if (existsSync(preRoot)) {
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
   /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
    không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
+/* ---------- keep-products + zero-price allowlist ---------- */
+check("data: có keep-products.json", existsSync(join(repoRoot, "src/data/keep-products.json")));
+check("data: có zero-price-allowed.json", existsSync(join(repoRoot, "src/data/zero-price-allowed.json")));
+check("app.js: giá 0 hiển thị 'Liên hệ'", appJs.includes('return "Liên hệ"'));
+check("sitemap: có <priority> cho từng URL", (() => {
+  const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+  const locs = (sm.match(/<loc>/g) || []).length;
+  const prios = (sm.match(/<priority>/g) || []).length;
+  return locs > 0 && locs === prios;
+})());
+check("sitemap: có <changefreq>", readFileSync(join(preRoot, "sitemap.xml"), "utf8").includes("<changefreq>"));
+check("sitemap: lastmod KHÔNG phải ngày build hôm nay (lấy từ sync-state)", (() => {
+  const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+  return sm.includes("<lastmod>2026-11-29</lastmod>");
+})());
+/* ---------- SPA router (điều hướng không reload) ---------- */
+const spaPath = join(preRoot, "assets/js/spa.js");
+check("SPA: có assets/js/spa.js", existsSync(spaPath));
+if (existsSync(spaPath)) {
+  const spa = readFileSync(spaPath, "utf8");
+  check("SPA: dùng pushState + popstate", spa.includes("history.pushState") && spa.includes("popstate"));
+  check("SPA: có prefetch khi hover", spa.includes("function prefetch") && spa.includes("mouseover"));
+  check("SPA: gọi closeDrawerIfOpen trước reboot (tránh drawer kẹt)",
+    spa.indexOf("closeDrawerIfOpen") < spa.indexOf("ui.reboot") && spa.includes("window.EveronUI"));
+  check("SPA: fallback location.href khi lỗi", spa.includes("location.href = url"));
+  check("SPA: cập nhật title + canonical khi chuyển trang", spa.includes("document.title = page.title") && spa.includes('link[rel="canonical"]'));
+}
+check("app.js: phơi reboot + closeDrawerIfOpen qua EveronUI",
+  appJs.includes("closeDrawerIfOpen: closeDrawerIfOpen") && appJs.includes("reboot: reboot"));
+check("layout: nạp spa.js sau app.js", (() => {
+  const l = readFileSync(join(repoRoot, "src/templates/layout.mjs"), "utf8");
+  return l.indexOf('"assets/js/app.js"') < l.indexOf('"assets/js/spa.js"');
+})());
+check("payload: có catalog.json nhẹ", existsSync(join(preRoot, "data/catalog.json")));
+check("payload: catalog.json nhỏ hơn products.json ít nhất 10 lần", (() => {
+  const a = statSync(join(preRoot, "data/catalog.json")).size;
+  const b = statSync(join(preRoot, "data/products.json")).size;
+  return a * 10 < b;
+})());
+check("payload: có data/product/<sku>.json cho từng SP", (() => {
+  const prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  return prods.every((p) => existsSync(join(preRoot, "data/product", p.sku + ".json")));
+})());
+check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
 check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));

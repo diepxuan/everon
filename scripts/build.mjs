@@ -42,7 +42,9 @@ const layout = await import(pathToFileURL(join(SRC, "templates/layout.mjs")).hre
 const { page, esc, POLICY_LINKS, ORIGIN } = layout;
 
 /* ---------- helpers dùng chung ---------- */
-const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+/* Giá 0 = hàng trưng bày -> "Liên hệ" (khớp app.js để HTML tĩnh và bản
+   render bằng JS hiển thị giống nhau). */
+const vnd = (n) => (Number(n || 0) <= 0 ? "Liên hệ" : Number(n || 0).toLocaleString("vi-VN") + "đ");
 
 function isOOS(p) {
   const vs = p.variants || [];
@@ -250,6 +252,42 @@ if (existsSync(preserveTmp)) {
   rmSync(preserveTmp, { recursive: true, force: true });
 }
 cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
+
+/* ---------- payload tách nhẹ (học từ dreamland) ----------
+   products.json đầy đủ 5.7 MB, trong khi trang chủ/danh mục chỉ cần thông
+   tin card. Sinh thêm:
+     data/catalog.json          bản nhẹ (~250 KB) cho list
+     data/product/<sku>.json    ~2 KB mỗi SP, trang chi tiết tải đúng 1 file
+   products.json vẫn giữ trong docs/data/ làm nguồn sự thật + đường lui
+   (trang chi tiết có fallback tải products.json nếu thiếu file riêng). */
+{
+  const coverOf = (pr) => {
+    const media = pr.media || [];
+    const m = media.find((x) => x.role === "cover") || media[0];
+    if (!m) return null;
+    // chỉ giữ trường giao diện đọc
+    return { src: m.src || "", source_url: m.source_url || "", alt: m.alt || "" };
+  };
+  const catalog = products.map((pr) => ({
+    id: pr.id,
+    sku: pr.sku,
+    slug: pr.slug,
+    name: pr.name,
+    price: pr.price,
+    compare_at_price: pr.compare_at_price,
+    status: pr.status,
+    category_ids: pr.category_ids || [],
+    collection_ids: pr.collection_ids || [],
+    variant_count: (pr.variants || []).length,
+    attributes: pr.attributes || {},
+    cover: coverOf(pr),
+  }));
+  write("data/catalog.json", JSON.stringify(catalog) + "\n");
+  for (const pr of products) {
+    write("data/product/" + pr.sku + ".json", JSON.stringify(pr) + "\n");
+  }
+  console.log(`[build] payload nhẹ: catalog.json ${catalog.length} SP + ${products.length} file product/`);
+}
 for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
   cpSync(join(SRC, f), join(DIST, f));
 }
@@ -342,18 +380,33 @@ if (existsSync(join(SRC, "pages/404.html"))) {
 
 // 8. sitemap + robots
 {
-  const urls = [
-    ORIGIN + "/",
-    ...categories.map((c) => ORIGIN + "/" + c.slug + "/"),
-    ...products.map((p) => ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/"),
-    ...POLICY_LINKS.map(([h]) => ORIGIN + "/" + h),
-  ];
-  const today = new Date().toISOString().slice(0, 10);
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-</urlset>
-`);
+  /* lastmod lấy từ sync-state (thời điểm CÀO), KHÔNG dùng ngày build: build
+     chạy mỗi lần deploy nên nếu lấy ngày build thì Google thấy trang nào
+     cũng "mới hôm nay" -> giảm độ tin cậy của lastmod. */
+  let siteLastmod = "2026-11-29";
+  try {
+    const st = JSON.parse(read("data/sync-state.json"));
+    if (st.last_run_at) siteLastmod = String(st.last_run_at).slice(0, 10);
+  } catch { /* chưa có sync-state: dùng mốc mặc định */ }
+
+  /* priority giúp Google hiểu trang nào quan trọng hơn trong 458 URL. */
+  const entries = [];
+  entries.push({ loc: ORIGIN + "/", prio: "1.0", freq: "daily" });
+  for (const c of categories) entries.push({ loc: ORIGIN + "/" + c.slug + "/", prio: "0.8", freq: "weekly" });
+  for (const pr of products) entries.push({ loc: ORIGIN + "/san-pham/" + encodeURIComponent(pr.sku) + "/", prio: "0.6", freq: "weekly" });
+  for (const [h] of POLICY_LINKS) {
+    const prio = ["he-thong-cua-hang.html", "huong-dan-mua-hang.html", "cau-hoi-thuong-gap.html"].includes(h) ? "0.5" : "0.3";
+    entries.push({ loc: ORIGIN + "/" + h, prio, freq: "monthly" });
+  }
+  const body = entries.map((x) =>
+    "  <url>\n" +
+    "    <loc>" + x.loc + "</loc>\n" +
+    "    <lastmod>" + siteLastmod + "</lastmod>\n" +
+    "    <changefreq>" + x.freq + "</changefreq>\n" +
+    "    <priority>" + x.prio + "</priority>\n" +
+    "  </url>"
+  ).join("\n");
+  write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n");
   write("robots.txt", `User-agent: *
 Allow: /
 Disallow: /404.html

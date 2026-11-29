@@ -1408,6 +1408,47 @@ async function buildVariantsMattress(base, defVar, productSku) {
   return { variants, coverage, defSel, defTypeId, defHeightId, defSizeId, defSetTxt, defSizeTxt };
 }
 // ---------- Main ----------
+/* ---------- giữ SP theo src/data/keep-products.json ----------
+   Mục đích: SP đã bị gỡ khỏi everon.com nhưng anh muốn GIỮ trên everon.site.
+   Danh sách id/sku/slug trong file — sync đọc mỗi lần chạy; muốn giữ thêm
+   chỉ sửa JSON, không sửa code. Thiếu/hỏng file -> bỏ qua, sync chạy như cũ. */
+const KEEP_FILE = resolve(ROOT, 'data', 'keep-products.json');
+
+function loadKeptKeys() {
+  try {
+    const raw = JSON.parse(readFileSync(KEEP_FILE, 'utf8'));
+    const list = raw.products ?? raw.kept ?? raw;
+    if (!Array.isArray(list)) return [];
+    return [...new Set(list.filter((s) => typeof s === 'string' && s))];
+  } catch {
+    return [];
+  }
+}
+
+/* Chèn lại SP trong keep-list (không còn trên nguồn) từ bản products.json cũ,
+   đúng vị trí cũ. SP nào nguồn có lại thì đã nằm trong `out` -> không chèn
+   trùng. Trả về danh sách khoá đã khôi phục để ghi log. */
+function restoreKeptProducts(out, oldByKey, oldOrder, keptKeys) {
+  const restored = [];
+  const outKeys = new Set();
+  for (const p of out) { outKeys.add(p.id); outKeys.add(p.sku); outKeys.add(p.slug); }
+  for (const key of oldOrder) {
+    if (!keptKeys.includes(key)) continue;
+    const old = oldByKey.get(key);
+    if (!old) continue;
+    if (outKeys.has(old.id) || outKeys.has(old.sku) || outKeys.has(old.slug)) continue;
+    const at = oldOrder.indexOf(key);
+    const before = oldOrder.slice(0, at).filter((k) => {
+      const q = oldByKey.get(k);
+      return q && (outKeys.has(q.id) || outKeys.has(q.sku) || outKeys.has(q.slug));
+    }).length;
+    out.splice(before, 0, old);
+    outKeys.add(old.id); outKeys.add(old.sku); outKeys.add(old.slug);
+    restored.push(key);
+  }
+  return restored;
+}
+
 async function main() {
   mkdirSync(`${ROOT}/data`, { recursive: true });
   if (DISCOVER_ALL) { await discoverAll(); return; }
@@ -1683,6 +1724,27 @@ async function main() {
   // diff va thu tu hien thi mac dinh tren trang danh muc.
   const orderIdx = new Map(urls.map((u, i) => [u, i]));
   products.sort((a, b) => (orderIdx.get(a.source?.url) ?? 1e9) - (orderIdx.get(b.source?.url) ?? 1e9));
+
+  /* Giữ SP người dùng đã chốt GIỮ LẠI dù nguồn đã gỡ (keep-products.json).
+     Chỉ áp dụng chế độ full / last-chunk (khi ta có toàn bộ catalog); chế độ
+     hàng đợi chỉ cào 1 batch nên không đủ ngữ cảnh để khôi phục. */
+  let keptRestored = [];
+  if (FULL || QUEUE_MODE) {
+    const keptKeys = loadKeptKeys();
+    if (keptKeys.length) {
+      const oldByKey = new Map();
+      const oldOrder = [];
+      for (const p of prevProducts) {
+        for (const k of [p.id, p.sku, p.slug]) {
+          if (k && !oldByKey.has(k)) { oldByKey.set(k, p); }
+        }
+        if (p.slug) oldOrder.push(p.slug);
+        else if (p.id) oldOrder.push(p.id);
+      }
+      keptRestored = restoreKeptProducts(products, oldByKey, oldOrder, keptKeys);
+      if (keptRestored.length) console.log(`[keep] Giu lai ${keptRestored.length} SP da chot: ${keptRestored.join(', ')}`);
+    }
+  }
   const out = {
     schema_version: 1,
     // partial: true khi cao theo hang doi — wrapper chi chua batch vua cao,
@@ -1702,6 +1764,7 @@ async function main() {
     changed_urls: changedUrls.length,
     reused_unchanged: reusedUnchanged,
     full_scan: FULL,
+    kept_restored: keptRestored,
     success: products.length,
     skipped: skipped.length,
     out_of_stock: products.filter((p) => p.status === 'out_of_stock').length,

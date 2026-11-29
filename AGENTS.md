@@ -28,7 +28,10 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Nguồn | `src/` | `templates/` (layout), `pages/` (nội dung), `assets/` (**chỉ logo + css + js**), `data/` (JSON). Sửa nội dung ở đây |
 | Output | `docs/` | Sinh bởi `scripts/build.mjs`; **GitHub Pages phục vụ trực tiếp**. KHÔNG sửa tay |
 | Ảnh crawl | `docs/assets/img/products/` | **Output**, do `scripts/sync/images.mjs` ghi. KHÔNG nằm trong `src/`. Build preserve thư mục này |
-| Build | `scripts/build.mjs` | src → docs: 12 danh mục + 437 SP + 8 policy + sitemap + robots |
+| Build | `scripts/build.mjs` | src → docs: 12 danh mục + 437 SP + 8 policy + sitemap + robots + `data/catalog.json` + `data/product/<sku>.json` |
+| SPA router | `src/assets/js/spa.js` | Điều hướng không reload: fetch + thay `<main>` + pushState + prefetch. Gọi `EveronUI.reboot()` sau khi hoán đổi |
+| Payload | `data/catalog.json` (nhẹ) + `data/product/<sku>.json` | Trang chủ/danh mục đọc catalog; chi tiết tải 1 file riêng. `products.json` là nguồn sự thật |
+| Chính sách sync | `src/data/keep-products.json`, `src/data/zero-price-allowed.json` | Giữ SP đã gỡ khỏi nguồn; cho phép giá 0 (hiện "Liên hệ"). Sync đọc mỗi lần chạy |
 | Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
 | Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
 | Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |

@@ -12,6 +12,45 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-30 (học từ dreamland — 6 tính năng)
+
+So sánh trực tiếp với `/data/dreamland` (516 SP, 644 trang) để tìm tính năng everon chưa có.
+
+### 1. `keep-products.json` — giữ SP đã ngừng bán
+
+SP bị gỡ khỏi everon.com nhưng anh muốn giữ trên site. `scrape-full.mjs` khôi phục từ bản cũ, đúng vị trí catalog. Muốn giữ thêm: sửa JSON, không sửa code.
+
+### 2. `zero-price-allowed.json` — kiểm soát giá 0
+
+SP giá 0 trong danh sách → hợp lệ, hiển thị **"Liên hệ"**. Giá 0 ngoài danh sách vẫn là lỗi, `validate.mjs` chặn. Sửa ở `validate.mjs` (price + variant price + safety gate), `app.js` + `build.mjs` (`vnd(0)` → "Liên hệ").
+
+### 3. Payload tách nhẹ
+
+| | Trước | Sau |
+|---|---|---|
+| Trang chủ/danh mục | `products.json` **238,8 KB gzip** | `catalog.json` **30,5 KB gzip** |
+| Trang chi tiết | tải cả 5,7 MB | `product/<sku>.json` **~2 KB** |
+
+`products.json` vẫn giữ làm nguồn sự thật + đường lui.
+
+### 4. SPA router — điều hướng không reload
+
+`src/assets/js/spa.js`: click link nội bộ → fetch (cache) → thay `<main>` → cập nhật title/meta/canonical → `pushState`. Prefetch khi hover, giữ scroll khi Back, progressive enhancement.
+
+### 5. Sitemap priority + lastmod thật
+
+`priority` 1.0 chủ / 0.8 danh mục / 0.6 SP / 0.5-0.3 policy; `changefreq` daily/weekly/monthly. `lastmod` lấy từ `sync-state.last_run_at` — **không phải ngày build** (trước đây build ngày nào cũng đổi, Google mất tin cậy).
+
+### 6. `.github/workflows/check.yml`
+
+Chạy build + gate trên mọi push/PR, tách khỏi sync. PR làm đỏ gate bị chặn tự động.
+
+### Bug phát hiện khi test (giống dreamland)
+
+Mở drawer mobile rồi chuyển trang → drawer kẹt, `body.overflow=hidden` khoá cuộn. Nguyên nhân: `spa.js` gọi `window.EveronAPI` nhưng `app.js` export `window.EveronUI`. Đã sửa và kiểm chứng bằng CDP: `drawer=false`, `overflow=''`.
+
+**Gate:** 2261 → **2280 PASS / 0 FAIL**.
+
 ## 2026-11-29 (tách src/ + docs/)
 
 **Tái cấu trúc để tách nguồn khỏi output.** Trước đây 22 trang HTML, assets, data, san-pham/ (437 trang sinh tự động) trộn chung ở root.
