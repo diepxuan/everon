@@ -102,6 +102,32 @@ export const SCRIPTS = [
   "assets/js/spa.js",
 ];
 
+/* Cache-bust JS theo NỘI DUNG (content hash ngắn).
+   Lý do: GitHub Pages/Cloudflare giữ JS 4 giờ (max-age=14400). Không có
+   cache-bust thì bản mới deploy nhưng khách vẫn chạy bản cũ — đã xảy ra
+   30/11 với spa.js (sửa __CATEGORY__ mà live vẫn cũ).
+   ?v=<hash> đổi mỗi khi file đổi -> URL mới -> cache không dùng lại.
+   Sửa tay không cần bump số: hash tự tính trong build. */
+import { createHash } from "node:crypto";
+import { readFileSync as readRaw } from "node:fs";
+import { join as pathJoin, dirname as pathDirname } from "node:path";
+import { fileURLToPath as toPath } from "node:url";
+
+const REPO_ROOT = pathJoin(pathDirname(toPath(import.meta.url)), "..", "..");
+const hashCache = new Map();
+export function assetVersion(relPath) {
+  if (hashCache.has(relPath)) return hashCache.get(relPath);
+  let v = "";
+  try {
+    const buf = readRaw(pathJoin(REPO_ROOT, "src", relPath));
+    v = createHash("sha1").update(buf).digest("hex").slice(0, 10);
+  } catch {
+    v = "0";
+  }
+  hashCache.set(relPath, v);
+  return v;
+}
+
 /* ---------- ghép trang hoàn chỉnh ---------- */
 export function page({ title, description, canonical, bodyPage, bodyAttrs = "", content, root = "/", extraHead = "", scripts = SCRIPTS }) {
   const r = root;
@@ -116,7 +142,7 @@ ${header({ root: r })}
 ${content}
 </main>
 ${footer({ root: r })}
-${scripts.map((s) => `<script src="${r}${s}"></script>`).join("\n")}
+${scripts.map((s) => `<script src="${r}${s}?v=${assetVersion(s)}"></script>`).join("\n")}
 </body>
 </html>
 `;

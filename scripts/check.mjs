@@ -211,7 +211,10 @@ for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(
   check("logo drawer: đầu drawer chip Đ + EVERON/ĐIỆP XUÂN: " + rel, src.includes('<span class="drawer-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="30"'));
   check("logo header: không còn brand-logo-dx / wordmark Everon trong header+drawer (footer-logo-dx giữ nguyên): " + rel, !src.includes("brand-logo-dx") && !src.includes("logo-everon-trang.png") && src.includes('class="footer-logo-dx"'));
   check("logo header: CSS ?v=7 (cache-bust sau khi đổi CSS): " + rel, src.includes("style.css?v=7"));
-  check("app.js: KHÔNG dùng cache-bust ?v= (dùng đường dẫn trần app.js): " + rel, !/app\.js\?v=/.test(src) && src.includes('src="' + pfx + 'assets/js/app.js"'));
+  /* JS phải có cache-bust ?v=<content-hash>: Pages/Cloudflare giữ JS 4 giờ,
+   không version thì bản mới deploy mà khách vẫn chạy bản cũ (sự cố 30/11). */
+  check("app.js: có cache-bust ?v=<hash> (nội dung đổi -> URL đổi): " + rel,
+    new RegExp('src="' + pfx + 'assets/js/app\\.js\\?v=[a-f0-9]{6,}"').test(src));
 }
 /* D + 8 trang chính sách (file không có trong gói UI → SKIP). */
 const POLICY_PAGES = [

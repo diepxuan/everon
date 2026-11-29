@@ -360,9 +360,16 @@ for (const p of products) {
   }));
 }
 
-// 6. 404 shell (đọc từ src/pages/404.html, đã viết sẵn)
+// 6. 404 shell — inject cache-bust JS giống các trang khác (không dùng
+//    template vì có head/absolute path riêng, nhưng script thì phải version).
 if (existsSync(join(SRC, "pages/404.html"))) {
-  write("404.html", readFileSync(join(SRC, "pages/404.html"), "utf8"));
+  let nf = readFileSync(join(SRC, "pages/404.html"), "utf8");
+  for (const rel of layout.SCRIPTS) {
+    const v = layout.assetVersion(rel);
+    const re = new RegExp('src="/' + rel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"', "g");
+    nf = nf.replace(re, 'src="/' + rel + "?v=" + v + '"');
+  }
+  write("404.html", nf);
 }
 
 // 7. san-pham.html cũ (URL legacy) — render qua template

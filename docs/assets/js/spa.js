@@ -148,7 +148,7 @@
 
   function getPage(url) {
     if (CACHE.has(url)) return Promise.resolve(CACHE.get(url));
-    return fetch(url, { credentials: "same-origin" })
+    return fetch(url, { credentials: "same-origin", cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
