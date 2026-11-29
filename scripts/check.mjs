@@ -73,7 +73,11 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   const src = readFileSync(f, "utf8");
   const hrefs = [...src.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   const bad = hrefs.filter(
-    (h) => /^https?:\/\//i.test(h) && !h.startsWith("https://zalo.me/") && !h.startsWith("https://www.google.com/maps/")
+    (h) => /^https?:\/\//i.test(h)
+      && !h.startsWith("https://zalo.me/")
+      && !h.startsWith("https://www.google.com/maps/")
+      /* canonical/og của chính site: không phải link điều hướng ra ngoài */
+      && !h.startsWith("https://everon.site")
   );
   check("link ngoài chỉ có Zalo + bản đồ Google: " + f.replace(root + "/", ""), bad.length === 0, bad.join(", "));
 }
@@ -281,6 +285,29 @@ if (existsSync(notFoundPath)) {
   check("404.html: lang=vi", nf.includes('lang="vi"') && nf.includes('data-page="spa"'));
 }
 check("app.js: có renderSpa + spaRoute", appJs.includes("function renderSpa") && appJs.includes("function spaRoute"));
+
+/* ---------- SPA Phase 2: URL sạch + canonical ---------- */
+check("P2: productUrl trả /san-pham/<sku>/ (URL sạch)", appJs.includes('ROOT + "san-pham/" + encodeURIComponent(p.sku) + "/"'));
+check("P2: app.js có redirect URL cũ sang URL sạch", appJs.includes("function maybeRedirectLegacy") && appJs.includes("window.location.replace"));
+check("P2: redirect chỉ áp dụng cho san-pham.html cũ", appJs.includes("san-pham\\.html$"));
+check("P2: app.js có setMeta (canonical + description)", appJs.includes("function setMeta") && appJs.includes('rel="canonical"'));
+check("P2: route notfound có noindex", appJs.includes("noindex, follow"));
+check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_ORIGIN__ || "https://everon.site"'));
+/* Mọi trang tĩnh phải có canonical đúng (sau redirect 301 của Pages). */
+const EXPECT_CANON = {
+  "index.html": "https://everon.site/",
+  "san-pham.html": "https://everon.site/san-pham/",
+};
+for (const f of files.filter((x) => x.endsWith(".html") && !x.endsWith("404.html"))) {
+  const rel = f.replace(root + "/", "");
+  const src = readFileSync(f, "utf8");
+  const m = src.match(/<link rel="canonical" href="([^"]+)"/);
+  let want;
+  if (EXPECT_CANON[rel]) want = EXPECT_CANON[rel];
+  else if (rel.endsWith("/index.html")) want = "https://everon.site/" + rel.replace("/index.html", "") + "/";
+  else want = "https://everon.site/" + rel;
+  check("P2: canonical đúng: " + rel, !!m && m[1] === want, m ? m[1] : "(thiếu)");
+}
 check("app.js: initDetail đọc window.__SKU__ (SPA) và vẫn đọc ?sku= (cũ)", appJs.includes("window.__SKU__") && appJs.includes('params.get("sku")'));
 check("index.html: main có id=app (dùng chung shell)", (() => {
   const s = readFileSync(join(root, "index.html"), "utf8");

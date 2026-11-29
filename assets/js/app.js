@@ -80,8 +80,13 @@
   }
 
   /* ---------- liên kết nội bộ + Zalo ---------- */
+  /* URL chi tiết sản phẩm — dạng sạch san-pham/<sku>/ (SPA Phase 2).
+     Dùng ROOT tương đối của trang hiện tại ("../" ở trang danh mục,
+     "/" ở shell 404.html) nên chạy đúng cả root domain và subpath.
+     GitHub Pages trả 404.html cho path này, router render chi tiết.
+     Trang tĩnh cũ san-pham.html?sku= vẫn được router nhận làm legacy. */
   function productUrl(p) {
-    return ROOT + "san-pham.html?sku=" + encodeURIComponent(p.sku);
+    return ROOT + "san-pham/" + encodeURIComponent(p.sku) + "/";
   }
   /* Đường dẫn trang danh mục theo slug (data/categories.json). Mặc định
      không đối số = Bộ chăn ga (giữ tương thích với code cũ). */
@@ -1058,6 +1063,38 @@
   }
 
   /* Dựng markup + gọi render của route. Trả false nếu route không xử lý. */
+  /* Cập nhật <link rel=canonical> + meta description theo route.
+     GitHub Pages phục vụ 404.html cho mọi deep link, nên nếu không set
+     canonical thì Google thấy nhiều URL cùng một nội dung. */
+  function setMeta(canonicalPath, description) {
+    var base = window.__SITE_ORIGIN__ || "https://everon.site";
+    var head = document.head;
+    if (!head) return;
+    var link = head.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      head.appendChild(link);
+    }
+    link.setAttribute("href", base + canonicalPath);
+    if (description) {
+      var m = head.querySelector('meta[name="description"]');
+      if (!m) {
+        m = document.createElement("meta");
+        m.setAttribute("name", "description");
+        head.appendChild(m);
+      }
+      m.setAttribute("content", description);
+    }
+    var og = head.querySelector('meta[property="og:url"]');
+    if (!og) {
+      og = document.createElement("meta");
+      og.setAttribute("property", "og:url");
+      head.appendChild(og);
+    }
+    og.setAttribute("content", base + canonicalPath);
+  }
+
   function renderSpa(route, data) {
     var Views = window.EveronViews;
     var main = document.getElementById("app");
@@ -1079,6 +1116,11 @@
       main.innerHTML = Views.categoryView(cat.slug || cat.id, cat);
       document.title =
         cat.name + " Everon — " + (cat.product_count_on_source || 0) + " mẫu | Everon Điệp Xuân";
+      setMeta(
+        "/" + (cat.slug || cat.id) + "/",
+        (cat.product_count_on_source || 0) + " mẫu " + cat.name +
+          " Everon chính hãng tại Đồng Hới, Quảng Bình — giá niêm yết theo hãng, nhắn Zalo đặt hàng."
+      );
       initCategory(data);
       return true;
     }
@@ -1088,6 +1130,10 @@
       document.body.setAttribute("data-page", "detail");
       main.innerHTML = Views.detailView();
       initDetail(data);
+      setMeta(
+        "/san-pham/" + encodeURIComponent(route.sku) + "/",
+        "Chi tiết sản phẩm " + route.sku + " — Everon chính hãng tại Đồng Hới, Quảng Bình."
+      );
       return true;
     }
 
@@ -1095,14 +1141,39 @@
       document.body.setAttribute("data-page", "notfound");
       main.innerHTML = Views.notFoundView(route.path);
       document.title = "Không tìm thấy trang | Everon Điệp Xuân";
+      /* Trang 404: thêm noindex, không set canonical về chính nó. */
+      var robots = document.head && document.head.querySelector('meta[name="robots"]');
+      if (!robots && document.head) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      if (robots) robots.setAttribute("content", "noindex, follow");
       return true;
     }
 
     return false;
   }
 
+  /* ---------- redirect URL cũ -> URL sạch (SPA Phase 2) ----------
+     Chỉ áp dụng cho trang chi tiết cũ san-pham.html?sku=X. Giữ lại
+     ?q= và ?collection= nếu có để không mất ngữ cảnh tìm kiếm.
+     Dùng location.replace để không thêm entry vào history. */
+  function maybeRedirectLegacy() {
+    if (window.__EVERON_SPA__ === true) return false;
+    var path = window.location.pathname || "";
+    if (!/(^|\/)san-pham\.html$/.test(path)) return false;
+    var params = new URLSearchParams(window.location.search);
+    var sku = (params.get("sku") || "").trim();
+    if (!sku) return false;
+    var base = path.replace(/san-pham\.html$/, "");
+    window.location.replace(base + "san-pham/" + encodeURIComponent(sku) + "/");
+    return true;
+  }
+
   /* ---------- khởi động ---------- */
   function init() {
+    if (maybeRedirectLegacy()) return;
     var page = document.body ? document.body.getAttribute("data-page") : null;
     initContactFab();
     var isSpa = page === "spa" || window.__EVERON_SPA__ === true;

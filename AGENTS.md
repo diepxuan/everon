@@ -23,6 +23,8 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Chính | `assets/js/app.js` (render client) | **không dùng cache-bust** — đường dẫn trần `app.js`; thuần JS, fallback ảnh 2 cấp |
 | Chính | `assets/js/router.js` + `assets/js/views.js` | router pathname → route + view templates cho route động (SPA Phase 1) |
 | Chính | `404.html` | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
+| Chính | URL sản phẩm dạng `/san-pham/<sku>/` | `productUrl()` trong app.js; URL cũ `san-pham.html?sku=` redirect 301 phía client |
+| SEO | `<link rel="canonical">` bắt buộc | 22 trang tĩnh + canonical động cho route SPA; 404 `noindex, follow` |
 | Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
 | Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
 | Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |
