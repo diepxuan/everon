@@ -748,7 +748,9 @@
   function initDetail(data) {
     var site = data.site;
     var params = new URLSearchParams(window.location.search);
-    var sku = (params.get("sku") || "").trim();
+    /* window.__SKU__ do shell SPA set từ route /san-pham/<sku>/;
+       trang tĩnh cũ vẫn dùng ?sku= như trước. */
+    var sku = (window.__SKU__ || params.get("sku") || "").trim();
     var box = document.getElementById("product-detail");
     var notFound = document.getElementById("not-found");
     var p = data.products.find(function (x) {
@@ -761,6 +763,7 @@
         var q = notFound.querySelector("[data-missing-sku]");
         if (q) q.textContent = sku || "(không có mã)";
       }
+      document.title = "Không tìm thấy sản phẩm | Everon Điệp Xuân";
       return;
     }
     document.title = p.name + " (" + p.sku + ") | Everon Điệp Xuân";
@@ -1035,14 +1038,89 @@
     });
   }
 
+  /* ---------- chế độ SPA (shell index.html / 404.html) ----------
+     Trang tĩnh cũ giữ data-page + window.__CATEGORY__ như trước. Shell SPA
+     dùng data-page="spa"; khi đó router quyết định route và views.js dựng
+     markup, còn initCategory / initDetail vẫn là nơi render thật. */
+  function spaRoute() {
+    var Router = window.EveronRouter;
+    if (!Router) return null;
+    var known = null;
+    if (window.__EVERON_CATEGORY_SLUGS__ && window.__EVERON_CATEGORY_SLUGS__.length) {
+      known = window.__EVERON_CATEGORY_SLUGS__;
+    }
+    return Router.resolve(
+      window.location.pathname,
+      window.location.search,
+      window.__SPA_BASE__ || "/",
+      known
+    );
+  }
+
+  /* Dựng markup + gọi render của route. Trả false nếu route không xử lý. */
+  function renderSpa(route, data) {
+    var Views = window.EveronViews;
+    var main = document.getElementById("app");
+    if (!Views || !main || !route) return false;
+
+    if (route.name === "category") {
+      var list = (data.categories && data.categories.categories) || [];
+      var cat = list.filter(function (c) { return c.id === route.slug; })[0];
+      if (!cat) {
+        /* Slug không có trong categories.json: coi là 404, không rơi về
+           trang chủ (tránh Google index nhầm nội dung). */
+        document.body.setAttribute("data-page", "notfound");
+        main.innerHTML = Views.notFoundView(route.path);
+        document.title = "Không tìm thấy trang | Everon Điệp Xuân";
+        return true;
+      }
+      window.__CATEGORY__ = cat.id;
+      document.body.setAttribute("data-page", "category");
+      main.innerHTML = Views.categoryView(cat.slug || cat.id, cat);
+      document.title =
+        cat.name + " Everon — " + (cat.product_count_on_source || 0) + " mẫu | Everon Điệp Xuân";
+      initCategory(data);
+      return true;
+    }
+
+    if (route.name === "detail") {
+      window.__SKU__ = route.sku;
+      document.body.setAttribute("data-page", "detail");
+      main.innerHTML = Views.detailView();
+      initDetail(data);
+      return true;
+    }
+
+    if (route.name === "notfound") {
+      document.body.setAttribute("data-page", "notfound");
+      main.innerHTML = Views.notFoundView(route.path);
+      document.title = "Không tìm thấy trang | Everon Điệp Xuân";
+      return true;
+    }
+
+    return false;
+  }
+
   /* ---------- khởi động ---------- */
   function init() {
     var page = document.body ? document.body.getAttribute("data-page") : null;
     initContactFab();
+    var isSpa = page === "spa" || window.__EVERON_SPA__ === true;
+    var route = isSpa ? spaRoute() : null;
     loadData()
       .then(function (data) {
         bindSite(data.site);
         initMenu(data);
+        if (isSpa) {
+          if (route && route.name === "home") {
+            /* Shell + trang chủ: markup trang chủ nằm sẵn trong shell. */
+            initHome(data);
+          } else if (!renderSpa(route, data)) {
+            /* Route lạ và không dựng được view: về trang chủ. */
+            initHome(data);
+          }
+          return;
+        }
         if (page === "home") initHome(data);
         else if (page === "category") initCategory(data);
         else if (page === "detail") initDetail(data);

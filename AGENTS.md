@@ -20,7 +20,9 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Chính | `<slug>/index.html` — 12 trang danh mục (bo-chan-ga, vo-goi, tre-em, k-bedding, phu-kien, …) | render bằng `app.js` từ `data/products.json` |
 | Chính | 4 trang chính sách `chinh-sach-*.html` + `dieu-khoan-dich-vu.html`, `huong-dan-mua-hang.html`, `cau-hoi-thuong-gap.html`, `he-thong-cua-hang.html` | static HTML |
 | Chính | `assets/css/style.css` (token + toàn bộ style) | cache-bust `?v=7` — đổi CSS phải tăng version trên mọi trang |
-| Chính | `assets/js/app.js` (render client) | **không dùng cache-bust** — đường dẫn trần `app.js` trên mọi trang; thuần JS, fallback ảnh 2 cấp |
+| Chính | `assets/js/app.js` (render client) | **không dùng cache-bust** — đường dẫn trần `app.js`; thuần JS, fallback ảnh 2 cấp |
+| Chính | `assets/js/router.js` + `assets/js/views.js` | router pathname → route + view templates cho route động (SPA Phase 1) |
+| Chính | `404.html` | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
 | Chính | `data/*.json` (products, categories, site, sku-pins, sync-state, image-manifest, crawl-queue) | output của pipeline sync — không sửa tay, để Action tự cập nhật qua PR |
 | Build-time | `scripts/sync/*.mjs` (scrape-full, export-site-data, images, validate, diff, queue) + `.github/workflows/sync.yml` | cron 3 giờ, mở PR để Sếp duyệt |
 | Verify | `scripts/check.mjs` | verification gate — **phải 0 FAIL trước khi commit**; sửa UI (logo, version, …) phải cập nhật check tương ứng |
