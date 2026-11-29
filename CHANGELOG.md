@@ -1,0 +1,89 @@
+# CHANGELOG
+
+Nhật ký thay đổi của dự án `everon.site`. Format theo [Keep a Changelog](https://keepachangelog.com/), group theo ngày.
+
+Cập nhật lần cuối: 2026-11-29.
+
+---
+
+## 2026-11-29
+
+- **PR #36** — Sync: bỏ bước guard (lỗi exit 4 do thiếu `GH_TOKEN`, mâu thuẫn với concurrency), đổi cron mỗi giờ → mỗi 3 giờ (`0 */3 * * *`), gắn `GH_TOKEN` cho bước commit hàng đợi.
+- **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
+- **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
+
+## 2026-11-28
+
+- **PR #35** — Sync: chia nhỏ theo file hàng đợi (chunk 60 SP, cron mỗi giờ, last chunk = discovery lại toàn nguồn).
+
+## 2026-11-27
+
+- **PR #32** — Sửa lỗi ảnh dùng chung làm gãy sync run #9.
+- **PR #33** — Chất liệu thiếu: hiển thị N/A thay cho "chưa có trên nguồn".
+- **PR #34** — Logo + favicon dùng `MetallicBrown.svg` (chữ Đ màu `#A83C12`), thay PNG.
+
+## 2026-11-26
+
+- **PR #22** — Menu header "Sản phẩm" thay mục "Danh mục sản phẩm".
+- **PR #23** — Menu mobile: drawer trượt + vuốt từ phải (kiểu Facebook).
+- **PR #24** — Sync catalog từ everon.com.
+- **PR #25** — Style theo diepxuan.com (màu + logo + slogan + footer) + 8 trang chính sách mới.
+- **PR #26** — Xóa nút "Xem Bộ chăn ga" ở banner trang chủ.
+- **PR #27** — Logo header theo mẫu DreamLand (chip Đ + EVERON/ĐIỆP XUÂN xếp chồng).
+- **PR #28** — **Full catalog: 189 → 437 sản phẩm, 12 danh mục** — 11 trang danh mục mới.
+- **PR #30** — Footer: thêm 2 dòng cuối + bỏ dòng Zalo bán hàng (thay #29 bị đóng).
+- **PR #31** — Dọn dẹp footer + panel showroom + header 3 dòng ở tablet.
+
+## 2026-11-25
+
+- **PR #17, #19** — Sync catalog từ everon.com.
+- **PR #18** — Sửa scraper: lấy lại 72 biến thể combo "+ Vỏ gối ôm".
+- **PR #20** — Style mobile: ảnh sản phẩm vuông, nút CTA xếp dọc.
+- **PR #21** — Xoá phần thống kê trên trang chủ.
+
+## 2026-11-24
+
+- **PR #13** — Dọn dẹp đồng bộ: bỏ file trung gian, sửa sync tăng dần theo sitemap lastmod (regex cũ bỏ sót `lastmod` khiến ngày thường không cập nhật giá).
+- **PR #14** — Đưa 3 thẻ tin tưởng lên gần đầu trang chủ.
+- **PR #15** — Sửa scraper: bắt biến thể Vỏ gối lẻ + lưu tồn kho từng biến thể.
+- **PR #16** — Xoá 2 dòng ghi chú + sửa câu Zalo ở hero.
+
+## 2026-11-23
+
+- **PR #8** — Sync catalog Bộ chăn ga từ everon.com.
+- **PR #9** — Hiển thị giá gốc + cải thiện thư viện ảnh sản phẩm.
+- fix — Sửa đường dẫn ROOT trong `scrape-full.mjs` (lỗi run sync #1).
+- **PR #10** — Thêm 2 showroom (theo Google Business Profile): 241 Trần Hưng Đạo + MG15 Vincom, Đồng Hới.
+- **PR #11** — Xoá dòng ghi chú về 2 số Zalo.
+- **PR #12** — Thêm logo Everon vào header và favicon.
+
+## 2026-11-22
+
+- Dữ liệu: thêm **189 sản phẩm Bộ chăn ga** từ everon.com (PR #4).
+- Giao diện: trang chủ, danh mục Bộ chăn ga, trang chi tiết sản phẩm (PR #5).
+- Hoàn thiện GitHub Actions sync + tự lưu ảnh WebP (ffmpeg) + fallback ảnh 2 cấp.
+
+## 2026-10-02
+
+- Khởi tạo repo + bộ instruction agent Bột (PR #1).
+- Fill project meta cho `everon.site` (PR #2).
+- Tạo `CNAME` = `everon.site`.
+
+> **Ghi chú 2026-11-29:** PR #3 (record stack + CTA) đã bị đóng, KHÔNG merge — quyết định stack (build-time fetch + JSON tĩnh) và CTA (Zalo + hotline) hiện được phản ánh trong `README.md`, `MEMORY.md`, `data/site.json` thực tế trên `main`.
+
+---
+
+## Trạng thái vận hành (lần chốt gần nhất)
+
+| Hạng mục | Giá trị |
+|---|---|
+| Catalog | 437 SP / 4.127 biến thể / 95 hết hàng / 12 danh mục |
+| Sync | cron 3 giờ, chunk 60 SP, hàng đợi 735 URL, mở PR duyệt tay |
+| Verification | `node scripts/check.mjs` — 840 PASS / 0 FAIL |
+| Live | `https://everon.site` — GitHub Pages |
+
+## Chưa giải quyết (theo MEMORY.md §4)
+
+- Pipeline sync lỗi 4/10 run gần nhất; dữ liệu đứng từ 2026-11-26 — chờ run đầu theo cron mới của PR #36.
+- 248/437 SP còn fallback ảnh về `everon.com`.
+- 33 branch remote chưa dọn.

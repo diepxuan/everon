@@ -8,7 +8,7 @@ KHÔNG tự merge.
 
 | Bước | Script | Làm gì |
 | --- | --- | --- |
-| 1. Scrape | `scrape-full.mjs` | Tăng dần thật sự theo sitemap lastmod: chỉ cào lại URL mới/đổi, giữ lại phần còn lại từ `data/products.json`. `--full` (Chủ nhật / chạy tay) thì cào toàn bộ. Ghi bản wrapper ra `data/products-bo-chan-ga.full.json` (chỉ dùng trong lần chạy) |
+| 1. Scrape | `scrape-full.mjs` | Tăng dần theo sitemap lastmod: chỉ cào lại URL mới/đổi, giữ lại phần còn lại từ `data/products.json`. `--full` (chạy tay) thì cào toàn bộ. Chế độ hàng đợi (PR #35): mỗi tick cào 1 chunk 60 SP từ `data/crawl-queue.json`. Ghi bản wrapper ra `data/products-bo-chan-ga.full.json` (chỉ dùng trong lần chạy) |
 | 2. Xuất dữ liệu site | `export-site-data.mjs` | Xuất mảng trần `data/products.json` + cập nhật `data/sync-state.json` (gộp lastmod mới từ discovery) |
 | 3. Ảnh | `images.mjs` | Tải ảnh mới/thay đổi về `assets/img/products/<sku>/*.webp`, ghi `data/image-manifest.json` |
 | 4. Validate + safety gate | `validate.mjs` | Kiểm tra schema, đối chiếu manifest, chặn nếu mất >10% catalog hoặc giá = 0 |
@@ -32,16 +32,15 @@ KHÔNG tự merge.
 - Giao diện dùng ảnh tự lưu trước; lỗi thì tự đổi sang `source_url`
   (xem `assets/js/app.js`: `imgHTML` / `onImgError` / `bindImageFallbacks`),
   lỗi cả hai thì ẩn ảnh.
-- Quy mô: 400 ảnh / 189 sản phẩm, tổng ~9 MB WebP (đo mẫu 60 ảnh:
-  trung bình 22,5 KB/ảnh, lớn nhất 62 KB; nhỏ hơn ~64% so với JPG gốc).
-  Lần chạy đầu tải toàn bộ (~70 giây); các lần sau chỉ tải ảnh mới.
+- Quy mô hiện tại (29/11/2026): 437 sản phẩm / 12 danh mục; 189 SP đã đủ
+  ảnh WebP tự lưu (~29 MB), 248 SP còn fallback `source_url` và sẽ được
+  Action tải dần theo hàng đợi. Lần chạy đầu tải toàn bộ (~70 giây);
+  các lần sau chỉ tải ảnh mới.
 
 ## Lịch chạy
 
-- Hằng ngày **03:00 giờ Việt Nam** (`0 20 * * *` UTC).
-- **Chủ nhật** (giờ Việt Nam) quét **toàn bộ**; các ngày khác quét tăng dần
-  theo lastmod. Lưu ý: 03:00 +07 Chủ nhật = 20:00 UTC Thứ bảy, nên workflow
-  tự tính thứ theo múi giờ `Asia/Ho_Chi_Minh`, không dùng giờ UTC.
+- **Cron mỗi 3 giờ** (`0 */3 * * *` UTC — đổi từ hàng ngày 03:00 VN theo PR #36 ngày 29/11/2026), mỗi tick xử lý 1 chunk 60 SP từ `data/crawl-queue.json`; hết hàng đợi thì chạy last chunk (discovery lại toàn nguồn + reset hàng đợi).
+- Job chạy quá 3 tiếng thì job mới xếp hàng chờ (`concurrency`, `cancel-in-progress: false`) — run hiển thị "Cancelled" là hành vi bình thường.
 - Chạy tay: Actions → Sync catalog → Run workflow, tick `full_scan`
   nếu muốn quét toàn bộ.
 
@@ -60,8 +59,9 @@ node scripts/sync/diff.mjs data/products.json data/test-products.json
 
 Giữ lại trên repo (cần cho lần chạy sau hoặc giao diện đọc):
 
-- `data/products.json` — mảng trần 189 sản phẩm, giao diện đọc file này; đồng thời là nguồn giữ lại sản phẩm không đổi trong lần chạy tăng dần.
-- `data/image-manifest.json` — manifest ảnh (tự sinh, commit cùng PR). Thiếu file này thì lần sau phải tải lại toàn bộ ~400 ảnh.
+- `data/products.json` — mảng trần 437 sản phẩm (12 danh mục), giao diện đọc file này; đồng thời là nguồn giữ lại sản phẩm không đổi trong lần chạy tăng dần.
+- `data/crawl-queue.json` — hàng đợi 735 URL sản phẩm, chunk 60/tick; là cơ chế chia nhỏ từ PR #35.
+- `data/image-manifest.json` — manifest ảnh (tự sinh, commit cùng PR). Thiếu file này thì lần sau phải tải lại toàn bộ ảnh.
 - `data/sync-state.json` — trạng thái đồng bộ (tổng số, `url_lastmod` cho 755 URL sitemap). Đây là khóa của cơ chế tăng dần: scraper so lastmod mới với lastmod đã lưu ở đây.
 
 Chỉ dùng trong lần chạy, KHÔNG commit (workflow xóa trước bước tạo PR):
@@ -76,7 +76,7 @@ Chỉ dùng trong lần chạy, KHÔNG commit (workflow xóa trước bước t�
 ## Tăng dần theo lastmod (sửa 23/11/2026)
 
 - Sitemap của everon.com CÓ `<lastmod>` cho mọi URL (đã kiểm chứng trực tiếp ngày 23/11/2026: 1543/1543 URL có lastmod), nhưng regex cũ trong `discover()` chỉ bắt `<lastmod>` khi nó đứng ngay sau `</loc>`, trong khi thứ tự thật là `<loc> → <priority> → <lastmod>`. Hậu quả: `lastmod_by_url` lưu toàn `null`, và code cũ cũng không hề so sánh lastmod — chế độ `--resume` chỉ nạp lại `state.json` rồi bỏ qua mọi URL đã có, nên lần chạy ngày thường thực chất viết lại dữ liệu cũ (giá mới không bao giờ được cập nhật; giá giảm 15% trong PR #8 chỉ xuất hiện vì lần đó chạy full do chưa có `discovery.json` trên main). Đã sửa regex (đọc theo từng khối `<url>`) và triển khai so sánh thật: URL mới, URL thiếu tín hiệu lastmod ở một trong hai bên, hoặc URL đổi lastmod thì cào lại; còn lại giữ nguyên từ `products.json`.
-- Lần chạy đầu tiên sau PR dọn dẹp này sẽ cào lại toàn bộ 189 sản phẩm (vì lastmod đang lưu trên main đều `null`); từ lần sau trở đi mới tăng dần thật sự. Chủ nhật vẫn quét toàn bộ (`--full`) để bắt mọi thay đổi mà lastmod bỏ sót (vd: everon.com đổi giá mà không cập nhật lastmod).
+- Lần chạy đầu tiên sau PR #13 sẽ cào lại toàn bộ catalog (lastmod cũ lưu `null`); từ lần sau tăng dần thật sự. Kể từ PR #35 (28/11/2026) quy trình là hàng đợi chunk 60 SP/tick cron 3 giờ, hết hàng đợi thì last chunk discovery lại toàn nguồn — thay cho lịch "Chủ nhật quét toàn bộ" cũ.
 
 ## Ảnh dùng chung giữa 2 sản phẩm (sửa 27/11/2026)
 
