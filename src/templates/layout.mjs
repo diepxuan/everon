@@ -11,12 +11,112 @@ export const ORIGIN = "https://everon.site";
 export const CSS_VERSION = "7";
 
 /* ---------- head ---------- */
-export function head({ title, description, canonical, extraHead = "", root = "/" }) {
+export const SITE_NAME = "Everon Điệp Xuân";
+export const OG_IMAGE = ORIGIN + "/assets/img/og-everon.png";
+
+/* Open Graph + Twitter Card. Zalo/Facebook đọc og:*, Twitter đọc twitter:*.
+   Ảnh chia sẻ phải 1200x630 (đúng kích thước đã khai) — dùng og-everon.png
+   chung, KHÔNG dùng ảnh bìa WebP vì Zalo/Facebook đọc WebP rất kém và khai
+   width/height sai sự thật. JSON-LD `image` thì dùng ảnh bìa thật (Google
+   đọc WebP tốt) — xem productJsonLd(). */
+function ogTags({ title, description, canonical, ogType = "website", ogImage = OG_IMAGE }) {
+  if (!canonical) return "";
+  return `<meta property="og:type" content="${esc(ogType)}">
+<meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(ogImage)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(SITE_NAME)} — chăn ga gối đệm chính hãng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(ogImage)}">`;
+}
+
+/* JSON-LD: Organization + WebSite (trang chủ), LocalBusiness (mọi trang).
+   Tách khối để trang chủ/chi tiết có thể thêm Product/BreadcrumbList. */
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Công ty TNHH Điệp Xuân",
+    alternateName: SITE_NAME,
+    url: ORIGIN + "/",
+    logo: ORIGIN + "/assets/img/logo-diep-xuan.svg",
+    image: OG_IMAGE,
+    telephone: "+84363089565",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "241 Trần Hưng Đạo",
+      addressLocality: "Đồng Hới",
+      addressRegion: "Quảng Bình",
+      addressCountry: "VN",
+    },
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: ORIGIN + "/",
+    inLanguage: "vi",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: ORIGIN + "/bo-chan-ga/?q={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function localBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE_NAME,
+    image: OG_IMAGE,
+    url: ORIGIN + "/",
+    telephone: "+84363089565",
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "241 Trần Hưng Đạo",
+      addressLocality: "Đồng Hới",
+      addressRegion: "Quảng Bình",
+      addressCountry: "VN",
+    },
+    openingHoursSpecification: [{
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "07:30",
+      closes: "21:00",
+    }],
+  };
+}
+
+export function jsonLdScript(obj) {
+  /* JSON.stringify + escape `</` để không đóng sớm thẻ <script>. */
+  const json = JSON.stringify(obj).replace(/<\//g, "<\\/");
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
+export function head({ title, description, canonical, extraHead = "", root = "/", ogType = "website", jsonLd = null }) {
+  const ld = jsonLd || [organizationJsonLd(), localBusinessJsonLd()];
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ""}
+${ogTags({ title, description, canonical, ogType })}
+${ld.map(jsonLdScript).join("\n")}
 ${extraHead}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
@@ -129,12 +229,12 @@ export function assetVersion(relPath) {
 }
 
 /* ---------- ghép trang hoàn chỉnh ---------- */
-export function page({ title, description, canonical, bodyPage, bodyAttrs = "", content, root = "/", extraHead = "", scripts = SCRIPTS }) {
+export function page({ title, description, canonical, bodyPage, bodyAttrs = "", content, root = "/", extraHead = "", scripts = SCRIPTS, ogType = "website", jsonLd = null }) {
   const r = root;
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
-${head({ title, description, canonical, extraHead, root: r })}
+${head({ title, description, canonical, extraHead, root: r, ogType, jsonLd })}
 </head>
 <body data-page="${bodyPage}"${bodyAttrs}>
 ${header({ root: r })}

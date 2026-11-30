@@ -316,6 +316,7 @@ if (existsSync(join(root, "CNAME"))) {
     bodyPage: mod.meta.bodyPage,
     content: (mod.hero || "") + mod.content,
     root: "/",
+    jsonLd: [layout.websiteJsonLd(), layout.organizationJsonLd(), layout.localBusinessJsonLd()],
   }));
 }
 
@@ -355,14 +356,54 @@ for (const [file] of POLICY_LINKS) {
 // 5. 437 trang chi tiết
 for (const p of products) {
   const cat = categories.find((c) => (p.category_ids || []).includes(c.id));
+  const catForP = categories.find((c) => (p.category_ids || []).includes(c.id));
+  const coverP = coverMedia(p);
+  const priceP = displayPriceOfProduct(p);
+  /* JSON-LD Product: Google hiện rich snippet giá/tồn kho.
+     `image` dùng ảnh bìa thật (Google đọc WebP tốt, khác Zalo/Facebook).
+     offers dùng giá gốc hiển thị; availability theo isOOS. */
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    sku: p.sku,
+    description: (p.description || p.name + " — Everon chính hãng tại Đồng Hới, Quảng Bình.").slice(0, 500),
+    brand: { "@type": "Brand", name: "Everon" },
+    image: coverP && coverP.src ? ORIGIN + "/" + String(coverP.src).replace(/^\//, "") : ORIGIN + "/assets/img/og-everon.png",
+    offers: {
+      "@type": "Offer",
+      url: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/",
+      priceCurrency: "VND",
+      price: priceP > 0 ? priceP : 0,
+      availability: isOOS(p)
+        ? "https://schema.org/OutOfStock"
+        : "https://schema.org/InStock",
+      seller: { "@type": "Organization", name: "Công ty TNHH Điệp Xuân" },
+    },
+  };
+  const crumbs = [{ name: "Trang chủ", url: ORIGIN + "/" }];
+  if (catForP) crumbs.push({ name: catForP.name, url: ORIGIN + "/" + catForP.slug + "/" });
+  crumbs.push({ name: p.name, url: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/" });
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.url,
+    })),
+  };
   write(`san-pham/${p.sku}/index.html`, page({
     title: p.name + " (" + p.sku + ") | Everon Điệp Xuân",
     description: (p.name + " " + p.sku + " — Everon chính hãng tại Đồng Hới, Quảng Bình. Giá " +
-      vnd(displayPriceOfProduct(p)) + ". Nhắn Zalo đặt hàng.").slice(0, 300),
+      vnd(priceP) + ". Nhắn Zalo đặt hàng.").slice(0, 300),
     canonical: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/",
     bodyPage: "detail",
     content: detailContent(p),
     root: "/",
+    ogType: "product",
+    jsonLd: [layout.organizationJsonLd(), layout.localBusinessJsonLd(), productLd, breadcrumbLd],
     extraHead: `<script>window.__SKU__ = ${JSON.stringify(p.sku)};</script>\n`,
   }));
 }
