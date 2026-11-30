@@ -22,9 +22,11 @@ const repoRoot = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const root = existsSync(join(repoRoot, "docs/index.html")) ? join(repoRoot, "docs") : repoRoot;
 let failures = 0;
 let skipped = 0;
+let passes = 0;
 function check(name, ok, extra) {
   console.log((ok ? "PASS" : "FAIL") + " — " + name + (extra ? " — " + extra : ""));
-  if (!ok) failures++;
+  if (ok) passes++;
+  else failures++;
 }
 function skip(name, reason) {
   console.log("SKIP — " + name + " — " + reason);
@@ -377,6 +379,40 @@ check("payload: có data/product/<sku>.json cho từng SP", (() => {
   const prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   return prods.every((p) => existsSync(join(preRoot, "data/product", p.sku + ".json")));
 })());
+/* ---------- Tài liệu: README là nguồn kỹ thuật duy nhất ----------
+   Trước đây có TECHNICAL.md riêng nhưng trùng ~80% với README -> đã bỏ
+   (2026-11-30). Nay kiểm: README đủ các mục kỹ thuật bắt buộc, và KHÔNG
+   được tái xuất hiện file technical riêng. */
+const readmePath = join(repoRoot, "README.md");
+const readmeSrc = readFileSync(readmePath, "utf8");
+for (const sec of ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6.",
+                   "## 7.", "## 8.", "## 9.", "## 10.", "## 11."]) {
+  check("README: có mục " + sec, readmeSrc.includes(sec));
+}
+check("README: có 9 bài học sự cố (§8)", (readmeSrc.match(/### 8\.\d/g) || []).length >= 9);
+check("README: có 11 việc còn treo (§9.2)", (readmeSrc.match(/^\| \d+ \|/gm) || []).length >= 11);
+check("README: nhắc cache-bust content hash", readmeSrc.includes("assetVersion") || readmeSrc.includes("content hash"));
+check("README: nhắc docs/CNAME", readmeSrc.includes("docs/CNAME"));
+check("README: nhắc preserve ảnh", readmeSrc.includes("preserve"));
+/* §9.1 phải ghi trạng thái THẬT của sync: đã fail, có root cause path.
+   Chặn việc viết lại thành "chưa ai kiểm chứng" khi thực tế đã chạy và hỏng. */
+check("README §9.1: ghi sync đã kiểm chứng và HỎNG",
+  /### 9\.1/.test(readmeSrc) && readmeSrc.includes("5 run cron liên tiếp thất bại"));
+check("README §9.1: có root cause data/ vs src/data/ trong sync.yml",
+  readmeSrc.includes("sync.yml:124") && readmeSrc.includes("src/data/queue-batch.json"));
+check("README §9.1: không còn claim 'chưa ai xác nhận trên CI'",
+  !readmeSrc.includes("Chưa ai xác nhận trên CI"));
+/* Không tái tạo nguồn trùng lặp. Cho phép nhắc trong câu "đã bỏ vì trùng lặp"
+   (ghi chú lịch sử), nhưng KHÔNG được còn dòng bảng/boot sequence coi nó là
+   tài liệu phải đọc/cập nhật. */
+check("docs: KHÔNG có file technical riêng (README là nguồn duy nhất)",
+  !existsSync(join(repoRoot, "TECHNICAL.md")));
+const agentsSrc = readFileSync(join(repoRoot, "AGENTS.md"), "utf8");
+const techRows = agentsSrc.split("\n").filter(
+  (l) => l.includes("TECHNICAL.md") && !/đã bỏ|KHÔNG tạo/i.test(l)
+);
+check("docs: AGENTS không còn coi TECHNICAL.md là tài liệu",
+  techRows.length === 0, techRows.join(" | ").slice(0, 120));
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
@@ -935,6 +971,26 @@ for (const exp of EXPECTED_CATEGORIES) {
     const want = exp.dataCount !== undefined ? exp.dataCount : exp.count;
     check("data: danh mục " + exp.id + " có " + want + " SP", n === want, "đếm được " + n);
   }
+}
+
+/* ---------- Số liệu gate trong tài liệu phải khớp thực tế ----------
+   Lỗi từng xảy ra: tài liệu ghi "262 check, 2282 PASS" trong khi gate thật in
+   nhiều hơn hẳn -> tài liệu tự tham chiếu sai. Kiểm tra này tự đếm số assertion
+   gate sắp in ra rồi đối chiếu với số ghi trong README (nguồn kỹ thuật duy nhất). */
+{
+  /* Số assertion = đã chạy (pass+fail) + 1 là chính check này.
+     Cộng cả failures để con số báo ra luôn là TỔNG assertion, không phụ thuộc
+     việc có check nào đỏ trước đó (nếu chỉ đếm passes thì khi có FAIL con số
+     sẽ tụt và báo sai lệch). Đây là check cuối cùng của gate. */
+  const finalAssertions = passes + failures + 1;
+  const readmeFinal = readFileSync(join(repoRoot, "README.md"), "utf8");
+  const n = String(finalAssertions);
+  const ok = readmeFinal.includes(n + " assertion");
+  check(
+    "docs: số assertion trong README khớp gate (" + n + ")",
+    ok,
+    ok ? "ok" : "README ghi số khác"
+  );
 }
 
 console.log(failures === 0 ? "\nTẤT CẢ KIỂM TRA ĐẠT." + (skipped ? " (" + skipped + " kiểm tra SKIP vì file không có trong gói UI.)" : "") : "\nCÓ " + failures + " KIỂM TRA LỖI." + (skipped ? " (" + skipped + " SKIP.)" : ""));

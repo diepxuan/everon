@@ -6,7 +6,20 @@ Operating instructions cho Bột trên dự án này. Xem SOUL.md cho bản sắ
 
 ## 0. Boot Sequence
 
-Mỗi session PHẢI đọc theo boot sequence 9 bước — xem `SOUL.md` §4. Tóm tắt: `SOUL.md` → `USER.md` → `IDENTITY.md` → `TOOLS.md` → `memory/<hôm-nay>.md` → `memory/<hôm-qua>.md` (nếu có) → `MEMORY.md` (chỉ MAIN SESSION) → `README.md` → `CHANGELOG.md`.
+Mỗi session PHẢI đọc theo boot sequence — xem `SOUL.md` §4. Tóm tắt: `SOUL.md` → `USER.md` → `IDENTITY.md` → `TOOLS.md` → `memory/<hôm-nay>.md` → `memory/<hôm-qua>.md` (nếu có) → `MEMORY.md` (chỉ MAIN SESSION) → `README.md` → `CHANGELOG.md`.
+
+**`README.md` là nguồn duy nhất về kỹ thuật** — kiến trúc `src/`→`docs/`, toàn bộ kỹ thuật đã dùng (template engine, content-hash cache-bust, SPA 3 lớp, prerender, payload 3 tầng, sync pipeline), danh sách tính năng, bài học từ 9 sự cố thật, và 11 việc còn treo. Đọc file này trước khi sửa code.
+
+**Phân vai tài liệu — không tạo nguồn trùng lặp:**
+
+| File | Vai trò | Nội dung |
+|---|---|---|
+| `README.md` | **Kỹ thuật (nguồn duy nhất)** | kiến trúc, kỹ thuật, tính năng, bài học sự cố, việc còn treo |
+| `AGENTS.md` | **Quy tắc** | code scope, quy tắc biên tập, Git discipline, task cycle |
+| `CHANGELOG.md` | **Lịch sử** | nhật ký release theo ngày/PR |
+| `MEMORY.md` | **Bộ nhớ dài hạn** | quy tắc cố định, backlog, bài học tích luỹ |
+
+KHÔNG tạo file tài liệu kỹ thuật riêng (kiểu `TECHNICAL.md`) — đã bỏ 2026-11-30 vì trùng lặp với README và lệch ngay sau lần cập nhật đầu.
 
 KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu tiên: chỉ dẫn mới nhất của Sếp → SOUL.md → USER.md → IDENTITY.md → AGENTS.md → tài liệu dự án còn lại.
 
@@ -40,6 +53,7 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Hạn chế | `LICENSE`, `CNAME`, `README.md` (mục Brand/License) | chỉ Sếp đổi |
 | Hạn chế | Thông tin pháp nhân trong `README.md`, `data/site.json`, `MEMORY.md` §0 | đối chiếu công bố trên `everon.com` và chỉ thị của Sếp |
 | Tài liệu | `README.md`, `CHANGELOG.md`, `MEMORY.md`, `scripts/sync/README.md` | cập nhật khi cấu trúc/cơ chế/thông tin pháp nhân đổi |
+| Tài liệu | `README.md` | **Bắt buộc cập nhật** khi thêm/bỏ kỹ thuật, đổi kiến trúc, hoặc hoàn thành việc trong §9 (việc còn treo) |
 
 ### Quy tắc biên tập nội dung
 
@@ -92,8 +106,8 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 
 ### File tài liệu quan trọng trong workspace
 
-- `README.md` — mô tả dự án, license, liên kết.
-- `MEMORY.md` — long-term memory, quy tắc cố định, nhật ký.
+- **`README.md`** — nguồn duy nhất về kỹ thuật: kiến trúc, kỹ thuật, tính năng, sự cố, việc còn treo.
+- `MEMORY.md` — long-term memory, quy tắc cố định, nhật ký, backlog.
 - `CHANGELOG.md` — nhật ký release, tạo 2026-11-29.
 - `LICENSE` — MIT, copyright 2026 DXVN.
 - `SOUL.md`, `USER.md`, `IDENTITY.md`, `TOOLS.md`, `AGENTS.md`, `HEARTBEAT.md`, `CLAUDE.md` — bộ instruction Bột.

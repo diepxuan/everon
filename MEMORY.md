@@ -2,7 +2,7 @@
 
 Memory dài hạn cho Bột trên dự án này. Mỗi entry khi có thay đổi cơ chế, sự cố hay bài học đều ghi vào đây. Đọc MEMORY.md trước mọi task lớn để không lặp lại lỗi cũ.
 
-Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, sửa verification gate + đồng bộ tài liệu (branch `codex/hoan-thien-docs-check`).
+Cập nhật lần cuối: 2026-11-30 — gộp tài liệu kỹ thuật vào `README.md` (bỏ `TECHNICAL.md` vì trùng lặp) + ghi backlog 11 mục đối chiếu dreamland.
 
 ---
 
@@ -33,6 +33,18 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 - **Phạm vi site là "giới thiệu"** — không đặt hàng/thanh toán trên site.
 - **Hosting:** GitHub Pages, build từ `main` (root), custom domain `everon.site` (file `CNAME` có trên `main`).
 
+### Tài liệu bắt buộc đọc
+
+| File | Vai trò |
+|---|---|
+| `README.md` | **Nguồn duy nhất về kỹ thuật** — kiến trúc, kỹ thuật, tính năng, sự cố, việc còn treo. Đọc trước khi sửa code |
+| `AGENTS.md` | **Quy tắc** — code scope, quy tắc biên tập, Git discipline, task cycle |
+| `CHANGELOG.md` | **Lịch sử** — nhật ký release theo ngày |
+| `MEMORY.md` | **Bộ nhớ dài hạn** — quy tắc cố định, backlog, bài học tích luỹ |
+| `scripts/sync/README.md` | Chi tiết pipeline sync |
+
+**Quy tắc:** hoàn thành việc nào trong `README.md` §9 (việc còn treo) → cập nhật lại chính README (đánh dấu xong / xoá khỏi danh sách). **KHÔNG tạo file tài liệu kỹ thuật riêng** — `TECHNICAL.md` đã bỏ 30/11 vì trùng lặp với README.
+
 ### Remote / branch policy
 
 - Remote: `https://github.com/diepxuan/everon.git`
@@ -43,6 +55,16 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 ---
 
 ## 1. Nhật ký thay đổi
+
+### 2026-11-30 — Gộp tài liệu kỹ thuật vào README (bỏ TECHNICAL.md) + ghi backlog 11 mục
+
+- Sếp yêu cầu: cập nhật tài liệu dự án đầy đủ để session sau hiểu toàn bộ đã làm gì.
+- Viết `TECHNICAL.md` (~450 dòng, 12 mục), rồi **Sếp chỉ ra trùng lặp ~80% với `README.md`** → quyết định **bỏ file riêng, gộp hết vào README**.
+- **Phân vai tài liệu chốt lại — không có nguồn trùng lặp:** `README.md` = nguồn duy nhất về kỹ thuật; `AGENTS.md` = quy tắc; `CHANGELOG.md` = lịch sử; `MEMORY.md` = bộ nhớ dài hạn.
+- Lịch sử triển khai (14 mốc) **bỏ khỏi README** vì `CHANGELOG.md` đã là nguồn duy nhất cho việc đó.
+- `README.md` 94 → 522 dòng, 11 mục; `AGENTS.md` bỏ TECHNICAL khỏi boot sequence + thêm bảng phân vai + quy định không tạo file technical riêng.
+- Gate: đổi check cũ (đòi có `TECHNICAL.md`) thành check **chống tái tạo** + check README đủ 11 mục / ≥9 sự cố / ≥11 backlog.
+- **11 mục trong README §9.2** là backlog đối chiếu dreamland — Sếp chốt làm ở task sau.
 
 ### 2026-11-29 — Đo đạc thực trạng + sửa verification gate + đồng bộ tài liệu (PR này)
 
@@ -109,21 +131,51 @@ Cập nhật lần cuối: 2026-11-29 — đo đạc thực trạng sau 37 PR, s
 
 ## 4. Backlog / Open questions
 
-### Ưu tiên cao (P1)
+> Danh sách đầy đủ + giải thích kỹ thuật: **`README.md` §9**. Dưới đây là bản tóm tắt để tra nhanh.
 
-- [x] **Pipeline sync đã sửa (29/11):** nguyên nhân là `export-site-data.mjs` chọn `src` chuẩn theo first-seen → lật khi sync từng danh mục, gây mismatch với manifest. Đã đổi sang chọn deterministic + `images.mjs` không ghi đè `src` của ảnh dùng chung. `validate.mjs` giờ 0 error.
-- [ ] ~~**Pipeline sync đang lỗi:**~~ 4 failure + 3 cancelled trong 10 run gần nhất; `sync-state.last_run_at` đứng từ 2026-11-26T07:40Z (~3,3 ngày). PR #36 đã bỏ guard + đổi cron 3h (merge 03:16Z) nhưng **chưa có run nào chạy theo cron mới để kiểm chứng**. Tick kế tiếp 06:00Z (13:00 VN 29/11). Cần theo dõi; nếu vẫn fail → đọc log sửa tiếp.
-- [x] **437/437 SP đã có ảnh local (29/11)** — `images.mjs` chạy 0 lỗi, tải 728 ảnh mới. Đồng thời sửa `app.js` dùng đường dẫn tuyệt đối `/assets/img/...` (trước đó trang chi tiết resolve sai → rơi về hotlink).
-- [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi được bước nào sau khi đổi cơ chế. Cần 1 run thành công đầu tiên để xác nhận.
+### 4.1. 11 tính năng đối chiếu dreamland — CHƯA LÀM (task sau)
 
-### Ưu tiên trung (P2)
+Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP). Dreamland đang được build song song nên số trang **dao động** — đo được ~669 file HTML (657 `docs/` + 12 template `src/`), coi là xấp xỉ. Đã port 6 tính năng ở PR #46. **Còn 11 mục:**
 
-- [ ] **Dọn 33 branch remote** — squash-merge không xoá branch nguồn. Làm bằng tay theo danh sách PR đã merge (`gh pr list --state merged`), không dùng `git branch --merged`.
-- [ ] **Dữ liệu lệch giữa `sync-state.json` (743 SP nguồn) và `categories.json` (650)** — chốt file nào là chuẩn trước lần sync tới, tránh safety gate hiểu sai.
-- [ ] **Pháp lý scraping everon.com** — chưa có văn bản đồng ý của Everpia trong repo. Sếp tự chịu trách nhiệm; nên xin phép chính thức.
-- [x] **Đã bỏ cache-bust `app.js`** (2026-11-29) và thêm check `check.mjs` chặn `app.js?v=` tái xuất hiện.
+| # | Tính năng | Tác động | Công sức |
+|---|---|---|---|
+| 1 | **Open Graph + Twitter Card** — dreamland 11 trang, everon **0** | Preview khi share Zalo/Facebook | Thấp |
+| 2 | **JSON-LD structured data** — `WebSite`, `Organization`, `LocalBusiness`, `OpeningHoursSpecification`, `ContactPoint`, `Product`, `Offer`, `Brand`, `BreadcrumbList` | Rich snippet Google | Trung bình |
+| 3 | **`setDetailMeta` / `setCategoryMeta`** — og/meta động khi SPA chuyển trang | Share đúng từng trang | Thấp |
+| 4 | **`relatedProducts`** — 4 SP liên quan cuối trang chi tiết | Tăng trang xem/phiên | Thấp |
+| 5 | **Disabled variant UX** — nút biến thể không có tổ hợp thì `disabled` | Tránh chọn tổ hợp không bán | Thấp |
+| 6 | **Trang `danh-muc` tổng** | Thêm URL SEO | Trung bình |
+| 7 | **`loadShell`** — trang policy không tải catalog 344 KB | Giảm payload không cần | Rất thấp |
+| 8 | **`setNavActive`** — menu highlight mục đang xem | UX | Rất thấp |
+| 9 | **`childCategories` / `subtreeIds`** — danh mục cha–con | Danh mục nhiều tầng | Trung bình |
+| 10 | **`prerender.mjs` tách riêng + `--check`** | Chẩn đoán nhanh | Thấp |
+| 11 | **`CATEGORY_CARDS = 48`** — giới hạn thẻ trong HTML tĩnh | `/bo-chan-ga/` đang **172,7 KB** | Thấp |
 
-### Ưu tiên thấp (P3)
+**Đề xuất thứ tự:** làm 1 + 2 + 3 (SEO, tác động cao nhất) → 4 + 5 + 7 + 8 (UX/payload, đều nhỏ) → 6 + 9 + 10 + 11.
 
-- [ ] **Tạo `memory/<ngày>.md`** — chưa có daily log nào; hiện dùng CHANGELOG + MEMORY làm nhật ký thay thế.
-- [ ] **Trang Gọi showroom / Liên hệ riêng** — hiện hotline + showroom nằm trong index + `he-thong-cua-hang.html`; cân nhắc tách trang nếu cần SEO.
+### 4.2. Vấn đề vận hành còn treo (P1)
+
+- [ ] **Cron sync ĐÃ kiểm chứng — và HỎNG (P0).** 5 run cron liên tiếp `failure`, mới nhất 2026-11-30T04:41Z (chết sau 26 giây ở "Chọn batch"). **Root cause đã tìm ra:** PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo (không còn tồn tại) — `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT → exit 1. Danh sách path ở `README.md` §9.1. **Chưa sửa** — cần PR riêng đổi 12 path sang `src/data/` rồi `workflow_dispatch` xác nhận. Lưu ý: `check.yml` sạch nên CI PR vẫn xanh — gate KHÔNG kiểm `sync.yml`.
+- [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi bước nào. `sync-state.last_run_at` đã tiến tới 2026-11-29T16:10Z (trước đứng 26/11) nhưng queue chưa được đánh dấu item nào.
+
+### 4.3. Vấn đề kỹ thuật (P2)
+
+- [ ] **Dọn 33+ branch remote** — squash-merge không xoá branch nguồn; `git branch --merged` không nhận ra, phải dọn theo `gh pr list --state merged`.
+- [ ] **Dữ liệu lệch:** `sync-state.json` ghi 743 SP nguồn, `categories.json` ghi 650. Chốt file nào chuẩn trước lần sync tới.
+- [ ] **Pháp lý scraping everon.com** — chưa có văn bản đồng ý của Everpia trong repo. Sếp tự chịu trách nhiệm.
+- [ ] **Assets nhân đôi:** `docs/` chứa cả ảnh + HTML sinh ra; repo 56 MB. Có thể build ở CI và chỉ commit `docs/`, nhưng khi đó sửa gì cũng phải build trước (dễ quên).
+
+### 4.4. Ưu tiên thấp (P3)
+
+- [ ] **`memory/<ngày>.md`** — chưa có daily log; dùng CHANGELOG + MEMORY thay thế.
+- [ ] **Trang Liên hệ riêng** — hiện hotline + showroom nằm trong index + `he-thong-cua-hang.html`.
+
+### 4.5. Đã xong
+
+- [x] Pipeline sync mismatch (29/11) — `export-site-data.mjs` chọn src deterministic; `images.mjs` không ghi đè src ảnh dùng chung.
+- [x] 437/437 SP có ảnh local (29/11) — `images.mjs` 728 ảnh, 0 lỗi; `absAsset()` đường dẫn tuyệt đối.
+- [x] Bỏ cache-bust `app.js` (29/11) → sau đó chuyển sang **content hash cho mọi JS** (30/11, PR #48).
+- [x] 6 tính năng dreamland: SPA router, catalog split, keep-products, zero-price, sitemap priority, CI check (30/11, PR #46).
+- [x] Fix CNAME mất domain (29/11, PR #45).
+- [x] Fix SPA render sai số SP (30/11, PR #47).
+- [x] Gộp tài liệu kỹ thuật vào `README.md`, bỏ `TECHNICAL.md` trùng lặp (30/11).
