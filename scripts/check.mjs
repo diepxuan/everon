@@ -325,6 +325,7 @@ const preRoot = root;
 check("UX: app.js có relatedProducts + renderRelated", appJs.includes("function relatedProducts") && appJs.includes("Sản phẩm liên quan"));
 check("UX: relatedProducts bù theo group khi thiếu cùng danh mục", appJs.includes("myGroups") && appJs.includes("c.group"));
 check("UX: nút biến thể không có tổ hợp thì disabled", appJs.includes('" disabled")'));
+check("UX: size picker hiện TOÀN BỘ size (không lọc theo set_type)", appJs.includes("allSizes") && appJs.includes("allSizes.indexOf"));
 check("UX: CSS có .opt[disabled] mờ + gạch ngang", cssSrc.includes(".opt[disabled]") && cssSrc.includes("line-through"));
 check("UX: có loadShell (policy không tải catalog)", appJs.includes("function loadShell") && appJs.includes('page === "policy" ? loadShell'));
 check("UX: initMenu set nav active", appJs.includes('page === "category" || page === "detail"') && appJs.includes('"active"'));

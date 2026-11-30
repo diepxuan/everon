@@ -1003,12 +1003,17 @@
         var ok = variants.some(function (x) { return x.set_type === g; });
         return '<button type="button" class="opt' + (g === state.setType ? " active" : "") + '" data-set="' + esc(g) + '"' + (ok ? "" : " disabled") + ">" + esc(g) + "</button>";
       }).join("");
-      var sizes = variants.filter(function (x) { return x.set_type === state.setType; });
-      var sizeBtns = sizes.map(function (x) {
+      /* Hiện TOÀN BỘ size có trong SP (không lọc theo set_type) để khách thấy
+         đủ lựa chọn; size nào không có ở set_type đang chọn thì disabled.
+         Trước đây lọc theo set_type nên nút disabled không bao giờ xuất hiện —
+         khách đổi set_type thì danh sách size co lại, khó hiểu. */
+      var allSizes = [];
+      variants.forEach(function (x) { if (allSizes.indexOf(x.size) === -1) allSizes.push(x.size); });
+      var sizeBtns = allSizes.map(function (sz) {
         var ok = variants.some(function (y) {
-          return y.set_type === state.setType && y.size === x.size;
+          return y.set_type === state.setType && y.size === sz;
         });
-        return '<button type="button" class="opt' + (x.size === state.size ? " active" : "") + '" data-size="' + esc(x.size) + '"' + (ok ? "" : " disabled") + ">" + esc(x.size) + "</button>";
+        return '<button type="button" class="opt' + (sz === state.size ? " active" : "") + '" data-size="' + esc(sz) + '"' + (ok ? "" : " disabled") + ">" + esc(sz) + "</button>";
       }).join("");
       var tableRows = variants.map(function (x) {
         var cur = v && x.sku === v.sku && x.set_type === v.set_type && x.size === v.size;
