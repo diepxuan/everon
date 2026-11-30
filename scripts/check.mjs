@@ -455,6 +455,66 @@ if (existsSync(syncWfPath)) {
   check("sync.yml: KHÔNG double src/src/", !wfCode.includes("src/src/data/"));
   check("sync.yml: KHÔNG truyền src/data vào --urls-file", !wfCode.includes('--urls-file "src/data'));
 }
+/* ---------- SEO: Open Graph + JSON-LD ----------
+   Trước 2026-11-30 site không có og:* nào -> share Zalo/Facebook không có
+   preview. Không có JSON-LD -> Google không hiện rich snippet giá/tồn kho. */
+const OG_HTML = ["index.html", "bo-chan-ga/index.html",
+  "san-pham/EPM25028/index.html", "chinh-sach-doi-tra.html"];
+for (const rel of OG_HTML) {
+  const f = join(preRoot, rel);
+  if (!existsSync(f)) continue;
+  const h = readFileSync(f, "utf8");
+  for (const tag of ["og:type", "og:site_name", "og:title", "og:description",
+                     "og:url", "og:image", "og:image:width", "og:image:height",
+                     "twitter:card", "twitter:image"]) {
+    check("SEO og:" + tag + ": " + rel, h.includes('"' + tag + '"'));
+  }
+  check("SEO: og:image 1200x630 đúng khai báo: " + rel,
+    h.includes('content="1200"') && h.includes('content="630"'));
+  check("SEO: có JSON-LD Organization: " + rel, h.includes('"@type":"Organization"'));
+  check("SEO: có JSON-LD LocalBusiness + giờ mở cửa: " + rel,
+    h.includes('"@type":"LocalBusiness"') && h.includes('"@type":"OpeningHoursSpecification"'));
+}
+check("SEO: ảnh og-everon.png tồn tại trong docs",
+  existsSync(join(preRoot, "assets/img/og-everon.png")));
+check("SEO: ảnh og đúng 1200x630",
+  (() => {
+    const p = join(preRoot, "assets/img/og-everon.png");
+    if (!existsSync(p)) return false;
+    const b = readFileSync(p);
+    /* PNG IHDR: width ở byte 16-19, height 20-23 (big-endian). */
+    return b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630;
+  })());
+/* Trang chi tiết: Product + Offer + Brand + BreadcrumbList. */
+{
+  const dp = join(preRoot, "san-pham/EPM25028/index.html");
+  if (existsSync(dp)) {
+    const h = readFileSync(dp, "utf8");
+    check("SEO: trang chi tiết có Product + Offer + Brand",
+      h.includes('"@type":"Product"') && h.includes('"@type":"Offer"') && h.includes('"@type":"Brand"'));
+    check("SEO: trang chi tiết có BreadcrumbList", h.includes('"@type":"BreadcrumbList"'));
+    check("SEO: Product có price + availability",
+      h.includes('"priceCurrency":"VND"') && /"availability":"https:\/\/schema\.org\/(InStock|OutOfStock)"/.test(h));
+    check("SEO: trang chi tiết og:type=product", h.includes('property="og:type" content="product"'));
+  }
+}
+/* Trang chủ: WebSite + SearchAction (sitelinks search box). */
+{
+  const ip = join(preRoot, "index.html");
+  const h = readFileSync(ip, "utf8");
+  check("SEO: trang chủ có WebSite + SearchAction",
+    h.includes('"@type":"WebSite"') && h.includes('"@type":"SearchAction"'));
+}
+/* Mọi block JSON-LD phải parse được — lỗi cú pháp làm Google bỏ qua toàn bộ. */
+for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
+  const f = join(preRoot, rel);
+  if (!existsSync(f)) continue;
+  const h = readFileSync(f, "utf8");
+  const blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  let parsed = 0;
+  for (const b of blocks) { try { JSON.parse(b); parsed++; } catch { /* đếm ở dưới */ } }
+  check("SEO: mọi JSON-LD parse được: " + rel, blocks.length > 0 && parsed === blocks.length);
+}
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
