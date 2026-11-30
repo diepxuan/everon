@@ -8,7 +8,7 @@
  */
 
 export const ORIGIN = "https://everon.site";
-export const CSS_VERSION = "7";
+export const CSS_VERSION = "8";
 
 /* ---------- head ---------- */
 export const SITE_NAME = "Everon Điệp Xuân";

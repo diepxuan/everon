@@ -286,6 +286,14 @@ a { color: var(--brand); }
 /* ---------- Sections ---------- */
 main { padding: 8px 0 40px; }
 .section { padding: 26px 0 6px; }
+/* Trang có hero: bỏ padding-top của main để hero liền kề header (cùng nền
+   navy). Trước đây 8px nền sáng cắt đôi khối navy — lỗi thấy trên ảnh chụp
+   30/11. Trang không có hero (danh mục, policy, hub) giữ 8px để có khoảng
+   thở dưới header. */
+main:has(> .hero) { padding-top: 0; }
+/* Hero đã có padding-bottom 40px; section đầu tiên sau hero giảm còn 14px để
+   tổng khoảng trống không thành 66px. */
+.hero + .wrap > .section:first-child { padding-top: 14px; }
 .section h2 { margin: 0 0 4px; font-size: 23px; }
 .section .lead { margin: 0 0 16px; color: var(--muted); }
 .section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }

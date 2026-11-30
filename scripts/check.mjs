@@ -212,7 +212,7 @@ for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(
   check("logo header: lockup chip Đ + EVERON/ĐIỆP XUÂN xếp chồng: " + rel, src.includes('<span class="brand-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="34"'));
   check("logo drawer: đầu drawer chip Đ + EVERON/ĐIỆP XUÂN: " + rel, src.includes('<span class="drawer-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="30"'));
   check("logo header: không còn brand-logo-dx / wordmark Everon trong header+drawer (footer-logo-dx giữ nguyên): " + rel, !src.includes("brand-logo-dx") && !src.includes("logo-everon-trang.png") && src.includes('class="footer-logo-dx"'));
-  check("logo header: CSS ?v=7 (cache-bust sau khi đổi CSS): " + rel, src.includes("style.css?v=7"));
+  check("logo header: CSS ?v=8 (cache-bust sau khi đổi CSS): " + rel, src.includes("style.css?v=8"));
   /* JS phải có cache-bust ?v=<content-hash>: Pages/Cloudflare giữ JS 4 giờ,
    không version thì bản mới deploy mà khách vẫn chạy bản cũ (sự cố 30/11). */
   check("app.js: có cache-bust ?v=<hash> (nội dung đổi -> URL đổi): " + rel,
@@ -681,7 +681,7 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("trang danh mục: " + exp.slug + " có breadcrumb + h1", src.includes('class="breadcrumb"') && src.includes('<h1 class="page-title">'));
   check("trang danh mục: " + exp.slug + " lead ghi đúng số SP", src.includes("Đầy đủ " + exp.count + " mẫu"));
   check("trang danh mục: " + exp.slug + " có ô lọc loại ẩn #filter-type-wrap", src.includes('id="filter-type-wrap"') && src.includes('id="filter-type"'));
-  check("trang danh mục: " + exp.slug + " dùng style.css?v=7", src.includes('assets/css/style.css?v=7'));
+  check("trang danh mục: " + exp.slug + " dùng style.css?v=8", src.includes('assets/css/style.css?v=8'));
 }
 
 /* ---------- 2. DOM shim + chạy thử app.js ---------- */
