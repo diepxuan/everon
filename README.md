@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2319 assertion** — 2319 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2380 assertion** — 2380 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -165,6 +165,21 @@ Sinh `<script src="/assets/js/spa.js?v=c813bc9c9d">`.
 
 HTML tĩnh + `window.__SKU__` → `app.js` hydrate lại khi khách mở trang.
 
+### 4.6.1 Open Graph + JSON-LD (2026-11-30)
+
+Trước 30/11 site **không có** `og:*` nào → share Zalo/Facebook không có preview; **không có** JSON-LD → Google không hiện rich snippet.
+
+| Loại | Tag / Schema | Trang |
+|---|---|---|
+| Open Graph | `og:type`, `og:site_name`, `og:locale`, `og:title`, `og:description`, `og:url`, `og:image` (1200×630), `og:image:width/height/alt` | mọi trang |
+| Twitter | `twitter:card=summary_large_image`, `title`, `description`, `image` | mọi trang |
+| JSON-LD | `Organization` (tên, logo, điện thoại, địa chỉ) | mọi trang |
+| JSON-LD | `LocalBusiness` + `OpeningHoursSpecification` (07:30–21:00 hằng ngày) | mọi trang |
+| JSON-LD | `WebSite` + `SearchAction` (sitelinks search box) | trang chủ |
+| JSON-LD | `Product` + `Offer` (giá, `InStock`/`OutOfStock`) + `Brand` + `BreadcrumbList` | trang chi tiết |
+
+**Ảnh chia sẻ:** `og-everon.png` 1200×630 dùng chung — **không** dùng ảnh bìa WebP vì Zalo/Facebook đọc WebP kém và khai width/height sai sự thật. JSON-LD `image` dùng ảnh bìa thật (Google đọc WebP tốt).
+
 ### 4.7 SEO
 
 | Kỹ thuật | Trạng thái |
@@ -252,7 +267,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2319 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2380 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|

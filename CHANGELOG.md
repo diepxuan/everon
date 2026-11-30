@@ -33,6 +33,27 @@ Phân vai tài liệu chốt lại — một thực tế, một nơi mô tả:
 
 Gate: **2304 PASS / 0 FAIL**, exit 0. Đã test ngược: sửa `2304 assertion` → `9999` thì gate đỏ đúng.
 
+## 2026-11-30 (SEO: Open Graph + JSON-LD)
+
+**Trước:** site không có `og:*` nào → share Zalo/Facebook không có preview. Không có JSON-LD → Google không hiện rich snippet giá/tồn kho.
+
+**Đã thêm:**
+
+| Loại | Nội dung |
+|---|---|
+| Open Graph | 10 tag: `og:type/site_name/locale/title/description/url/image` + `image:width/height/alt` |
+| Twitter Card | `summary_large_image` + title/description/image |
+| Ảnh chia sẻ | `og-everon.png` **1200×630** (23,5 KB), sinh bằng PIL |
+| JSON-LD Organization | tên, logo, điện thoại, địa chỉ — mọi trang |
+| JSON-LD LocalBusiness | + `OpeningHoursSpecification` 07:30–21:00 hằng ngày — mọi trang |
+| JSON-LD WebSite | + `SearchAction` (sitelinks search box) — trang chủ |
+| JSON-LD Product | + `Offer` (giá VND, `InStock`/`OutOfStock`) + `Brand` — trang chi tiết |
+| JSON-LD BreadcrumbList | Trang chủ → danh mục → sản phẩm |
+
+**Quyết định kỹ thuật:** `og:image` dùng ảnh chung 1200×630 (Zalo/Facebook đọc WebP kém, khai sai kích thước là sai sự thật). JSON-LD `image` dùng ảnh bìa thật (Google đọc WebP tốt).
+
+**Gate:** +59 check SEO (og tags từng trang, JSON-LD parse hợp lệ, ảnh đúng 1200×630 bằng đọc IHDR). 2321 → **2380 PASS / 0 FAIL**.
+
 ## 2026-11-30 (P0: sửa sync.yml — 16 path sai)
 
 **Sự cố:** 5 run cron sync liên tiếp failure, run mới nhất `04:41Z` chết sau 26 giây với `ENOENT: data/queue-batch.json`.
