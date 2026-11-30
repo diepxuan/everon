@@ -320,6 +320,22 @@ check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_OR
 /* ---------- SPA Phase 3: prerender ---------- */
 /* Prerender ghi thẳng vào repo: san-pham/<sku>/index.html, sitemap.xml, robots.txt */
 const preRoot = root;
+
+/* ---------- UX: 5 tính năng học từ dreamland (2026-11-30) ---------- */
+check("UX: app.js có relatedProducts + renderRelated", appJs.includes("function relatedProducts") && appJs.includes("Sản phẩm liên quan"));
+check("UX: relatedProducts bù theo group khi thiếu cùng danh mục", appJs.includes("myGroups") && appJs.includes("c.group"));
+check("UX: nút biến thể không có tổ hợp thì disabled", appJs.includes('" disabled")'));
+check("UX: CSS có .opt[disabled] mờ + gạch ngang", cssSrc.includes(".opt[disabled]") && cssSrc.includes("line-through"));
+check("UX: có loadShell (policy không tải catalog)", appJs.includes("function loadShell") && appJs.includes('page === "policy" ? loadShell'));
+check("UX: initMenu set nav active", appJs.includes('page === "category" || page === "detail"') && appJs.includes('"active"'));
+/* CATEGORY_CARDS: trang danh mục lớn không nhồi hết thẻ vào HTML tĩnh. */
+const catHtml = readFileSync(join(preRoot, "bo-chan-ga/index.html"), "utf8");
+const catCards = (catHtml.match(/<article class="card">/g) || []).length;
+check("UX: HTML tĩnh danh mục giới hạn thẻ (<= 48)", catCards <= 48, "có " + catCards);
+check("UX: HTML tĩnh danh mục nhẹ hơn 80 KB", statSync(join(preRoot, "bo-chan-ga/index.html")).size < 80 * 1024,
+  Math.round(statSync(join(preRoot, "bo-chan-ga/index.html")).size / 1024) + " KB");
+check("UX: build.mjs có CATEGORY_CARDS", readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CATEGORY_CARDS"));
+
 check("P3: có scripts/build.mjs (prerender gộp trong build)", existsSync(join(repoRoot, "scripts/build.mjs")));
 if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
