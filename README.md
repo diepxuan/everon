@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2428 assertion** — 2428 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2429 assertion** — 2429 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -185,7 +185,7 @@ Trước 30/11 site **không có** `og:*` nào → share Zalo/Facebook không c�
 | Tính năng | Chi tiết |
 |---|---|
 | **`relatedProducts`** | 4 SP liên quan cuối trang chi tiết — ưu tiên cùng danh mục, thiếu thì bù cùng `group` (danh mục everon phẳng, không `parent_id`) |
-| **Disabled variant** | Nút biến thể không có tổ hợp bán được → `disabled` + mờ + gạch ngang. CSS `.opt[disabled]` |
+| **Disabled variant** | Size picker hiện **toàn bộ** size của SP; size không có ở set_type đang chọn → `disabled` + mờ + gạch ngang. Kiểm chứng EPM25028: 7 size, **5 disabled** (200×220, 45×65, 80×100, 35×50, 60×80) |
 | **`loadShell`** | Trang policy (`data-page="policy"`) chỉ tải `site.json` + `categories.json`, bỏ qua `catalog.json` 344 KB |
 | **`CATEGORY_CARDS = 48`** | HTML tĩnh danh mục chỉ nhồi 48 thẻ đầu. `/bo-chan-ga/` **172,7 KB → 51,8 KB** (−70%); app.js vẫn render đủ 181 sau hydrate |
 ### 4.6.3 Trang tổng danh mục + `build --check` (2026-11-30)
@@ -283,7 +283,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2428 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2429 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|
