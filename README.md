@@ -459,6 +459,26 @@ node scripts/sync/queue.mjs select --batch-size 60 && ls src/data/queue-batch.js
 
 ---
 
+### 8.10 Dải trắng cắt đôi khối navy giữa header và hero
+
+**Triệu chứng:** trang chủ có dải nền sáng ~8px chèn giữa header navy và hero navy (Sếp gửi ảnh 30/11).
+
+**Nguyên nhân:** `main { padding: 8px 0 40px }` — hero là con trực tiếp của `<main>`, nên 8px padding-top lộ nền `--bg` (kem sáng) ngay dưới header.
+
+**Sửa:** `main:has(> .hero) { padding-top: 0 }` — chỉ bỏ padding khi trang có hero. Trang không có hero (danh mục, policy, hub) **giữ 8px** để có khoảng thở.
+
+Đồng thời giảm `.section` đầu tiên sau hero từ 26px → 14px (hero đã có padding-bottom 40px; cộng dồn thành 66px trống, quá nhiều).
+
+**Kiểm chứng 3 breakpoint × 3 loại trang:**
+
+| Trang | 1610px | 1280px | 375px |
+|---|---|---|---|
+| `/` (có hero) | **0px** | **0px** | **0px** |
+| `/goi/` | 26px | 26px | 26px |
+| `/danh-muc.html` | 26px | 26px | 26px |
+
+**Bài học:** `padding` trên container dùng chung (`main`) sẽ lộ ra ở mọi trang có section nền màu chạm mép. Phải dùng selector có điều kiện (`:has`) thay vì sửa container.
+
 ## 9. Việc còn treo / chưa làm
 
 ### 9.1 Cron sync: đã HỎNG và đã SỬA (2026-11-30)

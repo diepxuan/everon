@@ -470,6 +470,8 @@ if (existsSync(join(SRC, "pages/404.html"))) {
     const re = new RegExp('src="/' + rel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"', "g");
     nf = nf.replace(re, 'src="/' + rel + "?v=" + v + '"');
   }
+  /* CSS: đồng bộ version với template (404 là file viết tay, dễ quên bump). */
+  nf = nf.replace(/style\.css\?v=\d+/g, "style.css?v=" + layout.CSS_VERSION);
   write("404.html", nf);
 }
 
