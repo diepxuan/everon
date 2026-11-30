@@ -149,7 +149,7 @@ function categoryContent(cat) {
     </div>
     <p class="result-count" id="result-count">Hiển thị ${items.length} / ${items.length} sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
     <div class="grid" id="product-grid">
-${items.map(cardHTML).join("\n")}
+${items.slice(0, CATEGORY_CARDS).map(cardHTML).join("\n")}
     </div>
     <div class="empty" id="empty-state" style="display:none">
       <p><b>Không tìm thấy sản phẩm nào phù hợp.</b></p>
@@ -237,6 +237,13 @@ if (existsSync(PRESERVE_IMG)) {
 }
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
+
+/* Giới hạn số thẻ nhồi vào HTML tĩnh của trang danh mục.
+   Danh mục lớn nhất 181 SP x ~700 B/thẻ = ~124 KB chỉ riêng thẻ; nhồi hết
+   làm trang 173 KB. Google vẫn thấy danh mục + 48 SP tiêu biểu; phần còn
+   lại app.js render ngay sau khi hydrate (SP vẫn có trang riêng đầy đủ).
+   Học từ dreamland (CATEGORY_CARDS = 48). */
+const CATEGORY_CARDS = 48;
 
 const write = (rel, content) => {
   const p = join(DIST, rel);

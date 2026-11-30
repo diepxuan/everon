@@ -529,6 +529,9 @@ main { padding: 8px 0 40px; }
 }
 .opt:hover { border-color: var(--brand); }
 .opt.active { border-color: var(--brand); background: #e8f2fa; font-weight: 700; color: var(--brand); }
+/* Tổ hợp không bán được: mờ + không bấm (giống dreamland). */
+.opt[disabled] { opacity: .38; cursor: not-allowed; text-decoration: line-through; }
+.opt[disabled]:hover { border-color: var(--border); }
 .detail-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .detail-cta .btn { flex: 1 1 200px; }
 .spec { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 14.5px; }

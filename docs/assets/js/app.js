@@ -92,6 +92,18 @@
     });
   }
 
+  /* Trang chính sách không cần catalog sản phẩm — chỉ cần site + categories
+     để dựng header/footer/menu. Bỏ qua catalog.json 344 KB (30 KB gzip)
+     không dùng tới. Học từ dreamland. */
+  function loadShell() {
+    if (cache) return Promise.resolve(cache);
+    return Promise.all([fetchJSON("site.json"), fetchJSON("categories.json")])
+      .then(function (res) {
+        cache = { products: [], site: res[0], categories: res[1] };
+        return cache;
+      });
+  }
+
   /* Tải đầy đủ 1 SP (có media + variants chi tiết). Ưu tiên file riêng;
      thiếu/hỏng thì fallback products.json để trang chi tiết không chết. */
   function loadProduct(sku) {
@@ -971,12 +983,19 @@
         return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
       }).join("");
 
+      /* Nút biến thể nào không có tổ hợp bán được với lựa chọn hiện tại thì
+         disabled (mờ, không bấm) — tránh khách chọn tổ hợp không tồn tại
+         (vd "Ga chun 70×100" không có trong dữ liệu nguồn). Học từ dreamland. */
       var setBtns = groups.map(function (g) {
-        return '<button type="button" class="opt' + (g === state.setType ? " active" : "") + '" data-set="' + esc(g) + '">' + esc(g) + "</button>";
+        var ok = variants.some(function (x) { return x.set_type === g; });
+        return '<button type="button" class="opt' + (g === state.setType ? " active" : "") + '" data-set="' + esc(g) + '"' + (ok ? "" : " disabled") + ">" + esc(g) + "</button>";
       }).join("");
       var sizes = variants.filter(function (x) { return x.set_type === state.setType; });
       var sizeBtns = sizes.map(function (x) {
-        return '<button type="button" class="opt' + (x.size === state.size ? " active" : "") + '" data-size="' + esc(x.size) + '">' + esc(x.size) + "</button>";
+        var ok = variants.some(function (y) {
+          return y.set_type === state.setType && y.size === x.size;
+        });
+        return '<button type="button" class="opt' + (x.size === state.size ? " active" : "") + '" data-size="' + esc(x.size) + '"' + (ok ? "" : " disabled") + ">" + esc(x.size) + "</button>";
       }).join("");
       var tableRows = variants.map(function (x) {
         var cur = v && x.sku === v.sku && x.set_type === v.set_type && x.size === v.size;
@@ -1012,7 +1031,44 @@
       );
     }
 
-    box.innerHTML = '<div class="gallery" id="gallery">' + galleryInner() + '</div>' + '<div id="detail-info-wrap">' + renderInfo() + "</div>";
+    /* Sản phẩm liên quan: 4 SP cùng danh mục (ưu tiên), thiếu thì bù cùng
+       `group` (Chăn ga gối / Đệm / Ruột & Gối / Phụ kiện). Danh mục everon
+       phẳng (không parent_id) nên dùng group thay cho cây cha-con. */
+    function relatedProducts(p, data) {
+      var catIds = p.category_ids || [];
+      var sameCat = (data.products || []).filter(function (x) {
+        return x.id !== p.id && (x.category_ids || []).some(function (c) {
+          return catIds.indexOf(c) !== -1;
+        });
+      });
+      var out = sameCat.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).slice(0, 4);
+      if (out.length < 4) {
+        var cats = (data.categories && data.categories.categories) || data.categories || [];
+        var myGroups = cats.filter(function (c) { return catIds.indexOf(c.id) !== -1; })
+          .map(function (c) { return c.group; });
+        var extra = (data.products || []).filter(function (x) {
+          if (x.id === p.id || out.indexOf(x) !== -1) return false;
+          return (x.category_ids || []).some(function (c) {
+            var cat = cats.filter(function (y) { return y.id === c; })[0];
+            return cat && myGroups.indexOf(cat.group) !== -1;
+          });
+        }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+        out = out.concat(extra.slice(0, 4 - out.length));
+      }
+      return out;
+    }
+
+    function relatedHTML(p, data, site) {
+      var rel = relatedProducts(p, data);
+      if (!rel.length) return "";
+      return '<section class="section related" aria-labelledby="related-title">' +
+        '<div class="section-head"><h2 id="related-title">Sản phẩm liên quan</h2>' +
+        '<a class="more" href="' + esc(categoryUrl((p.category_ids || [])[0])) + '">Xem tất cả →</a></div>' +
+        '<div class="grid">' + rel.map(function (x) { return cardHTML(x, site); }).join("\n") + '</div>' +
+        '</section>';
+    }
+
+    box.innerHTML = '<div class="gallery" id="gallery">' + galleryInner() + '</div>' + '<div id="detail-info-wrap">' + renderInfo() + "</div>" + relatedHTML(p, data, site);
     bindImageFallbacks(box);
     bindSite(site);
 
@@ -1233,7 +1289,9 @@
     initContactFab();
     var isSpa = page === "spa" || window.__EVERON_SPA__ === true;
     var route = isSpa ? spaRoute() : null;
-    loadData()
+    /* Trang policy: HTML đã đủ nội dung, chỉ cần shell (site + menu). */
+    var loader = page === "policy" ? loadShell : loadData;
+    loader()
       .then(function (data) {
         bindSite(data.site);
         initMenu(data);
