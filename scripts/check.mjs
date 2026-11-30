@@ -396,10 +396,10 @@ check("README: nhắc docs/CNAME", readmeSrc.includes("docs/CNAME"));
 check("README: nhắc preserve ảnh", readmeSrc.includes("preserve"));
 /* §9.1 phải ghi trạng thái THẬT của sync: đã fail, có root cause path.
    Chặn việc viết lại thành "chưa ai kiểm chứng" khi thực tế đã chạy và hỏng. */
-check("README §9.1: ghi sync đã kiểm chứng và HỎNG",
-  /### 9\.1/.test(readmeSrc) && readmeSrc.includes("5 run cron liên tiếp thất bại"));
-check("README §9.1: có root cause data/ vs src/data/ trong sync.yml",
-  readmeSrc.includes("sync.yml:124") && readmeSrc.includes("src/data/queue-batch.json"));
+check("README §9.1: ghi sync đã hỏng và đã sửa",
+  /### 9\.1/.test(readmeSrc) && readmeSrc.includes("5 run cron liên tiếp") && readmeSrc.includes("ENOENT"));
+check("README §9.1: có root cause data/ vs src/data/ + đã sửa 16 path",
+  readmeSrc.includes("src/data/queue-batch.json") && readmeSrc.includes("16 path"));
 check("README §9.1: không còn claim 'chưa ai xác nhận trên CI'",
   !readmeSrc.includes("Chưa ai xác nhận trên CI"));
 /* Không tái tạo nguồn trùng lặp. Cho phép nhắc trong câu "đã bỏ vì trùng lặp"
@@ -413,6 +413,39 @@ const techRows = agentsSrc.split("\n").filter(
 );
 check("docs: AGENTS không còn coi TECHNICAL.md là tài liệu",
   techRows.length === 0, techRows.join(" | ").slice(0, 120));
+/* ---------- Workflow sync: không được trỏ path cũ ----------
+   Sự cố 2026-11-30: PR #44 tách data/ -> src/data/ nhưng sync.yml còn 16
+   chỗ hardcode 'data/' ở gốc repo -> 5 run cron fail ENOENT. check.yml
+   không bắt được vì sync.yml không chạy trên PR. Check này bù lỗ hổng đó. */
+const syncWfPath = join(repoRoot, ".github/workflows/sync.yml");
+check("CI: có workflow sync.yml", existsSync(syncWfPath));
+if (existsSync(syncWfPath)) {
+  const wf = readFileSync(syncWfPath, "utf8");
+  /* Bỏ dòng comment trước khi kiểm — comment được phép nhắc data/ cũ. */
+  const wfCode = wf.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
+  const stalePatterns = [
+    ["readFileSync('data/", /readFileSync\('data\//],
+    ["--queue data/", /--queue data\//],
+    ['"data/queue-urls-', /"data\/queue-urls-/],
+    ["validate.mjs data/products.json", /validate\.mjs data\/products\.json/],
+    ["--manifest data/image-manifest.json", /--manifest data\/image-manifest\.json/],
+    ["contents/data/", /contents\/data\//],
+    ["> data/sync-diff.json", /> data\/sync-diff\.json/],
+    ["[ -f data/ hoặc [ ! -f data/", /\[ !? ?-f data\//],
+    ["base64 -w0 data/", /base64 -w0 data\//],
+    ["cp data/products.json", /cp data\/products\.json/],
+  ];
+  for (const [label, re] of stalePatterns) {
+    check("sync.yml: không còn path cũ (" + label + ")", !re.test(wfCode));
+  }
+  /* Phải dùng src/data/ ở các điểm then chốt. */
+  check("sync.yml: dùng src/data/queue-batch.json", wfCode.includes("src/data/queue-batch.json"));
+  check("sync.yml: dùng src/data/crawl-queue.json", wfCode.includes("src/data/crawl-queue.json"));
+  check("sync.yml: dùng src/data/products.json cho validate",
+    wfCode.includes("validate.mjs src/data/products.json"));
+  check("sync.yml: gh api contents dùng src/data/crawl-queue.json",
+    wfCode.includes("contents/src/data/crawl-queue.json"));
+}
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
