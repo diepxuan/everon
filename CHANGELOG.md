@@ -12,6 +12,22 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-30 (tài liệu kỹ thuật)
+
+- **Tạo `TECHNICAL.md`** (~450 dòng, 12 mục) — tài liệu kỹ thuật đầy đủ để session sau hiểu toàn bộ:
+  - §1-2: dự án + số liệu thật (437 SP, 460 trang, 1.907 ảnh, 262 check)
+  - §3: kiến trúc `src/`→`docs/`, lý do tách, quy tắc bất di bất dịch
+  - §4: **11 kỹ thuật đã dùng** — template engine, content-hash cache-bust, SPA 3 lớp, prerender, payload 3 tầng, sync pipeline, chuẩn hoá ảnh dùng chung, fallback 2 cấp, keep/zero-price
+  - §5: tính năng người dùng thấy (trang, tương tác)
+  - §6-7: verification gate 262 check + CI/CD
+  - §8: lịch sử 14 mốc triển khai
+  - §9: **6 bài học từ sự cố thật** — mất CNAME, deploy mà live cũ, SPA sai số SP, drawer kẹt, manifest mismatch, ảnh không hiển thị
+  - §10: **11 việc còn treo** (đối chiếu dreamland) + vấn đề vận hành
+  - §11-12: cheat sheet lệnh + đọc thêm
+- `README.md`: viết lại theo số liệu đúng (460 trang / 437 SP / 1.907 ảnh / 262 check), trỏ tới `TECHNICAL.md`.
+- `AGENTS.md`: thêm `TECHNICAL.md` vào boot sequence + Code Scope, quy định bắt buộc cập nhật khi đổi kỹ thuật.
+- `MEMORY.md`: §4 viết lại thành backlog có cấu trúc — **11 tính năng dreamland chưa làm** + vấn đề vận hành + đã xong.
+
 ## 2026-11-30 (học từ dreamland — 6 tính năng)
 
 So sánh trực tiếp với `/data/dreamland` (516 SP, 644 trang) để tìm tính năng everon chưa có.

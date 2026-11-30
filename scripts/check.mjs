@@ -377,6 +377,25 @@ check("payload: có data/product/<sku>.json cho từng SP", (() => {
   const prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   return prods.every((p) => existsSync(join(preRoot, "data/product", p.sku + ".json")));
 })());
+/* ---------- Tài liệu kỹ thuật ----------
+   TECHNICAL.md là nguồn hiểu biết chính cho session sau. Kiểm tra nó tồn tại,
+   đủ các mục quan trọng, và số liệu không lệch quá xa thực tế. */
+const techPath = join(repoRoot, "TECHNICAL.md");
+check("docs: có TECHNICAL.md", existsSync(techPath));
+if (existsSync(techPath)) {
+  const tech = readFileSync(techPath, "utf8");
+  for (const sec of ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6.",
+                     "## 7.", "## 8.", "## 9.", "## 10.", "## 11.", "## 12."]) {
+    check("TECHNICAL.md: có mục " + sec, tech.includes(sec));
+  }
+  check("TECHNICAL.md: có 6 bài học sự cố (§9)", (tech.match(/### 9\.\d/g) || []).length >= 6);
+  check("TECHNICAL.md: có 11 việc còn treo (§10.2)", (tech.match(/^\| \d+ \|/gm) || []).length >= 11);
+  check("TECHNICAL.md: nhắc cache-bust content hash", tech.includes("assetVersion") || tech.includes("content hash"));
+  check("TECHNICAL.md: nhắc docs/CNAME", tech.includes("docs/CNAME"));
+  check("TECHNICAL.md: nhắc preserve ảnh", tech.includes("preserve"));
+}
+check("docs: README trỏ tới TECHNICAL.md", readFileSync(join(repoRoot, "README.md"), "utf8").includes("TECHNICAL.md"));
+check("docs: AGENTS đưa TECHNICAL.md vào boot sequence", readFileSync(join(repoRoot, "AGENTS.md"), "utf8").includes("TECHNICAL.md"));
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");

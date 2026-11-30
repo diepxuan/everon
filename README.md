@@ -2,126 +2,93 @@
 
 Site **giới thiệu** nhãn hàng **Everon** — chăn ga, gối, đệm, phụ kiện — tại thị trường Quảng Bình, Quảng Trị.
 
+> **Đọc trước khi làm bất cứ gì:** [`TECHNICAL.md`](TECHNICAL.md) — tài liệu kỹ thuật đầy đủ (kiến trúc, kỹ thuật đã dùng, tính năng, bài học sự cố, việc còn treo).
+
 ## Mục tiêu
 
-`everon.site` là kênh giới thiệu nhãn hàng Everon do **Công ty TNHH Điệp Xuân** — nhà phân phối Everon tại **Quảng Bình và Quảng Trị** — vận hành. Site mirror nội dung sản phẩm từ [everon.com](https://everon.com) (thuộc sở hữu **Công ty Cổ phần Everpia**), giúp khách hàng trong khu vực tham khảo catalog đầy đủ.
+`everon.site` là kênh giới thiệu nhãn hàng Everon do **Công ty TNHH Điệp Xuân** — nhà phân phối Everon tại **Quảng Bình và Quảng Trị** — vận hành. Site mirror nội dung sản phẩm từ [everon.com](https://everon.com) (thuộc sở hữu **Công ty Cổ phần Everpia**).
 
-Phạm vi hiện tại là **giới thiệu**, không phải bán hàng trực tiếp. CTA chính là **Zalo + hotline** (`0363 089 565`); khách đặt hàng qua Zalo hoặc ghé 2 showroom tại Đồng Hới.
-
-Site là alias nội dung của [everon.com](https://everon.com): mirror thông tin sản phẩm (tên, mã SKU, giá, mô tả, danh mục, bộ sưu tập) và hiển thị nguyên bản. Mọi thay đổi về sản phẩm, giá, chính sách phải đối chiếu với `everon.com` làm nguồn sự thật.
+Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`0911825151`, `0363089565`) + hotline (`0363 089 565`), 2 showroom tại Đồng Hới.
 
 ## Quan hệ thương hiệu
 
 | Bên | Vai trò |
 |---|---|
-| **Công ty Cổ phần Everpia** | Chủ sở hữu nhãn hiệu **Everon** (theo công bố trên `everon.com`) |
-| **Công ty TNHH Điệp Xuân** | Nhà phân phối nhãn hiệu Everon tại Quảng Bình, Quảng Trị — đơn vị vận hành `everon.site` |
-| **everon.com** | Site chính thức của nhãn hàng Everon (thuộc Everpia) |
+| **Công ty Cổ phần Everpia** | Chủ sở hữu nhãn hiệu **Everon** |
+| **Công ty TNHH Điệp Xuân** | Nhà phân phối Everon tại QB–QT — vận hành `everon.site` |
+| **everon.com** | Site chính thức của nhãn hàng (thuộc Everpia) |
 | **everon.site** | Site giới thiệu của nhà phân phối Điệp Xuân |
 
-## Trạng thái hiện tại (cập nhật 2026-11-29)
+## Trạng thái hiện tại (2026-11-30, commit `762b21a`)
 
-| Hạng mục | Trạng thái |
+| Hạng mục | Giá trị |
 |---|---|
-| Site live | `https://everon.site` (HTTP 200) — GitHub Pages, build từ `main` |
-| Bộ instruction agent Bột (SOUL/USER/IDENTITY/TOOLS/AGENTS/MEMORY/HEARTBEAT/CLAUDE) | đã có |
-| Giao diện | 22 trang HTML: 1 trang chủ, 12 trang danh mục, 1 trang chi tiết sản phẩm, 8 trang chính sách/hướng dẫn (gồm hệ thống cửa hàng) |
-| Catalog | **437 sản phẩm** / 4.127 biến thể / 95 hết hàng / 12 danh mục — khớp nguồn 650/650 lượt gán |
-| Ảnh | 1.182 file WebP tự lưu (~29 MB); 189/437 SP đủ ảnh local, 248 SP còn fallback về `everon.com` |
-| Đồng bộ tự động | GitHub Action `sync.yml`, cron mỗi 3 giờ, hàng đợi 60 SP/chunk, mở PR để Sếp duyệt, safety gate chặn mất catalog >10% hoặc giá = 0 |
-| Verification | `node scripts/check.mjs` — 840 PASS / 0 FAIL |
-| `CHANGELOG.md` / `memory/` | có (tạo lần này) |
+| Site live | `https://everon.site` — GitHub Pages, source `main` / **`docs`** |
+| Sản phẩm | **437** / 4.127 biến thể / 12 danh mục |
+| Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
+| Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
+| Verification gate | **262 check** — 2282 PASS / 0 FAIL |
+| Sync tự động | cron `0 */3 * * *`, chunk 60 SP, mở PR để duyệt |
+| CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
 
-## Stack kỹ thuật
+## Stack
 
 | Lớp | Công nghệ |
 |---|---|
-| Markup | HTML5 thuần, `lang="vi"`, không framework |
-| Style | CSS3 thuần + token (`--rust`, `--rust-light`, …) trong `assets/css/style.css?v=7` |
-| Script client | **Thuần JS** `src/assets/js/app.js` (không cache-bust) — `fetch()` JSON tĩnh, render DOM, fallback ảnh 2 cấp |
-| Router SPA | `assets/js/router.js` — resolve pathname → route (home/category/detail/page/notfound), không framework |
-| URL sản phẩm | Dạng sạch `/san-pham/<sku>/` (Phase 2); URL cũ `san-pham.html?sku=` redirect sang URL sạch |
-| SEO | `<link rel="canonical">` trên 22 trang tĩnh + canonical động theo route SPA; 404 có `noindex, follow` |
-| Build | `scripts/build.mjs` — src/ → docs/ (12 danh mục + 437 SP + 8 policy + sitemap + robots) |
-| Hosting | GitHub Pages phục vụ thư mục `/docs` (Pages legacy chỉ cho chọn root hoặc /docs) |
-| View templates | `assets/js/views.js` — sinh markup cho route động, tái dùng `initCategory`/`initDetail` |
-| Shell SPA | `404.html` — GitHub Pages fallback, nạp router + views + app.js |
-| Data tĩnh | `data/products.json` (437 SP), `categories.json`, `site.json`, `sku-pins.json`, `sync-state.json`, `image-manifest.json`, `crawl-queue.json` |
-| Build-time fetch | `scripts/sync/*.mjs` (Node.js) — scrape theo `lastmod` sitemap, tải ảnh WebP qua ffmpeg, validate, diff |
-| Scheduler | GitHub Action `.github/workflows/sync.yml` — cron `0 */3 * * *` (mỗi 3 giờ), chunk 60 SP |
-| Logo | `assets/img/logo-diep-xuan.svg` (tự host, không hotlink) |
+| Markup | HTML5 thuần, `lang="vi"`, **không framework, không bundler** |
+| Style | CSS3 + token (`--rust`, `--rust-light`, …) — `style.css?v=7` |
+| Script | JS thuần (IIFE) — `app.js` render, `router.js` resolve route, `views.js` view động, `spa.js` điều hướng không reload |
+| Build-time | Node.js (`scripts/build.mjs`) — **không phải runtime dependency** |
+| Data | JSON tĩnh, 3 tầng: `catalog.json` (nhẹ) / `product/<sku>.json` / `products.json` (đầy đủ) |
+| Hosting | GitHub Pages, custom domain `everon.site` (file `CNAME` trong `docs/`) |
 
-**Tại sao không fetch trực tiếp từ client JS?**
-
-`everon.com` không có header `Access-Control-Allow-Origin` (CORS chặn), CSP `frame-ancestors 'self'` (chặn iframe), không có public JSON API. Vì vậy dùng **build-time fetch**: script server-side scrape `everon.com`, ghi JSON tĩnh vào repo, client JS chỉ đọc JSON local.
-
-**Lưu ý pháp lý:** build-time fetch vẫn là scraping `everon.com`. Sếp tự chịu trách nhiệm hoặc cần thoả thuận với Everpia.
-
-## Cấu trúc repo
-
-**Nguồn (`src/`):**
+## Cấu trúc
 
 ```
-src/templates/layout.mjs      head + header + footer dùng chung (sửa 1 chỗ)
-src/pages/*.mjs               nội dung từng trang + meta
-src/assets/css|js|img         CSS, JS, logo (KHÔNG chứa ảnh sản phẩm)
-src/data/*.json               products, categories, site, manifest, ...
+src/          NGUỒN — templates/, pages/, assets/ (logo+css+js), data/
+docs/         OUTPUT — GitHub Pages phục vụ trực tiếp. KHÔNG sửa tay
+scripts/      build.mjs, check.mjs, sync/ (pipeline cào everon.com)
 ```
 
-**Output (`docs/` — GitHub Pages phục vụ trực tiếp, KHÔNG sửa tay):**
+Chi tiết từng file: [`TECHNICAL.md`](TECHNICAL.md) §3.
 
-```
-docs/index.html               trang chủ
-san-pham.html                 trang chi tiết sản phẩm (render bằng app.js)
-<slug>/index.html             12 trang danh mục (bo-chan-ga, vo-goi, tre-em, …)
-chinh-sach-*.html             4 trang chính sách
-dieu-khoan / huong-dan / faq / he-thong-cua-hang.html
-assets/css/style.css          token + toàn bộ style (v=7)
-docs/assets/js/app.js         render trang chủ/danh mục/chi tiết
-assets/js/router.js           router pathname -> route (Phase 1 SPA)
-assets/js/views.js            view templates cho route động (Phase 1 SPA)
-404.html                      shell SPA + fallback GitHub Pages
-assets/img/                   logo, favicon, 1.182 ảnh WebP sản phẩm
-data/                         products.json + 6 file trạng thái sync
-scripts/check.mjs             verification gate (840 kiểm tra)
-scripts/sync/                 pipeline đồng bộ (scrape/export/images/validate/diff)
-.github/workflows/sync.yml    cron đồng bộ + mở PR
-```
+**Quy tắc quan trọng:**
+
+- Ảnh sản phẩm sống ở `docs/assets/img/products/` (output), **không** ở `src/`.
+- `build.mjs` **preserve** thư mục ảnh khi rebuild — xoá sẽ mất 1.907 ảnh.
+- `docs/CNAME` phải tồn tại — Pages chỉ đọc CNAME trong thư mục publish.
+- Sửa header/footer → `src/templates/layout.mjs` (1 chỗ → 460 trang).
 
 ## Phát triển local
 
 ```bash
-git clone https://github.com/diepxuan/everon.git
-cd everon
-python3 -m http.server 8000
-# Mở http://localhost:8000
-node scripts/check.mjs   # verification gate — phải 0 FAIL trước khi commit
+node scripts/build.mjs              # src -> docs
+node scripts/check.mjs              # verification gate, phải 0 FAIL
+python3 -m http.server 8000 -d docs # preview http://localhost:8000
 ```
-
-Lệnh trên thuộc nhóm read-only/preview trong `TOOLS.md`, không cần xin phép.
 
 ## Deploy
 
-Hosting: GitHub Pages, build từ `main`, custom domain `everon.site` (file `CNAME`). Mỗi task đi theo quy trình:
+1. Sửa trong `src/`
+2. `node scripts/build.mjs` (sinh lại `docs/`)
+3. `node scripts/check.mjs` (phải exit 0)
+4. Tạo branch `codex/<task>`, commit cả `src/` và `docs/`
+5. Mở PR → Sếp duyệt → squash-merge + delete-branch
 
-1. Tạo branch `codex/<task-slug>` từ `main`.
-2. Commit + push branch.
-3. Mở PR vào `main`.
-4. Sếp duyệt → squash-merge `--delete-branch`.
-5. Sync catalog: Action tự mở PR riêng, Sếp duyệt thủ công (không tự merge).
-
-Chi tiết xem `AGENTS.md` §3 và `scripts/sync/README.md`.
+Pages tự build lại trong ~2 phút sau khi merge.
 
 ## Liên kết
 
 - Repo: <https://github.com/diepxuan/everon>
 - Site live: <https://everon.site>
 - Site tham chiếu: <https://everon.com>
-- Bộ instruction agent: `SOUL.md`, `AGENTS.md`, `MEMORY.md`
-- Nhật ký release: `CHANGELOG.md`
+- **Tài liệu kỹ thuật:** [`TECHNICAL.md`](TECHNICAL.md)
+- Nhật ký release: [`CHANGELOG.md`](CHANGELOG.md)
+- Quy tắc vận hành: [`AGENTS.md`](AGENTS.md)
+- Bộ nhớ dài hạn: [`MEMORY.md`](MEMORY.md)
 
 ## Bản quyền
 
-Source code phát hành theo MIT License — xem `LICENSE`.
+Source code: MIT License — xem `LICENSE`.
 
-Nội dung thương hiệu Everon (tên sản phẩm, hình ảnh, bộ sưu tập, giá) thuộc quyền sở hữu của **Công ty Cổ phần Everpia** và hiển thị trên `everon.site` theo thỏa thuận phân phối với **Công ty TNHH Điệp Xuân** — nhà phân phối tại Quảng Bình, Quảng Trị.
+Nội dung thương hiệu Everon (tên SP, hình ảnh, BST, giá) thuộc **Công ty Cổ phần Everpia**, hiển thị theo thỏa thuận phân phối với **Công ty TNHH Điệp Xuân**.
