@@ -22,9 +22,11 @@ const repoRoot = resolve(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const root = existsSync(join(repoRoot, "docs/index.html")) ? join(repoRoot, "docs") : repoRoot;
 let failures = 0;
 let skipped = 0;
+let passes = 0;
 function check(name, ok, extra) {
   console.log((ok ? "PASS" : "FAIL") + " — " + name + (extra ? " — " + extra : ""));
-  if (!ok) failures++;
+  if (ok) passes++;
+  else failures++;
 }
 function skip(name, reason) {
   console.log("SKIP — " + name + " — " + reason);
@@ -393,6 +395,15 @@ if (existsSync(techPath)) {
   check("TECHNICAL.md: nhắc cache-bust content hash", tech.includes("assetVersion") || tech.includes("content hash"));
   check("TECHNICAL.md: nhắc docs/CNAME", tech.includes("docs/CNAME"));
   check("TECHNICAL.md: nhắc preserve ảnh", tech.includes("preserve"));
+  /* §10.1 phải ghi trạng thái THẬT của sync: đã fail, có root cause path.
+     Chặn việc viết lại thành "chưa ai kiểm chứng" khi thực tế đã chạy và hỏng. */
+  check("TECHNICAL.md §10.1: ghi sync đã kiểm chứng và HỎNG",
+    /### 10\.1/.test(tech) && tech.includes("5 run cron liên tiếp thất bại"));
+  check("TECHNICAL.md §10.1: có root cause data/ vs src/data/ trong sync.yml",
+    tech.includes("sync.yml:124") && tech.includes("src/data/queue-batch.json"));
+  /* Không còn câu mô tả trạng thái "chờ chạy lần đầu" đã lỗi thời. */
+  check("TECHNICAL.md §10.1: không còn claim 'chưa ai xác nhận trên CI'",
+    !tech.includes("Chưa ai xác nhận trên CI"));
 }
 check("docs: README trỏ tới TECHNICAL.md", readFileSync(join(repoRoot, "README.md"), "utf8").includes("TECHNICAL.md"));
 check("docs: AGENTS đưa TECHNICAL.md vào boot sequence", readFileSync(join(repoRoot, "AGENTS.md"), "utf8").includes("TECHNICAL.md"));
@@ -954,6 +965,32 @@ for (const exp of EXPECTED_CATEGORIES) {
     const want = exp.dataCount !== undefined ? exp.dataCount : exp.count;
     check("data: danh mục " + exp.id + " có " + want + " SP", n === want, "đếm được " + n);
   }
+}
+
+/* ---------- Số liệu gate trong tài liệu phải khớp thực tế ----------
+   Lỗi từng xảy ra: TECHNICAL.md/README.md ghi "262 check, 2282 PASS" trong khi
+   gate thật in ra 2302 assertion -> tài liệu tự tham chiếu sai. Kiểm tra này
+   tự đếm số assertion gate sắp in ra rồi đối chiếu với số ghi trong docs.
+
+   Dùng MỘT check duy nhất (không tách 2) để tránh vòng lặp: nếu tách riêng
+   từng file thì sửa 1 file làm lệch con số của file kia, gate đỏ lại. */
+{
+  /* Số assertion = đã chạy (pass+fail) + 1 là chính check này.
+     Cộng cả failures để con số báo ra luôn là TỔNG assertion, không phụ thuộc
+     việc có check nào đỏ trước đó (nếu chỉ đếm passes thì khi có FAIL con số
+     sẽ tụt và báo sai lệch). Đây là check cuối cùng của gate. */
+  const finalAssertions = passes + failures + 1;
+  const techSrc = readFileSync(join(repoRoot, "TECHNICAL.md"), "utf8");
+  const readmeSrc = readFileSync(join(repoRoot, "README.md"), "utf8");
+  const n = String(finalAssertions);
+  /* Cả 2 file phải ghi đúng số assertion hiện tại. */
+  const techOk = techSrc.includes(n + " assertion");
+  const readmeOk = readmeSrc.includes(n + " assertion");
+  check(
+    "docs: số assertion trong TECHNICAL.md + README.md khớp gate (" + n + ")",
+    techOk && readmeOk,
+    "TECHNICAL=" + (techOk ? "ok" : "sai") + ", README=" + (readmeOk ? "ok" : "sai")
+  );
 }
 
 console.log(failures === 0 ? "\nTẤT CẢ KIỂM TRA ĐẠT." + (skipped ? " (" + skipped + " kiểm tra SKIP vì file không có trong gói UI.)" : "") : "\nCÓ " + failures + " KIỂM TRA LỖI." + (skipped ? " (" + skipped + " SKIP.)" : ""));

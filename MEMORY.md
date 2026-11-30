@@ -60,7 +60,7 @@ Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu k�
 
 - Sếp yêu cầu: cập nhật tài liệu dự án đầy đủ để session sau hiểu toàn bộ đã làm gì.
 - Tạo **`TECHNICAL.md`** (~450 dòng, 12 mục): kiến trúc `src/`→`docs/`, 11 kỹ thuật đã dùng, tính năng người dùng thấy, verification gate, CI/CD, lịch sử 14 mốc, **6 bài học từ sự cố thật**, 11 việc còn treo, cheat sheet lệnh.
-- Cập nhật `README.md` (số liệu đúng: 460 trang, 437 SP, 1.907 ảnh, 262 check), `AGENTS.md` (thêm `TECHNICAL.md` vào boot sequence + Code Scope).
+- Cập nhật `README.md` (số liệu đúng: 460 trang, 437 SP, 1.907 ảnh), `AGENTS.md` (thêm `TECHNICAL.md` vào boot sequence + Code Scope).
 - **11 mục trong TECHNICAL.md §10.2** là backlog đối chiếu dreamland — Sếp chốt làm ở task sau.
 
 ### 2026-11-29 — Đo đạc thực trạng + sửa verification gate + đồng bộ tài liệu (PR này)
@@ -132,7 +132,7 @@ Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu k�
 
 ### 4.1. 11 tính năng đối chiếu dreamland — CHƯA LÀM (task sau)
 
-Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP, 644 trang). Đã port 6 tính năng ở PR #46. **Còn 11 mục:**
+Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP). Dreamland đang được build song song nên số trang **dao động** — đo được ~669 file HTML (657 `docs/` + 12 template `src/`), coi là xấp xỉ. Đã port 6 tính năng ở PR #46. **Còn 11 mục:**
 
 | # | Tính năng | Tác động | Công sức |
 |---|---|---|---|
@@ -152,8 +152,8 @@ Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP, 644 trang). Đã port 6 
 
 ### 4.2. Vấn đề vận hành còn treo (P1)
 
-- [ ] **Cron sync chưa kiểm chứng end-to-end** — từ 2026-11-29 14:38Z chưa có run thành công. Tick 18:00 UTC sẽ là lần đầu pipeline chạy với `src/`+`docs/`, `catalog.json`, `keep-products` mới. **Chưa ai xác nhận trên CI.** Rủi ro: `ROOT` của sync script đổi sang `src/`, `images.mjs` ghi vào `docs/` — đúng local nhưng chưa chạy CI.
-- [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi bước nào.
+- [ ] **Cron sync ĐÃ kiểm chứng — và HỎNG (P0).** 5 run cron liên tiếp `failure`, mới nhất 2026-11-30T04:41Z (chết sau 26 giây ở "Chọn batch"). **Root cause đã tìm ra:** PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo (không còn tồn tại) — `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT → exit 1. Danh sách path ở `TECHNICAL.md` §10.1. **Chưa sửa** — cần PR riêng đổi 12 path sang `src/data/` rồi `workflow_dispatch` xác nhận. Lưu ý: `check.yml` sạch nên CI PR vẫn xanh — gate KHÔNG kiểm `sync.yml`.
+- [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi bước nào. `sync-state.last_run_at` đã tiến tới 2026-11-29T16:10Z (trước đứng 26/11) nhưng queue chưa được đánh dấu item nào.
 
 ### 4.3. Vấn đề kỹ thuật (P2)
 

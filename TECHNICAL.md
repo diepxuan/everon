@@ -29,8 +29,9 @@
 | Trang HTML trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB) |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **262 check**, 2282 PASS / 0 FAIL |
+| Verification gate | **2306 assertion**, 2306 PASS / 0 FAIL |
 | Sync pipeline | 2.769 dòng JS (6 script) |
+| Sync vận hành | ⚠️ **hỏng** — 5 run cron liên tiếp fail, root cause ở §10.1 |
 
 ---
 
@@ -50,10 +51,10 @@ src/                              NGUỒN — sửa ở đây
 ├── pages/*.mjs                   21 trang: nội dung + meta (12 danh mục + 8 policy + chủ + san-pham)
 ├── pages/404.html                shell SPA (viết tay, không dùng template)
 ├── assets/css/style.css          token + toàn bộ style (839 dòng)
-├── assets/js/app.js              render chính (1.280 dòng)
+├── assets/js/app.js              render chính (1.322 dòng)
 ├── assets/js/router.js           resolve pathname → route
 ├── assets/js/views.js            view templates cho route động
-├── assets/js/spa.js              SPA router không reload (230 dòng)
+├── assets/js/spa.js              SPA router không reload (223 dòng)
 ├── assets/img/                   CHỈ logo + favicon (KHÔNG chứa ảnh sản phẩm)
 └── data/*.json                   catalog, categories, site, manifest, queue, ...
 
@@ -68,7 +69,7 @@ docs/                             OUTPUT — GitHub Pages phục vụ trực ti�
 
 scripts/
 ├── build.mjs                     src → docs (sinh 460 trang + catalog + sitemap)
-├── check.mjs                     262 check verification gate
+├── check.mjs                     2306 assertion verification gate
 └── sync/                         pipeline cào everon.com
     ├── scrape-full.mjs (1.787 dòng)   cào SP + biến thể
     ├── export-site-data.mjs (254)     gộp dữ liệu → products.json
@@ -234,7 +235,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**262 check**, chạy trên `docs/` (output thật).
+**2306 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong tài liệu với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|
@@ -246,8 +247,11 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 | Payload | `catalog.json` nhỏ hơn `products.json` ≥10 lần, đủ `product/<sku>.json` |
 | Prerender | đủ 437 file, sitemap 458 URL có priority, `docs/CNAME` |
 | Data | 437 SP, 12 danh mục đúng số, slug duy nhất, mọi SP có ảnh |
+| Tài liệu | `TECHNICAL.md` đủ 12 mục, ≥6 sự cố, ≥11 backlog; **số assertion khớp gate** |
 
 **Chạy:** `node scripts/check.mjs` — phải exit 0 trước mọi commit.
+
+**Giới hạn đã biết:** gate **không** kiểm `sync.yml` (workflow không chạy trên PR). Lỗi path `data/` vs `src/data/` ở §10.1 lọt qua CI xanh vì lý do này. Muốn chặn phải thêm bước lint workflow hoặc chạy `workflow_dispatch` định kỳ.
 
 ---
 
@@ -280,6 +284,7 @@ Pages source: **`main` / `docs`**, legacy build, custom domain `everon.site`.
 | 2026-11-30 | 6 tính năng học từ dreamland (PR #46) |
 | 2026-11-30 | Fix SPA đọc `__CATEGORY__` từ head (PR #47) |
 | 2026-11-30 | Cache-bust JS content hash (PR #48) |
+| 2026-11-30 | `TECHNICAL.md` + gate tự kiểm số liệu tài liệu (PR #49-50) |
 
 ---
 
@@ -344,17 +349,78 @@ Nếu URL có `?nocache` thấy code mới → chắc chắn là cache.
 
 **Sửa:** `absAsset()` — luôn `/` prefix.
 
+### 9.7 Tách `src/`+`docs/` nhưng quên workflow sync
+
+**Triệu chứng:** 5 run cron sync liên tiếp `failure`. Run mới nhất chết sau **26 giây** ở bước "Chọn batch từ file hàng đợi" — quá nhanh để là lỗi mạng.
+
+**Nguyên nhân:** PR #44 chuyển dữ liệu từ `data/` (gốc repo) sang `src/data/`, nhưng `sync.yml` còn **12 chỗ** hardcode `data/`. `queue.mjs` ghi `src/data/queue-batch.json`; workflow đọc `data/queue-batch.json` → ENOENT → exit 1.
+
+**Sửa:** (PR riêng) đổi 12 path trong `sync.yml` sang `src/data/`.
+
+**Bài học:** tái cấu trúc thư mục phải **grep toàn bộ path hardcode** trong workflow/script, không chỉ sửa script chính. `check.yml` sạch nên CI của PR vẫn xanh — gate không phát hiện được vì `sync.yml` không chạy trên PR.
+
+**Cách chẩn đoán nhanh:**
+```bash
+# liệt kê path 'data/' còn sót trong workflow
+grep -n "data/" .github/workflows/sync.yml | grep -v "src/data"
+# chạy thử bước chọn batch
+node scripts/sync/queue.mjs select --batch-size 60 && ls src/data/queue-batch.json
+```
+
+### 9.8 Tài liệu tự ghi sai số liệu của chính gate
+
+**Triệu chứng:** `TECHNICAL.md` và `README.md` ghi "262 check, 2282 PASS" trong khi gate thật in **2302 PASS**. Con số "262" không khớp bất cứ thứ gì đo được.
+
+**Nguyên nhân:** PR thêm 20 check nhưng tài liệu chép số cũ; không có gì ràng buộc tài liệu với output thật của gate.
+
+**Sửa:** gate có thêm 1 assertion **cuối cùng** tự đếm số assertion sắp in ra rồi đối chiếu chuỗi `"<N> assertion"` trong `TECHNICAL.md` + `README.md`. Tài liệu lệch → gate đỏ.
+
+**Bài học:** tài liệu mô tả số liệu động thì phải có cơ chế kiểm tự động, nếu không nó sẽ lệch ngay lần thay đổi kế tiếp. Dùng **1 assertion gộp 2 file** (không tách 2) để tránh vòng lặp tự tham chiếu.
+
 ---
 
 ## 10. Việc còn treo / chưa làm
 
-### 10.1 Cron sync chưa được kiểm chứng end-to-end
+### 10.1 Cron sync: **đã kiểm chứng — và HỎNG**, root cause đã tìm ra
 
-Từ 2026-11-29 14:38Z, cron chưa chạy lại thành công. Tick 18:00 UTC sẽ là lần đầu pipeline chạy với cấu trúc `src/`+`docs/` mới. **Chưa ai xác nhận trên CI.**
+Không còn là "chưa ai xác nhận". Đã có **5 run cron liên tiếp thất bại**, lần mới nhất 2026-11-30T04:41Z:
+
+| Run | Thời điểm | Kết quả | Fail ở bước |
+|---|---|---|---|
+| `46354894274` | 2026-11-30 04:41Z | failure (26s) | Chọn batch từ file hàng đợi |
+| — | 2026-11-29 21:57Z | failure | (cùng lỗi) |
+| `46273912305` | 2026-11-29 14:38Z | failure (38m30s) | Validate + safety gate |
+| — | 2026-11-29 01:55Z | failure | guard (trước PR #36) |
+| — | 2026-11-28 20:48Z | failure | (cùng lỗi) |
+
+**Root cause (đo 2026-11-30): PR #44 tách `src/` + `docs/` nhưng KHÔNG cập nhật `sync.yml`.** Workflow còn **12 chỗ** trỏ `data/` ở gốc repo — thư mục này không còn tồn tại:
+
+```
+sync.yml:124   readFileSync('data/queue-batch.json')          ← chết tại đây
+sync.yml:138   --urls-file "data/queue-urls-${CAT}.txt" --queue data/crawl-queue.json
+sync.yml:147   readFileSync('data/queue-removed.json')
+sync.yml:188   validate.mjs data/products.json --manifest data/image-manifest.json
+sync.yml:199   if [ ! -f data/crawl-queue.json ]
+sync.yml:202   base64 -w0 data/crawl-queue.json
+sync.yml:203   contents/data/crawl-queue.json?ref=main
+sync.yml:205   gh api .../contents/data/crawl-queue.json -X PUT
+sync.yml:211   contents/data/crawl-queue.json?ref=main
+sync.yml:216   diff.mjs ... > data/sync-diff.json
+sync.yml:223   readFileSync('data/sync-diff.json')
+sync.yml:228   readFileSync('data/queue-batch.json')
+```
+
+`queue.mjs` có `ROOT = <repo>/src` nên ghi đúng vào `src/data/queue-batch.json`, nhưng workflow bước sau lại đọc `data/queue-batch.json` → `JSON.parse` ném ENOENT → exit 1.
+
+**Đã kiểm chứng local:** `node scripts/sync/queue.mjs select --batch-size 60` chạy OK, ghi `src/data/queue-batch.json` + `src/data/queue-urls-<cat>.txt`, **không** tạo `data/`.
+
+**Chưa sửa** — cần PR riêng đổi 12 path trong `sync.yml` sang `src/data/`, và kiểm `gh api .../contents/` dùng `src/data/crawl-queue.json`. Sau khi sửa phải chạy `workflow_dispatch` xác nhận đi hết pipeline.
+
+**Tiến bộ đã có:** `sync-state.last_run_at` = 2026-11-29T16:10Z (trước đứng 26/11). Run 14:38Z đã đi qua scrape → export → images, chỉ chết ở safety gate (2 lỗi manifest mismatch, đã sửa ở PR #43). Nhưng `crawl-queue` vẫn **735 URL / 0 crawled** — chưa item nào được đánh dấu, nên vòng queue chưa thực sự khởi động.
 
 ### 10.2 11 tính năng đối chiếu dreamland còn thiếu
 
-Khảo sát `/data/dreamland` (516 SP, 644 trang) ngày 2026-11-30. Đã port 6 tính năng (PR #46). **Còn 11 mục sau, sẽ làm task sau:**
+Khảo sát `/data/dreamland` (516 SP) ngày 2026-11-30. **Lưu ý:** dreamland đang được build song song lúc khảo sát nên số trang dao động — đo được **669 file HTML** (657 trong `docs/` + 12 template trong `src/`), nhưng coi là xấp xỉ. Đã port 6 tính năng (PR #46). **Còn 11 mục sau, sẽ làm task sau:**
 
 | # | Tính năng | Tác động | Công sức |
 |---|---|---|---|
