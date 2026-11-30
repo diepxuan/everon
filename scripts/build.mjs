@@ -229,14 +229,21 @@ function detailContent(p) {
    - giữ nguyên thư mục ảnh sản phẩm,
    - xoá phần còn lại của docs/ rồi dựng lại. */
 const PRESERVE_IMG = join(DIST, "assets/img/products");
+/* --check: chỉ so sánh, KHÔNG ghi/xoá docs/. Phát hiện docs/ lệch với src/
+   (quên build lại trước khi commit). Học từ dreamland (prerender --check). */
+const CHECK_ONLY = process.argv.includes("--check");
+const drifted = [];
+
 const preserveTmp = join(root, ".preserve-img");
 if (existsSync(PRESERVE_IMG)) {
   if (existsSync(preserveTmp)) rmSync(preserveTmp, { recursive: true, force: true });
   mkdirSync(preserveTmp, { recursive: true });
   cpSync(PRESERVE_IMG, join(preserveTmp, "products"), { recursive: true });
 }
-if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
-mkdirSync(DIST, { recursive: true });
+if (!CHECK_ONLY) {
+  if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
+  mkdirSync(DIST, { recursive: true });
+}
 
 /* Giới hạn số thẻ nhồi vào HTML tĩnh của trang danh mục.
    Danh mục lớn nhất 181 SP x ~700 B/thẻ = ~124 KB chỉ riêng thẻ; nhồi hết
@@ -247,6 +254,12 @@ const CATEGORY_CARDS = 48;
 
 const write = (rel, content) => {
   const p = join(DIST, rel);
+  if (CHECK_ONLY) {
+    let old = null;
+    try { old = readFileSync(p, "utf8"); } catch { /* chưa có */ }
+    if (old !== content) drifted.push(old === null ? rel + " (thiếu)" : rel);
+    return;
+  }
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, content, "utf8");
 };
@@ -331,6 +344,46 @@ for (const cat of categories) {
     content: categoryContent(cat),
     root: "/",
     extraHead: `<script>window.__CATEGORY__ = ${JSON.stringify(cat.id)};</script>\n`,
+  }));
+}
+
+// 3b. Trang tổng danh mục — 12 danh mục theo 4 nhóm (URL landing SEO).
+{
+  const GROUPS = ["Chăn ga gối", "Đệm", "Ruột & Gối", "Phụ kiện"];
+  const byGroup = {};
+  for (const c of categories) (byGroup[c.group] = byGroup[c.group] || []).push(c);
+  const orderedGroups = GROUPS.filter((g) => byGroup[g]).concat(
+    Object.keys(byGroup).filter((g) => GROUPS.indexOf(g) === -1)
+  );
+  const blocks = orderedGroups.map((g, gi) => {
+    const items = byGroup[g];
+    const count = items.reduce((n, c) => n + c.product_count_on_source, 0);
+    const cards = items.map((c) => `        <a class="cat-card" href="/${c.slug}/">
+          <strong>${esc(c.name)}</strong>
+          <span>${c.product_count_on_source} mẫu</span>
+        </a>`).join("\n");
+    return `    <section class="section" aria-labelledby="g${gi + 1}">
+      <div class="section-head"><h2 id="g${gi + 1}">${esc(g)}</h2><span class="muted">${count} mẫu</span></div>
+      <div class="cat-grid">
+${cards}
+      </div>
+    </section>`;
+  }).join("\n\n");
+  const content = `<div class="wrap">
+    <p class="breadcrumb"><a href="/">Trang chủ</a> / Danh mục sản phẩm</p>
+    <h1 class="page-title">Danh mục sản phẩm Everon</h1>
+    <p class="lead">Toàn bộ ${products.length} sản phẩm Everon chính hãng chia theo ${orderedGroups.length} nhóm và ${categories.length} danh mục. Giá niêm yết theo hãng — bấm vào danh mục để xem chi tiết, hoặc nhắn Zalo để được tư vấn.</p>
+    <p><span data-zalo-buttons></span></p>
+${blocks}
+    ${showroomSection()}
+  </div>`;
+  write("danh-muc.html", page({
+    title: "Danh mục sản phẩm Everon | Everon Điệp Xuân",
+    description: "Toàn bộ danh mục sản phẩm Everon chính hãng tại Đồng Hới, Quảng Bình: chăn ga gối, đệm, ruột & gối, phụ kiện — giá niêm yết theo hãng, nhắn Zalo đặt hàng.",
+    canonical: ORIGIN + "/danh-muc.html",
+    bodyPage: "categories",
+    content,
+    root: "/",
   }));
 }
 
@@ -449,6 +502,7 @@ if (existsSync(join(SRC, "pages/404.html"))) {
   entries.push({ loc: ORIGIN + "/", prio: "1.0", freq: "daily" });
   for (const c of categories) entries.push({ loc: ORIGIN + "/" + c.slug + "/", prio: "0.8", freq: "weekly" });
   for (const pr of products) entries.push({ loc: ORIGIN + "/san-pham/" + encodeURIComponent(pr.sku) + "/", prio: "0.6", freq: "weekly" });
+  entries.push({ loc: ORIGIN + "/danh-muc.html", prio: "0.9", freq: "weekly" });
   for (const [h] of POLICY_LINKS) {
     const prio = ["he-thong-cua-hang.html", "huong-dan-mua-hang.html", "cau-hoi-thuong-gap.html"].includes(h) ? "0.5" : "0.3";
     entries.push({ loc: ORIGIN + "/" + h, prio, freq: "monthly" });
@@ -482,3 +536,15 @@ function count(dir) {
 }
 console.log(`Build xong: ${count(join(DIST, "san-pham"))} file trong san-pham/, tổng ${count(DIST)} file trong docs/`);
 console.log(`  ${categories.length} trang danh mục, ${products.length} trang chi tiết, ${POLICY_LINKS.length} trang chính sách`);
+
+/* ---------- --check: kết luận ---------- */
+if (CHECK_ONLY) {
+  if (drifted.length === 0) {
+    console.log("[check] docs/ KHỚP với src/ (không file nào lệch).");
+    process.exit(0);
+  }
+  console.log(`[check] LỆCH ${drifted.length} file — cần chạy lại build:`);
+  for (const d of drifted.slice(0, 40)) console.log("  - " + d);
+  if (drifted.length > 40) console.log(`  ... và ${drifted.length - 40} file nữa`);
+  process.exit(1);
+}
