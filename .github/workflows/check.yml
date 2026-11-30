@@ -32,6 +32,11 @@ jobs:
       - name: Verification gate
         run: node scripts/check.mjs
 
+      # Bắt lỗi "quên build lại trước khi commit": docs/ phải khớp src/.
+      # Chạy sau gate vì gate kiểm nội dung, bước này kiểm tính đồng bộ.
+      - name: docs/ khớp src/ (build --check)
+        run: node scripts/build.mjs --check
+
       - name: Kiểm tra build có thật sự sinh file (không được rỗng)
         run: |
           test -f docs/index.html

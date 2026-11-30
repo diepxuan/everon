@@ -384,8 +384,21 @@
     });
     var col1 = cols.slice(0, 2).join("");
     var col2 = cols.slice(2).join("");
+    /* Link tới trang tổng danh mục — URL landing SEO + xem toàn bộ 12
+       danh mục trong 1 trang. */
+    var hub = '<a class="menu-all" href="' + ROOT + 'danh-muc.html">Xem tất cả danh mục →</a>';
     return '<div class="menu-col">' + col1 + "</div>" +
-      '<div class="menu-col">' + col2 + "</div>";
+      '<div class="menu-col">' + col2 + "</div>" + hub;
+  }
+
+  /* "Danh mục con" của 1 danh mục. Everon danh mục phẳng (không parent_id)
+     nên danh mục con = cùng `group`. Giữ API giống dreamland để sau này
+     nguồn có phân cấp thật thì chỉ đổi thân hàm. */
+  function childCategories(catId, categoriesAll) {
+    var cats = (categoriesAll && categoriesAll.categories) || categoriesAll || [];
+    var me = cats.filter(function (c) { return c.id === catId; })[0];
+    if (!me) return [];
+    return cats.filter(function (c) { return c.group === me.group && c.id !== me.id; });
   }
   function closeMenus() {
     ["nav-san-pham", "nav-bo-suu-tap"].forEach(function (id) {
@@ -1362,6 +1375,7 @@
   }
 
   window.EveronUI = {
+    childCategories: childCategories,
     reboot: reboot,
     bootPage: bootPage,
     closeDrawerIfOpen: closeDrawerIfOpen,

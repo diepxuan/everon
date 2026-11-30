@@ -531,6 +531,26 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
   for (const b of blocks) { try { JSON.parse(b); parsed++; } catch { /* đếm ở dưới */ } }
   check("SEO: mọi JSON-LD parse được: " + rel, blocks.length > 0 && parsed === blocks.length);
 }
+/* ---------- Trang tổng danh mục + childCategories + build --check ---------- */
+{
+  const hub = join(preRoot, "danh-muc.html");
+  check("hub: có trang danh-muc.html", existsSync(hub));
+  if (existsSync(hub)) {
+    const h = readFileSync(hub, "utf8");
+    check("hub: liệt kê đủ 12 danh mục", (h.match(/class="cat-card"/g) || []).length === 12);
+    check("hub: canonical đúng", h.includes('rel="canonical" href="https://everon.site/danh-muc.html"'));
+    check("hub: có og tags", h.includes('property="og:type"'));
+    check("hub: có 4 nhóm", (h.match(/<section class="section"/g) || []).length >= 4);
+    check("hub: có JSON-LD", h.includes('"@type":"Organization"'));
+  }
+  const sm2 = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
+  check("hub: có trong sitemap", sm2.includes("https://everon.site/danh-muc.html"));
+  check("hub: dropdown menu trỏ tới danh-muc.html", appJs.includes('danh-muc.html'));
+  check("UX: childCategories lấy cùng group",
+    appJs.includes("function childCategories") && appJs.includes("c.group === me.group"));
+  check("build: có --check mode phát hiện docs/ lệch",
+    readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
+}
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
@@ -539,7 +559,7 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
     const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    check("P3: sitemap có 458 URL (1 + 12 + 437 + 8)", locs.length === 458, "có " + locs.length);
+    check("P3: sitemap có 459 URL (1 chủ + 1 hub + 12 + 437 + 8)", locs.length === 459, "có " + locs.length);
     check("P3: sitemap có URL sản phẩm dạng sạch", locs.some((u) => /\/san-pham\/[^/]+\/$/.test(u)));
     check("P3: sitemap chứa đủ 12 danh mục", CAT_SLUGS.every((s) => locs.includes("https://everon.site/" + s + "/")));
   }
@@ -762,7 +782,8 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms));
      không còn mục "Sắp có". */
   const menu = byId["menu-san-pham"].innerHTML;
   check("menu Sản phẩm: đủ 4 nhóm Chăn ga gối / Đệm / Ruột & Gối / Phụ kiện", ["Chăn ga gối", "Đệm", "Ruột &amp; Gối", "Phụ kiện"].every((g) => menu.includes(g)));
-  check("menu Sản phẩm: đủ 12 link thật tới 12 trang danh mục", (menu.match(/<a /g) || []).length === 12 && EXPECTED_CATEGORIES.every((c) => menu.includes('href="./' + c.slug + '/"')));
+  /* 12 link danh mục + 1 link "Xem tất cả danh mục" (trang danh-muc.html). */
+  check("menu Sản phẩm: đủ 12 link danh mục + 1 link tổng", (menu.match(/<a /g) || []).length === 13 && EXPECTED_CATEGORIES.every((c) => menu.includes('href="./' + c.slug + '/"')));
   check("menu Sản phẩm: không còn chữ Sắp có", !menu.includes("Sắp có"));
   check("menu: categoryUrl('dem') trả ./dem/ (trang chủ)", sandbox.window.EveronUI.categoryUrl("dem") === "./dem/");
   check("menu: trang chủ thì Sản phẩm không active", !byId["nav-san-pham"].classList.contains("active"));

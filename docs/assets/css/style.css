@@ -518,6 +518,14 @@ main { padding: 8px 0 40px; }
 .variant-box { margin: 14px 0; }
 .variant-box h3 { margin: 0 0 8px; font-size: 15px; }
 .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+/* Link "Xem tất cả danh mục" trong dropdown Sản phẩm. */
+.menu-all { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-weight: 700; color: var(--brand); }
+.menu-all:hover { text-decoration: underline; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cat-card { display: block; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.cat-card:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.cat-card strong { display: block; margin-bottom: 4px; color: var(--brand); }
+.cat-card span { font-size: .88rem; color: var(--muted); }
 .opt {
   border: 1px solid #cfc9bd;
   background: #fff;
