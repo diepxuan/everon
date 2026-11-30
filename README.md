@@ -27,7 +27,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Sản phẩm | **437** / 4.127 biến thể / 12 danh mục |
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
-| Verification gate | **262 check** — 2282 PASS / 0 FAIL |
+| Verification gate | **2306 assertion** — 2306 PASS / 0 FAIL |
 | Sync tự động | cron `0 */3 * * *`, chunk 60 SP, mở PR để duyệt |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
 

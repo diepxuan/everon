@@ -15,18 +15,35 @@ Cập nhật lần cuối: 2026-11-29.
 ## 2026-11-30 (tài liệu kỹ thuật)
 
 - **Tạo `TECHNICAL.md`** (~450 dòng, 12 mục) — tài liệu kỹ thuật đầy đủ để session sau hiểu toàn bộ:
-  - §1-2: dự án + số liệu thật (437 SP, 460 trang, 1.907 ảnh, 262 check)
+  - §1-2: dự án + số liệu thật (437 SP, 460 trang, 1.907 ảnh, gate tự đếm)
   - §3: kiến trúc `src/`→`docs/`, lý do tách, quy tắc bất di bất dịch
   - §4: **11 kỹ thuật đã dùng** — template engine, content-hash cache-bust, SPA 3 lớp, prerender, payload 3 tầng, sync pipeline, chuẩn hoá ảnh dùng chung, fallback 2 cấp, keep/zero-price
   - §5: tính năng người dùng thấy (trang, tương tác)
-  - §6-7: verification gate 262 check + CI/CD
-  - §8: lịch sử 14 mốc triển khai
-  - §9: **6 bài học từ sự cố thật** — mất CNAME, deploy mà live cũ, SPA sai số SP, drawer kẹt, manifest mismatch, ảnh không hiển thị
+  - §6-7: verification gate tự đếm + CI/CD
+  - §8: lịch sử 15 mốc triển khai
+  - §9: **8 bài học từ sự cố thật** — mất CNAME, deploy mà live cũ, SPA sai số SP, drawer kẹt, manifest mismatch, ảnh không hiển thị, tách `src/` quên workflow, tài liệu tự ghi sai số liệu gate
   - §10: **11 việc còn treo** (đối chiếu dreamland) + vấn đề vận hành
   - §11-12: cheat sheet lệnh + đọc thêm
-- `README.md`: viết lại theo số liệu đúng (460 trang / 437 SP / 1.907 ảnh / 262 check), trỏ tới `TECHNICAL.md`.
+- `README.md`: viết lại theo số liệu đúng (460 trang / 437 SP / 1.907 ảnh), trỏ tới `TECHNICAL.md`.
 - `AGENTS.md`: thêm `TECHNICAL.md` vào boot sequence + Code Scope, quy định bắt buộc cập nhật khi đổi kỹ thuật.
 - `MEMORY.md`: §4 viết lại thành backlog có cấu trúc — **11 tính năng dreamland chưa làm** + vấn đề vận hành + đã xong.
+
+## 2026-11-30 (review #49 — sửa số liệu + gate tự kiểm)
+
+Review PR #49 phát hiện tài liệu tự ghi sai số liệu của chính gate. PR này sửa:
+
+- **`TECHNICAL.md` + `README.md`: "262 check / 2282 PASS" → đúng thực tế.** Con số "262" không khớp gì đo được; "2282" là số của `main` trước khi #49 thêm 20 check. Nay tài liệu ghi số do gate tự báo.
+- **§10.1 viết lại: sync KHÔNG còn là "chưa kiểm chứng" mà đã kiểm chứng và HỎNG.** Ghi 5 run cron liên tiếp fail (mới nhất 2026-11-30T04:41Z) + **root cause**: PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo → `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT.
+- **`scripts/check.mjs` thêm 4 assertion:**
+  - 1 assertion **cuối gate** tự đếm số assertion rồi đối chiếu `"<N> assertion"` trong `TECHNICAL.md` + `README.md` — tài liệu lệch là gate đỏ (dùng 1 assertion gộp 2 file để tránh vòng lặp tự tham chiếu)
+  - 3 assertion bảo vệ §10.1: phải ghi "5 run cron liên tiếp thất bại", phải có root cause `sync.yml:124`, không được quay lại câu "chưa ai xác nhận trên CI"
+- **Sửa số dòng lệch:** `app.js` 1.280 → **1.322**, `spa.js` 230 → **223**.
+- **dreamland:** "644 trang" → **669** (657 trong `docs/` + 12 template trong `src/`), ghi rõ tiêu chí đếm.
+- **§6 thêm giới hạn đã biết:** gate **không** kiểm `sync.yml` — đó là lý do lỗi path ở §10.1 lọt qua CI xanh.
+- **§9 thêm 2 sự cố:** 9.7 (tách `src/` quên workflow) + 9.8 (tài liệu tự ghi sai số liệu gate).
+
+Gate sau khi sửa: **exit 0**, không FAIL. Assertion tự tăng khi thêm check, nên tài liệu luôn khớp.
+
 
 ## 2026-11-30 (học từ dreamland — 6 tính năng)
 
