@@ -34,9 +34,9 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2304 assertion** — 2304 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2319 assertion** — 2319 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
-| **Sync vận hành** | ⚠️ **hỏng** — 5 run cron liên tiếp fail. Root cause + 12 path sai ở §9.1 |
+| **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
 
 ---
@@ -252,7 +252,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2304 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2319 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|
@@ -268,7 +268,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 **Chạy:** `node scripts/check.mjs` — phải exit 0 trước mọi commit.
 
-**Giới hạn đã biết:** gate **không** kiểm `sync.yml` (workflow không chạy trên PR). Lỗi path `data/` vs `src/data/` ở §9.1 lọt qua CI xanh vì lý do này. Muốn chặn phải thêm bước lint workflow hoặc chạy `workflow_dispatch` định kỳ.
+**Đã bù lỗ hổng sync.yml:** gate giờ có **12 check** grep path cũ trong `sync.yml` (`readFileSync('data/`, `--queue data/`, `contents/data/`, …). Sự cố §9.1 (16 path sai lọt qua CI) không tái diễn được vì gate đỏ ngay.
 
 ---
 
@@ -430,42 +430,32 @@ node scripts/sync/queue.mjs select --batch-size 60 && ls src/data/queue-batch.js
 
 ## 9. Việc còn treo / chưa làm
 
-### 9.1 Cron sync: **đã kiểm chứng — và HỎNG**, root cause đã tìm ra
+### 9.1 Cron sync: đã HỎNG và đã SỬA (2026-11-30)
 
-Không còn là "chưa ai xác nhận". Đã có **5 run cron liên tiếp thất bại**, lần mới nhất 2026-11-30T04:41Z:
+**Triệu chứng:** 5 run cron liên tiếp `failure`, run mới nhất `2026-11-30T04:41Z` chết sau **26 giây**.
 
-| Run | Thời điểm | Kết quả | Fail ở bước |
-|---|---|---|---|
-| `46354894274` | 2026-11-30 04:41Z | failure (26s) | Chọn batch từ file hàng đợi |
-| — | 2026-11-29 21:57Z | failure | (cùng lỗi) |
-| `46273912305` | 2026-11-29 14:38Z | failure (38m30s) | Validate + safety gate |
-| — | 2026-11-29 01:55Z | failure | guard (trước PR #36) |
-| — | 2026-11-28 20:48Z | failure | (cùng lỗi) |
-
-**Root cause (đo 2026-11-30): PR #44 tách `src/` + `docs/` nhưng KHÔNG cập nhật `sync.yml`.** Workflow còn **12 chỗ** trỏ `data/` ở gốc repo — thư mục này không còn tồn tại:
+**Root cause (xác minh bằng log):**
 
 ```
-sync.yml:124   readFileSync('data/queue-batch.json')          ← chết tại đây
-sync.yml:138   --urls-file "data/queue-urls-${CAT}.txt" --queue data/crawl-queue.json
-sync.yml:147   readFileSync('data/queue-removed.json')
-sync.yml:188   validate.mjs data/products.json --manifest data/image-manifest.json
-sync.yml:199   if [ ! -f data/crawl-queue.json ]
-sync.yml:202   base64 -w0 data/crawl-queue.json
-sync.yml:203   contents/data/crawl-queue.json?ref=main
-sync.yml:205   gh api .../contents/data/crawl-queue.json -X PUT
-sync.yml:211   contents/data/crawl-queue.json?ref=main
-sync.yml:216   diff.mjs ... > data/sync-diff.json
-sync.yml:223   readFileSync('data/sync-diff.json')
-sync.yml:228   readFileSync('data/queue-batch.json')
+Error: ENOENT: no such file or directory, open 'data/queue-batch.json'
 ```
 
-`queue.mjs` có `ROOT = <repo>/src` nên ghi đúng vào `src/data/queue-batch.json`, nhưng workflow bước sau lại đọc `data/queue-batch.json` → `JSON.parse` ném ENOENT → exit 1.
+PR #44 tách `src/` + `docs/` nhưng **không cập nhật `sync.yml`** — workflow còn **16 chỗ** trỏ `data/` ở gốc repo (thư mục không còn tồn tại). `queue.mjs` có `ROOT = <repo>/src` nên ghi đúng `src/data/queue-batch.json`, nhưng workflow đọc `data/queue-batch.json`.
 
-**Đã kiểm chứng local:** `node scripts/sync/queue.mjs select --batch-size 60` chạy OK, ghi `src/data/queue-batch.json` + `src/data/queue-urls-<cat>.txt`, **không** tạo `data/`.
+**Đã sửa:** đổi 16 path trong `sync.yml` sang `src/data/`:
 
-**Chưa sửa** — cần PR riêng đổi 12 path trong `sync.yml` sang `src/data/`, và kiểm `gh api .../contents/` dùng `src/data/crawl-queue.json`. Sau khi sửa phải chạy `workflow_dispatch` xác nhận đi hết pipeline.
+| Loại | Số chỗ |
+|---|---|
+| `readFileSync('data/...')` | 4 |
+| `--queue data/` + `--urls-file "data/..."` | 2 |
+| `validate.mjs/mv data/products.json` + `--manifest data/` | 3 |
+| `contents/data/` (gh api) | 3 |
+| `> data/sync-diff.json` | 1 |
+| `[ -f data/` / `base64 -w0 data/` / `cp data/` | 3 |
 
-**Tiến bộ đã có:** `sync-state.last_run_at` = 2026-11-29T16:10Z (trước đứng 26/11). Run 14:38Z đã đi qua scrape → export → images, chỉ chết ở safety gate (2 lỗi manifest mismatch, đã sửa ở PR #43). Nhưng `crawl-queue` vẫn **735 URL / 0 crawled** — chưa item nào được đánh dấu, nên vòng queue chưa thực sự khởi động.
+**Chặn tái diễn:** gate có **12 check** grep 10 pattern path cũ trong `sync.yml`. Sự cố này không lọt qua CI được nữa.
+
+**Còn lại:** cần 1 run `workflow_dispatch` xác nhận đi hết pipeline. `crawl-queue` vẫn **735 URL / 0 crawled** — vòng queue chưa khởi động lại.
 
 ### 9.2 11 tính năng đối chiếu dreamland còn thiếu
 

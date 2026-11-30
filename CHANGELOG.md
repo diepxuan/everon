@@ -33,6 +33,29 @@ Phân vai tài liệu chốt lại — một thực tế, một nơi mô tả:
 
 Gate: **2304 PASS / 0 FAIL**, exit 0. Đã test ngược: sửa `2304 assertion` → `9999` thì gate đỏ đúng.
 
+## 2026-11-30 (P0: sửa sync.yml — 16 path sai)
+
+**Sự cố:** 5 run cron sync liên tiếp failure, run mới nhất `04:41Z` chết sau 26 giây với `ENOENT: data/queue-batch.json`.
+
+**Nguyên nhân:** PR #44 tách `data/` → `src/data/` nhưng không cập nhật `sync.yml`. Workflow còn 16 chỗ hardcode path cũ; `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json`.
+
+**Đã sửa 16 chỗ:**
+
+| Loại | Số |
+|---|---|
+| `readFileSync('data/...')` | 4 |
+| `--queue data/` + `--urls-file "data/..."` | 2 |
+| `validate.mjs data/products.json` + `--manifest data/` | 3 |
+| `contents/data/` (gh api) | 3 |
+| `> data/sync-diff.json` | 1 |
+| `[ -f data/`, `base64 -w0 data/`, `cp data/` | 3 |
+
+**Chặn tái diễn:** gate thêm **12 check** grep 10 pattern path cũ trong `sync.yml` (bỏ dòng comment). Gate trước đây không kiểm file này vì `sync.yml` không chạy trên PR — đó là lý do bug lọt qua CI xanh.
+
+**Kiểm chứng local:** mô phỏng 5 bước workflow — `cp src/data/products.json`, `queue.mjs select` (ghi `src/data/queue-batch.json`), đọc batch, `validate` (0 error), `diff` (ghi `src/data/sync-diff.json`), `gh api contents/src/data/crawl-queue.json` trả sha thật.
+
+**Gate:** 2304 → **2319 PASS / 0 FAIL**.
+
 ## 2026-11-30 (tài liệu kỹ thuật)
 
 - **Tạo `TECHNICAL.md`** (~450 dòng, 12 mục) — tài liệu kỹ thuật đầy đủ để session sau hiểu toàn bộ:
