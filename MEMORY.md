@@ -2,7 +2,7 @@
 
 Memory dài hạn cho Bột trên dự án này. Mỗi entry khi có thay đổi cơ chế, sự cố hay bài học đều ghi vào đây. Đọc MEMORY.md trước mọi task lớn để không lặp lại lỗi cũ.
 
-Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu kỹ thuật đầy đủ) + ghi backlog 11 mục đối chiếu dreamland.
+Cập nhật lần cuối: 2026-11-30 — gộp tài liệu kỹ thuật vào `README.md` (bỏ `TECHNICAL.md` vì trùng lặp) + ghi backlog 11 mục đối chiếu dreamland.
 
 ---
 
@@ -37,13 +37,13 @@ Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu k�
 
 | File | Vai trò |
 |---|---|
-| `TECHNICAL.md` | **Tài liệu kỹ thuật chính** — kiến trúc, kỹ thuật, tính năng, sự cố, việc còn treo. Đọc trước khi sửa code |
-| `README.md` | Tổng quan, trạng thái, stack, deploy |
-| `AGENTS.md` | Code scope, quy tắc biên tập, Git discipline |
-| `CHANGELOG.md` | Nhật ký release theo ngày |
+| `README.md` | **Nguồn duy nhất về kỹ thuật** — kiến trúc, kỹ thuật, tính năng, sự cố, việc còn treo. Đọc trước khi sửa code |
+| `AGENTS.md` | **Quy tắc** — code scope, quy tắc biên tập, Git discipline, task cycle |
+| `CHANGELOG.md` | **Lịch sử** — nhật ký release theo ngày |
+| `MEMORY.md` | **Bộ nhớ dài hạn** — quy tắc cố định, backlog, bài học tích luỹ |
 | `scripts/sync/README.md` | Chi tiết pipeline sync |
 
-**Quy tắc:** hoàn thành việc nào trong `TECHNICAL.md` §10 → cập nhật lại file đó (đánh dấu xong / xoá khỏi danh sách).
+**Quy tắc:** hoàn thành việc nào trong `README.md` §9 (việc còn treo) → cập nhật lại chính README (đánh dấu xong / xoá khỏi danh sách). **KHÔNG tạo file tài liệu kỹ thuật riêng** — `TECHNICAL.md` đã bỏ 30/11 vì trùng lặp với README.
 
 ### Remote / branch policy
 
@@ -56,12 +56,15 @@ Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu k�
 
 ## 1. Nhật ký thay đổi
 
-### 2026-11-30 — Viết TECHNICAL.md + ghi backlog 11 mục
+### 2026-11-30 — Gộp tài liệu kỹ thuật vào README (bỏ TECHNICAL.md) + ghi backlog 11 mục
 
 - Sếp yêu cầu: cập nhật tài liệu dự án đầy đủ để session sau hiểu toàn bộ đã làm gì.
-- Tạo **`TECHNICAL.md`** (~450 dòng, 12 mục): kiến trúc `src/`→`docs/`, 11 kỹ thuật đã dùng, tính năng người dùng thấy, verification gate, CI/CD, lịch sử 14 mốc, **6 bài học từ sự cố thật**, 11 việc còn treo, cheat sheet lệnh.
-- Cập nhật `README.md` (số liệu đúng: 460 trang, 437 SP, 1.907 ảnh), `AGENTS.md` (thêm `TECHNICAL.md` vào boot sequence + Code Scope).
-- **11 mục trong TECHNICAL.md §10.2** là backlog đối chiếu dreamland — Sếp chốt làm ở task sau.
+- Viết `TECHNICAL.md` (~450 dòng, 12 mục), rồi **Sếp chỉ ra trùng lặp ~80% với `README.md`** → quyết định **bỏ file riêng, gộp hết vào README**.
+- **Phân vai tài liệu chốt lại — không có nguồn trùng lặp:** `README.md` = nguồn duy nhất về kỹ thuật; `AGENTS.md` = quy tắc; `CHANGELOG.md` = lịch sử; `MEMORY.md` = bộ nhớ dài hạn.
+- Lịch sử triển khai (14 mốc) **bỏ khỏi README** vì `CHANGELOG.md` đã là nguồn duy nhất cho việc đó.
+- `README.md` 94 → 522 dòng, 11 mục; `AGENTS.md` bỏ TECHNICAL khỏi boot sequence + thêm bảng phân vai + quy định không tạo file technical riêng.
+- Gate: đổi check cũ (đòi có `TECHNICAL.md`) thành check **chống tái tạo** + check README đủ 11 mục / ≥9 sự cố / ≥11 backlog.
+- **11 mục trong README §9.2** là backlog đối chiếu dreamland — Sếp chốt làm ở task sau.
 
 ### 2026-11-29 — Đo đạc thực trạng + sửa verification gate + đồng bộ tài liệu (PR này)
 
@@ -128,7 +131,7 @@ Cập nhật lần cuối: 2026-11-30 — viết `TECHNICAL.md` (tài liệu k�
 
 ## 4. Backlog / Open questions
 
-> Danh sách đầy đủ + giải thích kỹ thuật: **`TECHNICAL.md` §10**. Dưới đây là bản tóm tắt để tra nhanh.
+> Danh sách đầy đủ + giải thích kỹ thuật: **`README.md` §9**. Dưới đây là bản tóm tắt để tra nhanh.
 
 ### 4.1. 11 tính năng đối chiếu dreamland — CHƯA LÀM (task sau)
 
@@ -152,7 +155,7 @@ Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP). Dreamland đang đượ
 
 ### 4.2. Vấn đề vận hành còn treo (P1)
 
-- [ ] **Cron sync ĐÃ kiểm chứng — và HỎNG (P0).** 5 run cron liên tiếp `failure`, mới nhất 2026-11-30T04:41Z (chết sau 26 giây ở "Chọn batch"). **Root cause đã tìm ra:** PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo (không còn tồn tại) — `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT → exit 1. Danh sách path ở `TECHNICAL.md` §10.1. **Chưa sửa** — cần PR riêng đổi 12 path sang `src/data/` rồi `workflow_dispatch` xác nhận. Lưu ý: `check.yml` sạch nên CI PR vẫn xanh — gate KHÔNG kiểm `sync.yml`.
+- [ ] **Cron sync ĐÃ kiểm chứng — và HỎNG (P0).** 5 run cron liên tiếp `failure`, mới nhất 2026-11-30T04:41Z (chết sau 26 giây ở "Chọn batch"). **Root cause đã tìm ra:** PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo (không còn tồn tại) — `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT → exit 1. Danh sách path ở `README.md` §9.1. **Chưa sửa** — cần PR riêng đổi 12 path sang `src/data/` rồi `workflow_dispatch` xác nhận. Lưu ý: `check.yml` sạch nên CI PR vẫn xanh — gate KHÔNG kiểm `sync.yml`.
 - [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi bước nào. `sync-state.last_run_at` đã tiến tới 2026-11-29T16:10Z (trước đứng 26/11) nhưng queue chưa được đánh dấu item nào.
 
 ### 4.3. Vấn đề kỹ thuật (P2)
@@ -175,4 +178,4 @@ Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP). Dreamland đang đượ
 - [x] 6 tính năng dreamland: SPA router, catalog split, keep-products, zero-price, sitemap priority, CI check (30/11, PR #46).
 - [x] Fix CNAME mất domain (29/11, PR #45).
 - [x] Fix SPA render sai số SP (30/11, PR #47).
-- [x] Viết `TECHNICAL.md` + đồng bộ README/AGENTS (30/11).
+- [x] Gộp tài liệu kỹ thuật vào `README.md`, bỏ `TECHNICAL.md` trùng lặp (30/11).
