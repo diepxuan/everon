@@ -12,6 +12,27 @@ Cập nhật lần cuối: 2026-11-29.
 - **PR #37** — Style mobile: sửa tràn trang chi tiết, gọn hero/thẻ, FAB nhỏ hơn; bump `style.css?v=7`.
 - **PR này (docs)** — Sửa `scripts/check.mjs` lệch chuẩn (expect logo `.svg` + CSS `?v=7` theo PR #34/#37): 79 FAIL → **840 PASS / 0 FAIL**. Đồng bộ `README.md`, `MEMORY.md`, `AGENTS.md` §1, tạo `CHANGELOG.md`, sửa `scripts/sync/README.md`.
 
+## 2026-11-30 (gộp tài liệu kỹ thuật vào README)
+
+**Bỏ `TECHNICAL.md`, `README.md` là nguồn kỹ thuật duy nhất.** Sếp chỉ ra file technical riêng trùng ~80% với README — cùng bảng stack, cấu trúc thư mục, số liệu, lệnh deploy. Hai nguồn cùng mô tả một thực tế sẽ lệch ngay lần cập nhật đầu.
+
+Phân vai tài liệu chốt lại — một thực tế, một nơi mô tả:
+
+| File | Vai trò |
+|---|---|
+| `README.md` | **Nguồn duy nhất về kỹ thuật** — kiến trúc, kỹ thuật, tính năng, 9 bài học sự cố, 11 việc còn treo |
+| `AGENTS.md` | **Quy tắc** — code scope, quy tắc biên tập, Git discipline, task cycle |
+| `CHANGELOG.md` | **Lịch sử** — nhật ký release theo ngày |
+| `MEMORY.md` | **Bộ nhớ dài hạn** — quy tắc cố định, backlog, bài học tích luỹ |
+
+- `README.md`: 94 → **522 dòng, 11 mục** — gộp toàn bộ kỹ thuật của TECHNICAL (kiến trúc, 11 kỹ thuật, 5 loại trang + 9 tương tác, gate, CI/CD + cheat sheet, bài học, việc còn treo). **Bỏ bảng lịch sử 14 mốc** vì `CHANGELOG.md` đã là nguồn duy nhất — giữ lại là nguồn trùng lặp thứ ba.
+- Thêm bài học **8.9** ghi lại chính việc tách file riêng bị trùng lặp (kèm bảng phân vai).
+- `AGENTS.md`: bỏ `TECHNICAL.md` khỏi boot sequence + Code Scope (2 dòng bảng); thêm bảng phân vai; quy định **KHÔNG tạo file tài liệu kỹ thuật riêng**.
+- `scripts/check.mjs`: đổi 20 assertion "đòi có TECHNICAL.md" thành check **chống tái tạo** — không tồn tại file technical riêng; AGENTS không còn coi nó là tài liệu (vẫn cho phép nhắc trong câu "đã bỏ vì trùng lặp"); README đủ 11 mục / ≥9 sự cố / ≥11 backlog. Giữ 3 assertion bảo vệ §9.1 (root cause sync) + assertion tự kiểm số liệu (nay chỉ đối chiếu README).
+- Sửa số dòng `check.mjs`: 960 → **997** (đo lại).
+
+Gate: **2304 PASS / 0 FAIL**, exit 0. Đã test ngược: sửa `2304 assertion` → `9999` thì gate đỏ đúng.
+
 ## 2026-11-30 (tài liệu kỹ thuật)
 
 - **Tạo `TECHNICAL.md`** (~450 dòng, 12 mục) — tài liệu kỹ thuật đầy đủ để session sau hiểu toàn bộ:
