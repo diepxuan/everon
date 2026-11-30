@@ -1,0 +1,994 @@
+{
+  "schema_version": 1,
+  "partial": true,
+  "category": {
+    "id": "dem",
+    "name": "Đệm",
+    "product_count_on_source": 13,
+    "source_url": "https://everon.com/danh-muc-san-pham/dem"
+  },
+  "source": {
+    "site": "everon.com",
+    "category_url": "https://everon.com/danh-muc-san-pham/dem",
+    "category_urls": [
+      "https://everon.com/danh-muc-san-pham/dem-lo-xo",
+      "https://everon.com/danh-muc-san-pham/dem-bong-ep",
+      "https://everon.com/danh-muc-san-pham/dem-cao-su",
+      "https://everon.com/danh-muc-san-pham/dem-foam"
+    ],
+    "sitemap_url": "https://everon.com/sitemap.xml",
+    "crawled_at": "2026-11-30T16:34:10.868Z"
+  },
+  "synced_at": "2026-11-30T16:34:10.868Z",
+  "count": 3,
+  "products": [
+    {
+      "id": "dembongepartemis",
+      "sku": "DEMBONGEPARTEMIS",
+      "slug": "dem-bong-ep-artemis",
+      "name": "Đệm bông ép Artemis",
+      "category_ids": [
+        "dem"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Vỏ dệt kim",
+          "Vỏ gấm"
+        ],
+        "mattress_type": "bong-ep",
+        "warranty": "5 năm"
+      },
+      "variants": [
+        {
+          "sku": "DEMBONGEPARTEMIS",
+          "size": "160x200",
+          "set_type": "Vỏ dệt kim · 15 cm",
+          "price": {
+            "amount": 8490000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 8490000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 33
+        },
+        {
+          "sku": "ADM218215NAYAD",
+          "size": "180x200",
+          "set_type": "Vỏ dệt kim · 15 cm",
+          "price": {
+            "amount": 9490000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 9490000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 66
+        },
+        {
+          "sku": "ADM2202215NAYAD",
+          "size": "200x220",
+          "set_type": "Vỏ dệt kim · 15 cm",
+          "price": {
+            "amount": 11790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 11790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 19
+        },
+        {
+          "sku": "ADM216218NAYAD",
+          "size": "160x200",
+          "set_type": "Vỏ dệt kim · 18 cm",
+          "price": {
+            "amount": 10290000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 10290000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 25
+        },
+        {
+          "sku": "ADM218218NAYAD",
+          "size": "180x200",
+          "set_type": "Vỏ dệt kim · 18 cm",
+          "price": {
+            "amount": 11390000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 11390000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 43
+        },
+        {
+          "sku": "ADM218215S07",
+          "size": "180x200",
+          "set_type": "Vỏ gấm · 15 cm",
+          "price": {
+            "amount": 8660000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 8660000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 9
+        },
+        {
+          "sku": "ADM220022018S07",
+          "size": "200x220",
+          "set_type": "Vỏ gấm · 18 cm",
+          "price": {
+            "amount": 12925000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 12925000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 13
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/dembongepartemis/cover.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/dem-artemis-2-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepartemis/img-2.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/anh-sp-co-icon-dem-bong-ep-artemis-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepartemis/img-3.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/4-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepartemis/img-4.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/e0076-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepartemis/img-5.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/e0065-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepartemis/img-6.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-artemis/e0080-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Artemis - DEMBONGEPARTEMIS",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 8490000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 8490000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-bong-ep-artemis",
+        "updated_at": "2026-11-30"
+      },
+      "synced_at": "2026-11-30T16:31:09.584Z",
+      "status": "active"
+    },
+    {
+      "id": "dembongepeveron",
+      "sku": "DEMBONGEPEVERON",
+      "slug": "dem-bong-ep-everon",
+      "name": "Đệm bông ép Everon",
+      "category_ids": [
+        "dem"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Vỏ gấm",
+          "Vỏ dệt kim"
+        ],
+        "mattress_type": "bong-ep",
+        "warranty": "5 năm"
+      },
+      "variants": [
+        {
+          "sku": "EDM320022018NEWKNQT",
+          "size": "120x190",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 18
+        },
+        {
+          "sku": "EDM31805NEWJAG",
+          "size": "180x200",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 32
+        },
+        {
+          "sku": "EDM31205NEWKNQT",
+          "size": "120x190",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 24
+        },
+        {
+          "sku": "EDM31209NEWJAG",
+          "size": "120x190",
+          "set_type": "Vỏ gấm · 9 cm",
+          "price": {
+            "amount": 3190000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3190000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 8
+        },
+        {
+          "sku": "EDM31215NEWJAG",
+          "size": "120x190",
+          "set_type": "Vỏ gấm · 15 cm",
+          "price": {
+            "amount": 4790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 2
+        },
+        {
+          "sku": "EDM31218JAG",
+          "size": "120x190",
+          "set_type": "Vỏ gấm · 18 cm",
+          "price": {
+            "amount": 5490000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 5490000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 2
+        },
+        {
+          "sku": "EDM316205NEWKNQT",
+          "size": "160x200",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 3390000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3390000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 11
+        },
+        {
+          "sku": "EDM31805NEWKNQT",
+          "size": "180x200",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 47
+        },
+        {
+          "sku": "EDM32002205NEWKNQT",
+          "size": "200x220",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 10
+        },
+        {
+          "sku": "EDM31218NEWKNQT",
+          "size": "120x190",
+          "set_type": "Vỏ dệt kim · 18 cm",
+          "price": {
+            "amount": 5490000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 5490000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 2
+        },
+        {
+          "sku": "EDM32002205NEWJAG",
+          "size": "200x220",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 32
+        },
+        {
+          "sku": "EDM31202005NEWJAG",
+          "size": "120x200",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 29
+        },
+        {
+          "sku": "EDM31401905NEWJAG",
+          "size": "140x190",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 3090000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3090000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 33
+        },
+        {
+          "sku": "EDM31402005NEWJAG",
+          "size": "140x200",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 3290000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3290000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 27
+        },
+        {
+          "sku": "EDM31505NEWJAG",
+          "size": "150x190",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 2990000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2990000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 35
+        },
+        {
+          "sku": "EDM31502005NEWJAG",
+          "size": "150x200",
+          "set_type": "Vỏ gấm · 5 cm",
+          "price": {
+            "amount": 3813750,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3813750,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 1
+        },
+        {
+          "sku": "EDM31202005NEWKNQT",
+          "size": "120x200",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 3
+        },
+        {
+          "sku": "EDM31505NEWKNQT",
+          "size": "150x190",
+          "set_type": "Vỏ dệt kim · 5 cm",
+          "price": {
+            "amount": 2990000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2990000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 14
+        },
+        {
+          "sku": "EDM316209NEWJAG",
+          "size": "160x200",
+          "set_type": "Vỏ gấm · 9 cm",
+          "price": {
+            "amount": 4290000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4290000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 117
+        },
+        {
+          "sku": "EDM31809JAG",
+          "size": "180x200",
+          "set_type": "Vỏ gấm · 9 cm",
+          "price": {
+            "amount": 4690000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4690000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 4
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/dembongepeveron/cover.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/group-1-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepeveron/img-2.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/anh-sp-co-icon-dem-bong-ep-everon-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepeveron/img-3.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/e0190-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepeveron/img-4.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/14-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepeveron/img-5.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/e0197-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepeveron/img-6.webp",
+          "source_url": "https://everon.com/upload/dem/dem-bong-ep-everon/e0200-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Everon - DEMBONGEPEVERON",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 2590000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 2590000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-bong-ep-everon",
+        "updated_at": "2026-11-30"
+      },
+      "synced_at": "2026-11-30T16:32:53.862Z",
+      "status": "active"
+    },
+    {
+      "id": "dembongepluxeveron",
+      "sku": "DEMBONGEPLUXEVERON",
+      "slug": "dem-bong-ep-lux-everon",
+      "name": "Đệm bông ép Lux Everon",
+      "category_ids": [
+        "dem"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Cao 9cm",
+          "Cao 15cm",
+          "Cao 5cm"
+        ],
+        "mattress_type": "bong-ep"
+      },
+      "variants": [
+        {
+          "sku": "EDM316209LUX",
+          "size": "160x200",
+          "set_type": "Cao 9cm",
+          "price": {
+            "amount": 4290000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4290000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EDM31809LUX",
+          "size": "180x200",
+          "set_type": "Cao 9cm",
+          "price": {
+            "amount": 4690000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4690000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 18
+        },
+        {
+          "sku": "EDM32002209LUX",
+          "size": "200x220",
+          "set_type": "Cao 9cm",
+          "price": {
+            "amount": 6490000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 6490000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 12
+        },
+        {
+          "sku": "EDM316215LUX",
+          "size": "160x200",
+          "set_type": "Cao 15cm",
+          "price": {
+            "amount": 6590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 6590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM316205LUX",
+          "size": "160x200",
+          "set_type": "Cao 5cm",
+          "price": {
+            "amount": 3390000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3390000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM31509LUX",
+          "size": "150x190",
+          "set_type": "Cao 9cm",
+          "price": {
+            "amount": 3790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM31209LUX",
+          "size": "120x190",
+          "set_type": "Cao 9cm",
+          "price": {
+            "amount": 3190000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3190000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM31805LUX",
+          "size": "180x200",
+          "set_type": "Cao 5cm",
+          "price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM32002205LUX",
+          "size": "200x220",
+          "set_type": "Cao 5cm",
+          "price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 4890000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 14
+        },
+        {
+          "sku": "EDM31205LUX",
+          "size": "120x190",
+          "set_type": "Cao 5cm",
+          "price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2590000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDM31202005LUX",
+          "size": "120x200",
+          "set_type": "Cao 5cm",
+          "price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2790000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 24
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/dembongepluxeveron/cover.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-8-2-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-2.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/untitled-1-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-3.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-7-4-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-4.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-7-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-5.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-7-3-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-6.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-7-2-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-7.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-7-5-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-8.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-6-5-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-9.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-3-2-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-10.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-3-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-11.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-8-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/dembongepluxeveron/img-12.webp",
+          "source_url": "https://everon.com/upload/dem-bong-ep-lux/group-8-4-600x0.jpg",
+          "alt": "Đệm Đệm bông ép Lux Everon - DEMBONGEPLUXEVERON",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 4290000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 4290000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-bong-ep-lux-everon",
+        "updated_at": "2026-11-30"
+      },
+      "synced_at": "2026-11-30T16:34:10.865Z",
+      "status": "active"
+    }
+  ]
+}
