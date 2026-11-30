@@ -407,6 +407,9 @@ for (const sec of ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6.",
 }
 check("README: có 9 bài học sự cố (§8)", (readmeSrc.match(/### 8\.\d/g) || []).length >= 9);
 check("README: có 11 việc còn treo (§9.2)", (readmeSrc.match(/^\| \d+ \|/gm) || []).length >= 11);
+check("README §9.3: giải thích 743 / 650 / 437 là 3 phép đo khác nhau",
+  readmeSrc.includes("743") && readmeSrc.includes("650") && readmeSrc.includes("213") && readmeSrc.includes("93"));
+check("README §9.4: ghi đã dọn branch", readmeSrc.includes("### 9.4") && readmeSrc.includes("32 branch"));
 check("README: nhắc cache-bust content hash", readmeSrc.includes("assetVersion") || readmeSrc.includes("content hash"));
 check("README: nhắc docs/CNAME", readmeSrc.includes("docs/CNAME"));
 check("README: nhắc preserve ảnh", readmeSrc.includes("preserve"));

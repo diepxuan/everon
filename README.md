@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2426 assertion** — 2426 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2428 assertion** — 2428 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -283,7 +283,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2426 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2428 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|
@@ -488,41 +488,45 @@ PR #44 tách `src/` + `docs/` nhưng **không cập nhật `sync.yml`** — work
 
 **Còn lại:** cần 1 run `workflow_dispatch` xác nhận đi hết pipeline. `crawl-queue` vẫn **735 URL / 0 crawled** — vòng queue chưa khởi động lại.
 
-### 9.2 11 tính năng đối chiếu dreamland còn thiếu
+### 9.2 Đối chiếu dreamland — ĐÃ HOÀN THÀNH 11/11 (2026-11-30)
 
-Khảo sát `/data/dreamland` (516 SP) ngày 2026-11-30. **Lưu ý:** dreamland đang được build song song lúc khảo sát nên số trang dao động — đo được **669 file HTML** (657 trong `docs/` + 12 template trong `src/`), nhưng coi là xấp xỉ. Đã port 6 tính năng (PR #46). **Còn 11 mục sau, sẽ làm task sau:**
+Khảo sát `/data/dreamland` để tìm tính năng everon chưa có. **Tất cả 11 mục đã port xong:**
 
-| # | Tính năng | Tác động | Công sức |
+| # | Tính năng | PR | Kết quả |
 |---|---|---|---|
-| 1 | **Open Graph + Twitter Card** — 11 trang dreamland có, everon **0** | Zalo/Facebook preview khi share link | Thấp |
-| 2 | **JSON-LD structured data** — `WebSite`, `Organization`, `LocalBusiness`, `OpeningHoursSpecification`, `ContactPoint`, `Product`, `Offer`, `Brand`, `BreadcrumbList` | Rich snippet Google (giá, tồn kho, giờ mở cửa) | Trung bình |
-| 3 | **`setDetailMeta` / `setCategoryMeta`** — cập nhật og/meta động khi SPA chuyển trang | Chia sẻ đúng từng trang | Thấp |
-| 4 | **`relatedProducts`** — 4 SP liên quan cuối trang chi tiết | Tăng trang xem/phiên | Thấp |
-| 5 | **Disabled variant UX** — nút biến thể không có tổ hợp thì `disabled` | Tránh khách chọn tổ hợp không bán | Thấp |
-| 6 | **Trang `danh-muc` tổng** — liệt kê tất cả danh mục | Thêm URL SEO | Trung bình |
-| 7 | **`loadShell`** — trang policy chỉ tải `site.json`+`categories.json`, không tải catalog 344 KB | Giảm 344 KB không cần | Rất thấp |
-| 8 | **`setNavActive`** — menu highlight mục đang xem | UX rõ ràng | Rất thấp |
-| 9 | **`childCategories` / `subtreeIds`** — danh mục cha–con | Hỗ trợ cấu trúc danh mục nhiều tầng | Trung bình |
-| 10 | **`prerender.mjs` tách riêng với `--check`** — kiểm tra prerender lệch mà không build toàn bộ | Chẩn đoán nhanh | Thấp |
-| 11 | **`CATEGORY_CARDS = 48`** — giới hạn thẻ trong HTML tĩnh danh mục | `/bo-chan-ga/` đang **172,7 KB** HTML | Thấp |
+| 1 | Open Graph + Twitter Card | #54 | 10 tag mọi trang, ảnh `og-everon.png` 1200×630 |
+| 2 | JSON-LD structured data | #54 | `Organization`, `LocalBusiness`, `OpeningHoursSpecification`, `WebSite`, `SearchAction`, `Product`, `Offer`, `Brand`, `BreadcrumbList` |
+| 3 | Meta động khi SPA chuyển trang | #54 + #46 | SPA cập nhật title/canonical/OG từ HTML đích |
+| 4 | `relatedProducts` | #55 | 4 SP liên quan, bù theo `group` |
+| 5 | Disabled variant UX | #55 | `.opt[disabled]` mờ + gạch ngang |
+| 6 | Trang `/danh-muc.html` | #57 | 12 danh mục / 4 nhóm, priority 0.9 |
+| 7 | `loadShell` | #55 | Policy bỏ tải catalog 344 KB |
+| 8 | `setNavActive` | đã có sẵn | Trong `initMenu` |
+| 9 | `childCategories` | #57 | Cùng `group`; `subtreeIds` không cần vì danh mục phẳng |
+| 10 | `build.mjs --check` | #57 | So `docs/` vs `src/`, exit 1 nếu lệch |
+| 11 | `CATEGORY_CARDS = 48` | #55 | `/bo-chan-ga/` 172,7 → **51,8 KB** |
 
-### 9.3 Đối chiếu dreamland: function còn thiếu trong `app.js`
+### 9.3 Ba con số dữ liệu khác nhau — không phải lỗi
 
-```
-absPageUrl, absProductUrl, bindNavMenu, categoryById, childCategories,
-closeAllNavGroups, closeNavMenu, contactFabHTML, drawerHeader, findProduct,
-hasVariantFor, hotlinePhone, isDrawerOpen, leafCategory, loadShell,
-matchVariant, menuLabel, mountContactFab, otherValueOf, pathSegment,
-priceText, productDescriptionText, productKey, productsInCategory,
-relatedProducts, removeMeta, renderNavMenu, rootCategoryOf, setCategoryMeta,
-setDetailMeta, setDrawer, setNavActive, setOpen, subtreeIds, swipeEnd,
-swipeMove, swipeStart, upsertJsonLd, upsertLink, upsertMeta, variantAxes,
-variantLabel
-```
+Trước đây tưởng "dữ liệu lệch giữa `sync-state.json` (743) và `categories.json` (650)". Thực tế là **3 phép đo khác nhau**, đều đúng:
 
-Phần lớn thuộc 11 mục §9.2. `swipeStart/Move/End` là cách dreamland tách logic vuốt drawer — everon làm inline trong `bindSwipe`, chức năng tương đương.
+| Con số | Nguồn | Nghĩa |
+|---|---|---|
+| **743** | `sync-state.categories[].product_count_on_source` | Số URL sitemap nguồn — 1 SP có thể nằm nhiều danh mục |
+| **650** | `categories.json[].product_count_on_source` | Số lượt gán danh mục cho SP **đã cào** |
+| **437** | `products.json` | Số SP **thật**, không trùng |
 
----
+Chênh lệch:
+- `650 − 437 = 213` lượt gán trùng (1 SP thuộc nhiều danh mục)
+- `743 − 650 = 93` URL chưa cào (còn trong hàng đợi)
+
+**Kiểm chứng:** tổng `product_count_on_source` của `categories.json` = **650** = tổng số lượt gán `category_ids` thực tế trong `products.json`. Khớp tuyệt đối.
+
+**Bài học:** trước khi coi 2 số khác nhau là "lệch dữ liệu", phải xác định **đơn vị đo** của từng số (URL / lượt gán / SP).
+
+### 9.4 Dọn branch remote
+
+Đã xoá **32 branch** đã merge (34 → còn `main` + `sync/catalog`). Squash-merge không xoá branch nguồn, và `git branch --merged` không nhận ra — phải dọn theo `gh pr list --state merged`.
 
 ## 10. Liên kết
 
