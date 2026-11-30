@@ -135,7 +135,7 @@ jobs:
           set -u
           for CAT in ${{ steps.batch.outputs.batch_cats }}; do
             echo "=== $CAT: batch tu hang doi ==="
-            node scripts/sync/scrape-full.mjs --category "$CAT" --urls-file "src/data/queue-urls-${CAT}.txt" --queue src/data/crawl-queue.json || node scripts/sync/scrape-full.mjs --category "$CAT" --urls-file "src/data/queue-urls-${CAT}.txt" --queue src/data/crawl-queue.json --resume
+            node scripts/sync/scrape-full.mjs --category "$CAT" --urls-file "data/queue-urls-${CAT}.txt" --queue data/crawl-queue.json || node scripts/sync/scrape-full.mjs --category "$CAT" --urls-file "data/queue-urls-${CAT}.txt" --queue data/crawl-queue.json --resume
           done
 
       - name: Last chunk — discovery + reset hàng đợi
@@ -213,7 +213,7 @@ jobs:
 
       - name: Diff vs trước đó
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
-        run: node scripts/sync/diff.mjs /tmp/products-prev.json data/products.json > src/data/sync-diff.json
+        run: node scripts/sync/diff.mjs /tmp/products-prev.json src/data/products.json > src/data/sync-diff.json
 
       - name: Soạn mô tả PR
         if: steps.lastchunk.outputs.skip_pipeline != 'true'

@@ -425,8 +425,10 @@ if (existsSync(syncWfPath)) {
   const wfCode = wf.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
   const stalePatterns = [
     ["readFileSync('data/", /readFileSync\('data\//],
-    ["--queue data/", /--queue data\//],
-    ['"data/queue-urls-', /"data\/queue-urls-/],
+    /* --queue / --urls-file: scrape-full.mjs tự resolve với ROOT=<repo>/src
+       (xem scrape-full.mjs:1462 `resolve(ROOT, URLS_FILE)`), nên giá trị
+       truyền vào PHẢI là "data/..." — thêm "src/" sẽ thành src/src/data.
+       Không kiểm 2 pattern này ở đây; thay bằng check riêng bên dưới. */
     ["validate.mjs data/products.json", /validate\.mjs data\/products\.json/],
     ["--manifest data/image-manifest.json", /--manifest data\/image-manifest\.json/],
     ["contents/data/", /contents\/data\//],
@@ -445,6 +447,13 @@ if (existsSync(syncWfPath)) {
     wfCode.includes("validate.mjs src/data/products.json"));
   check("sync.yml: gh api contents dùng src/data/crawl-queue.json",
     wfCode.includes("contents/src/data/crawl-queue.json"));
+  /* 2 chỗ đặc biệt: script tự resolve ROOT -> truyền "data/", KHÔNG "src/data/". */
+  check("sync.yml: --urls-file dùng \"data/\" (script tự resolve ROOT=src)",
+    wfCode.includes('--urls-file "data/queue-urls-'));
+  check("sync.yml: --queue dùng data/ (script tự resolve ROOT=src)",
+    wfCode.includes("--queue data/crawl-queue.json"));
+  check("sync.yml: KHÔNG double src/src/", !wfCode.includes("src/src/data/"));
+  check("sync.yml: KHÔNG truyền src/data vào --urls-file", !wfCode.includes('--urls-file "src/data'));
 }
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
