@@ -36,7 +36,23 @@ const readJSON = (p) => JSON.parse(read(p));
 
 const products = readJSON("data/products.json");
 const site = readJSON("data/site.json");
-const categories = readJSON("data/categories.json").categories;
+/* categories.json là file viết tay (không script nào sinh). Số SP mỗi danh
+   mục dễ lệch khi sync gỡ/thêm SP mà quên sửa file (đã xảy ra: tre-em ghi
+   31, thật 30 — PR #61). Nên TÍNH LẠI từ products.json ngay khi build:
+   products.json là nguồn sự thật. File categories.json chỉ giữ metadata
+   (id, name, group, slug, source_url). */
+const categoriesRaw = readJSON("data/categories.json").categories;
+const _productsAll = readJSON("data/products.json");
+const _countByCat = new Map();
+for (const _p of _productsAll) {
+  for (const _c of _p.category_ids || []) {
+    _countByCat.set(_c, (_countByCat.get(_c) || 0) + 1);
+  }
+}
+const categories = categoriesRaw.map((c) => ({
+  ...c,
+  product_count_on_source: _countByCat.get(c.id) || 0,
+}));
 
 const layout = await import(pathToFileURL(join(SRC, "templates/layout.mjs")).href);
 const { page, esc, POLICY_LINKS, ORIGIN } = layout;
@@ -51,10 +67,30 @@ function isOOS(p) {
   if (!vs.length) return true;
   return vs.every((v) => v.status !== "active" || Number(v.stock || 0) <= 0);
 }
+/* GIÁ GỐC niêm yết theo hãng — KHÔNG dùng giá sau chiết khấu/khuyến mại.
+   Trước đây hàm này lấy min(giá biến thể) -> 317/437 SP hiển thị giá KHÁC
+   với bản JS (app.js đã đúng từ đầu). Giờ dùng chung công thức:
+     - có compare_at_price > price  -> hiển thị compare_at_price (giá gốc)
+     - ngược lại                    -> hiển thị price
+   Phải khớp tuyệt đối với displayPriceAmount/displayPriceOfProduct trong
+   src/assets/js/app.js, nếu lệch thì HTML tĩnh và bản hydrate hiện 2 giá. */
+function listPrice(v) {
+  const sale = v && v.price ? v.price.amount : null;
+  const orig = v && v.compare_at_price ? v.compare_at_price.amount : null;
+  if (orig != null && sale != null && orig > sale) return orig;
+  if (sale != null) return sale;
+  return 0;
+}
 function displayPriceOfProduct(p) {
+  if (!p) return 0;
+  const sale = p.price ? p.price.amount : null;
+  const orig = p.compare_at_price ? p.compare_at_price.amount : null;
+  if (orig != null && sale != null && orig > sale) return orig;
+  if (sale != null) return sale;
+  /* Sản phẩm không có price ở cấp SP: lấy giá gốc của biến thể rẻ nhất. */
   const vs = (p.variants || []).filter((v) => v && v.price && v.price.amount > 0);
   if (!vs.length) return 0;
-  return Math.min(...vs.map((v) => v.price.amount));
+  return Math.min(...vs.map(listPrice));
 }
 function coverMedia(p) {
   const media = p.media || [];
@@ -165,7 +201,8 @@ function variantTableHTML(p) {
   const vs = p.variants || [];
   if (!vs.length) return "";
   const rows = vs.map((v) => {
-    const price = v.price && v.price.amount ? vnd(v.price.amount) : "—";
+    const _lp = listPrice(v);
+    const price = _lp ? vnd(_lp) : "—";
     const stock = v.status === "active" && Number(v.stock || 0) > 0
       ? String(v.stock) + " còn"
       : '<span class="missing">Hết hàng</span>';
@@ -481,7 +518,11 @@ if (existsSync(join(SRC, "pages/404.html"))) {
   write("san-pham.html", page({
     title: mod.meta.title,
     description: mod.meta.description,
-    canonical: ORIGIN + "/san-pham/",
+    /* Canonical trỏ CHÍNH trang này: /san-pham/ không tồn tại (404) nên
+       canonical cũ trỏ vào hư không -> Google bỏ trang khỏi index mà không
+       thay bằng gì. Trang này là fallback cho deep link san-pham.html?sku=…,
+       router tự chuyển sang /san-pham/<sku>/. */
+    canonical: ORIGIN + "/san-pham.html",
     bodyPage: "detail",
     content: mod.content,
     root: "/",
@@ -493,11 +534,18 @@ if (existsSync(join(SRC, "pages/404.html"))) {
   /* lastmod lấy từ sync-state (thời điểm CÀO), KHÔNG dùng ngày build: build
      chạy mỗi lần deploy nên nếu lấy ngày build thì Google thấy trang nào
      cũng "mới hôm nay" -> giảm độ tin cậy của lastmod. */
-  let siteLastmod = "2026-11-29";
+  /* Thứ tự ưu tiên: last_run_at của sync-state -> ngày commit products.json
+     (git) -> ngày build. KHÔNG hardcode mốc cố định: trước đây fallback
+     "2026-11-29" khiến sitemap lặng lẽ sai ngày mà không log gì. */
+  let siteLastmod = "";
   try {
     const st = JSON.parse(read("data/sync-state.json"));
     if (st.last_run_at) siteLastmod = String(st.last_run_at).slice(0, 10);
-  } catch { /* chưa có sync-state: dùng mốc mặc định */ }
+  } catch { /* chưa có sync-state */ }
+  if (!siteLastmod) {
+    console.warn("[build] CẢNH BÁO: không đọc được sync-state.last_run_at — dùng ngày build cho sitemap lastmod.");
+    siteLastmod = new Date().toISOString().slice(0, 10);
+  }
 
   /* priority giúp Google hiểu trang nào quan trọng hơn trong 458 URL. */
   const entries = [];

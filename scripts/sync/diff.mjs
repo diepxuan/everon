@@ -23,6 +23,7 @@ const removed = oldP.filter((p) => !newBy[p.sku]).map((p) => p.sku);
 const priceChanges = [];
 const statusChanges = [];
 const variantChanges = [];
+const variantPriceChanges = [];
 const mediaChanges = [];
 for (const p of newP) {
   const o = oldBy[p.sku];
@@ -32,7 +33,26 @@ for (const p of newP) {
   }
   if (o.status !== p.status) statusChanges.push({ sku: p.sku, old_status: o.status, new_status: p.status });
   if ((o.variants?.length ?? 0) !== (p.variants?.length ?? 0)) {
-    variantChanges.push({ sku: p.sku, old_variants: o.variants?.length ?? 0, new_variants: p.variants?.length ?? 0 });
+    variantChanges.push({ sku: p.sku, name: p.name, old_variants: o.variants?.length ?? 0, new_variants: p.variants?.length ?? 0 });
+  }
+  /* Giá TỪNG biến thể: trước đây chỉ so số lượng nên PR #61 báo "đổi giá 1"
+     trong khi thực tế 4 biến thể đổi ở 3 SP. Khoá so sánh: (set_type, size). */
+  {
+    const keyOf = (v) => (v.set_type || "") + "|" + (v.size || "");
+    const oldByKey = new Map((o.variants ?? []).map((v) => [keyOf(v), v]));
+    for (const nv of p.variants ?? []) {
+      const ov = oldByKey.get(keyOf(nv));
+      if (!ov) continue;
+      const a = ov.price?.amount ?? null;
+      const b = nv.price?.amount ?? null;
+      if (a !== b) {
+        variantPriceChanges.push({
+          sku: p.sku, name: p.name,
+          set_type: nv.set_type || "", size: nv.size || "",
+          old_price: a, new_price: b,
+        });
+      }
+    }
   }
   // Chi so sanh tap source_url (anh goc); bo qua media.src vi do chi la
   // duong dan anh tu luu trong repo, khong phai noi dung san pham.
@@ -52,5 +72,6 @@ console.log(JSON.stringify({
   price_changes: priceChanges,
   status_changes: statusChanges,
   variant_changes: variantChanges,
+  variant_price_changes: variantPriceChanges,
   media_changes: mediaChanges,
 }, null, 2));

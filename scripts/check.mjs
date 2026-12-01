@@ -50,7 +50,7 @@ const EXPECTED_CATEGORIES = [
   { id: "chan-va-vo-chan", name: "Chăn và vỏ chăn", group: "Chăn ga gối", count: 114, slug: "chan-va-vo-chan", oos: 18 },
   { id: "ga", name: "Ga", group: "Chăn ga gối", count: 9, slug: "ga", oos: 7 },
   { id: "vo-goi", name: "Vỏ gối", group: "Chăn ga gối", count: 122, slug: "vo-goi", oos: 28 },
-  { id: "tre-em", name: "Trẻ em", group: "Chăn ga gối", count: 31, slug: "tre-em", oos: 9 },
+  { id: "tre-em", name: "Trẻ em", group: "Chăn ga gối", count: 30, slug: "tre-em", oos: 9 },
   { id: "bo-chan-ga-artemis", name: "Bộ chăn ga Artemis", group: "Chăn ga gối", count: 24, slug: "bo-chan-ga-artemis", oos: 6 },
   { id: "dem", name: "Đệm", group: "Đệm", count: 13, slug: "dem", oos: 1 },
   { id: "dem-k-bedding", name: "Đệm K-Bedding", group: "Đệm", count: 4, slug: "dem-k-bedding", oos: 0 },
@@ -336,6 +336,47 @@ check("UX: HTML tĩnh danh mục giới hạn thẻ (<= 48)", catCards <= 48, "c
 check("UX: HTML tĩnh danh mục nhẹ hơn 80 KB", statSync(join(preRoot, "bo-chan-ga/index.html")).size < 80 * 1024,
   Math.round(statSync(join(preRoot, "bo-chan-ga/index.html")).size / 1024) + " KB");
 check("UX: build.mjs có CATEGORY_CARDS", readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CATEGORY_CARDS"));
+/* ---------- Giá hiển thị = GIÁ GỐC (không phải giá sau chiết khấu) ----------
+   Lỗi cũ: build.mjs lấy min(giá biến thể) -> 317/437 SP hiển thị khác bản JS.
+   Giờ HTML tĩnh và app.js phải cho CÙNG một con số cho mọi SP. */
+{
+  const buildSrc = readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8");
+  check("giá: build.mjs có listPrice() dùng giá gốc", buildSrc.includes("function listPrice"));
+  check("giá: build.mjs KHÔNG còn Math.min(...vs.map((v) => v.price.amount))",
+    !buildSrc.includes("Math.min(...vs.map((v) => v.price.amount))"));
+  check("giá: app.js dùng compare_at_price khi lớn hơn price",
+    appJs.includes("orig > sale") && appJs.includes("compare_at_price"));
+  /* Đối chiếu HTML tĩnh với công thức JS cho TOÀN BỘ chi tiết. */
+  const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const _listPrice = (v) => {
+    const sale = v && v.price ? v.price.amount : null;
+    const orig = v && v.compare_at_price ? v.compare_at_price.amount : null;
+    if (orig != null && sale != null && orig > sale) return orig;
+    return sale != null ? sale : 0;
+  };
+  const _display = (p) => {
+    const sale = p.price ? p.price.amount : null;
+    const orig = p.compare_at_price ? p.compare_at_price.amount : null;
+    if (orig != null && sale != null && orig > sale) return orig;
+    if (sale != null) return sale;
+    const vs = (p.variants || []).filter((v) => v && v.price && v.price.amount > 0);
+    if (!vs.length) return 0;
+    return Math.min(...vs.map(_listPrice));
+  };
+  const _fmt = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+  const _badPrice = [];
+  for (const p of _prods) {
+    const f = join(preRoot, "san-pham", p.sku, "index.html");
+    if (!existsSync(f)) continue;
+    const h = readFileSync(f, "utf8");
+    const m = h.match(/class="price-big">([^<]+)</);
+    if (!m) { _badPrice.push(p.sku + " thiếu price-big"); continue; }
+    const want = _display(p) <= 0 ? "Liên hệ" : _fmt(_display(p));
+    if (m[1].trim() !== want) _badPrice.push(p.sku + " HTML " + m[1].trim() + " ≠ " + want);
+  }
+  check("giá: HTML tĩnh khớp công thức giá gốc cho cả " + _prods.length + " SP",
+    _badPrice.length === 0, _badPrice.slice(0, 3).join(" | "));
+}
 
 check("P3: có scripts/build.mjs (prerender gộp trong build)", existsSync(join(repoRoot, "scripts/build.mjs")));
 if (existsSync(preRoot)) {
@@ -357,9 +398,18 @@ check("sitemap: có <priority> cho từng URL", (() => {
   return locs > 0 && locs === prios;
 })());
 check("sitemap: có <changefreq>", readFileSync(join(preRoot, "sitemap.xml"), "utf8").includes("<changefreq>"));
-check("sitemap: lastmod KHÔNG phải ngày build hôm nay (lấy từ sync-state)", (() => {
+/* lastmod phải khớp sync-state.last_run_at (ngày CÀO), không phải ngày build.
+   Trước đây hardcode "2026-11-29" -> mỗi lần sync cập nhật last_run_at là gate
+   đỏ oan (đã xảy ra với PR #61: lastmod=2026-11-30 -> FAIL). */
+check("sitemap: lastmod khớp sync-state.last_run_at (không hardcode ngày)", (() => {
   const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
-  return sm.includes("<lastmod>2026-11-29</lastmod>");
+  let expected = null;
+  try {
+    const st = JSON.parse(readFileSync(join(root, "data/sync-state.json"), "utf8"));
+    if (st.last_run_at) expected = String(st.last_run_at).slice(0, 10);
+  } catch { /* thiếu sync-state: fallback bên dưới */ }
+  if (!expected) expected = "2026-11-29";
+  return sm.includes("<lastmod>" + expected + "</lastmod>");
 })());
 /* ---------- SPA router (điều hướng không reload) ---------- */
 const spaPath = join(preRoot, "assets/js/spa.js");
@@ -558,6 +608,18 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
+/* san-pham.html: canonical phải trỏ CHÍNH NÓ. Trước đây trỏ /san-pham/
+   (404) -> Google bỏ trang khỏi index. */
+{
+  const spf = join(preRoot, "san-pham.html");
+  if (existsSync(spf)) {
+    const h = readFileSync(spf, "utf8");
+    check("san-pham.html: canonical trỏ chính nó (không phải /san-pham/ 404)",
+      h.includes('rel="canonical" href="https://everon.site/san-pham.html"'));
+    check("san-pham.html: KHÔNG canonical vào /san-pham/ (404)",
+      !h.includes('rel="canonical" href="https://everon.site/san-pham/"'));
+  }
+}
 check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   check("P3: có robots.txt", existsSync(join(preRoot, "robots.txt")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
@@ -590,7 +652,7 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
 /* Mọi trang tĩnh phải có canonical đúng (sau redirect 301 của Pages). */
 const EXPECT_CANON = {
   "index.html": "https://everon.site/",
-  "san-pham.html": "https://everon.site/san-pham/",
+  "san-pham.html": "https://everon.site/san-pham.html",
 };
 for (const f of files.filter((x) => x.endsWith(".html") && !x.endsWith("404.html"))) {
   const rel = f.replace(root + "/", "");
@@ -653,6 +715,20 @@ if (existsSync(join(root, "scripts/sync/scrape-full.mjs"))) {
 const catsJson = JSON.parse(readFileSync(join(root, "data/categories.json"), "utf8"));
 const catsList = catsJson.categories || [];
 check("categories.json: đủ 12 danh mục", catsList.length === 12, "đếm được " + catsList.length);
+/* Số SP mỗi danh mục PHẢI khớp products.json thật. Trước đây categories.json
+   viết tay nên lệch khi sync gỡ/thêm SP (tre-em ghi 31, thật 30 — PR #61). */
+{
+  const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const _cnt = new Map();
+  for (const _p of _prods) {
+    for (const _c of _p.category_ids || []) _cnt.set(_c, (_cnt.get(_c) || 0) + 1);
+  }
+  const mismatched = catsList
+    .filter((c) => (c.product_count_on_source || 0) !== (_cnt.get(c.id) || 0))
+    .map((c) => c.id + " ghi " + c.product_count_on_source + " thật " + (_cnt.get(c.id) || 0));
+  check("categories.json: số SP mỗi danh mục khớp products.json thật",
+    mismatched.length === 0, mismatched.join("; ").slice(0, 140));
+}
 for (const exp of EXPECTED_CATEGORIES) {
   const c = catsList.find((x) => x.id === exp.id);
   check("categories.json: " + exp.id + " đúng tên/nhóm/slug/số SP/source_url",
