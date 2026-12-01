@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2429 assertion** — 2429 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2436 assertion** — 2436 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -196,6 +196,25 @@ Trước 30/11 site **không có** `og:*` nào → share Zalo/Facebook không c�
 | **`childCategories`** | Trả danh mục cùng `group` (everon danh mục phẳng, không `parent_id`). API giống dreamland để sau này nguồn có phân cấp thật thì chỉ đổi thân hàm |
 | **`build.mjs --check`** | So `docs/` với `src/`, exit 1 nếu lệch, **không ghi/xoá gì**. Bắt lỗi "quên build lại trước khi commit". Kiểm chứng: sửa 1 file trong `docs/` → báo `LỆCH 1 file - danh-muc.html` |
 
+### 4.6.4 Giá hiển thị = GIÁ GỐC (2026-12-01)
+
+**Quy tắc:** mọi nơi hiển thị giá dùng **giá gốc niêm yết theo hãng**, KHÔNG dùng giá sau chiết khấu/khuyến mại.
+
+```js
+// có compare_at_price > price -> hiển thị compare_at_price (giá gốc)
+// ngược lại                   -> hiển thị price
+```
+
+**Bug đã sửa:** `build.mjs` dùng `Math.min(giá biến thể)` → **317/437 SP** hiển thị giá **khác** giữa HTML tĩnh (bot/SEO) và bản JS (khách xem). Giờ cả hai dùng chung công thức, gate đối chiếu **toàn bộ 437 SP**.
+
+**Ví dụ:**
+
+| SKU | Giá bán | Giá gốc | Hiển thị |
+|---|---|---|---|
+| KNTS405 | 660.000 | 1.650.000 | **1.650.000đ** |
+| KMTP116 | 520.000 | 1.300.000 | **1.300.000đ** |
+| KCP308 | 555.600 | 1.389.000 | **1.389.000đ** |
+
 ### 4.7 SEO
 
 | Kỹ thuật | Trạng thái |
@@ -283,7 +302,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2429 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2436 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|

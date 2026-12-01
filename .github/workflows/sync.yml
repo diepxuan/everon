@@ -211,6 +211,31 @@ jobs:
             SHA=$(gh api "repos/${{ github.repository }}/contents/src/data/crawl-queue.json?ref=main" --jq '.sha')
           done
 
+      # sync-state.json KHÔNG đưa vào PR (2 PR chunk song song sẽ conflict), nên
+      # last_run_at không bao giờ tiến -> sitemap lastmod kẹt ở mốc cũ. Commit
+      # riêng file này lên main ngay tại đây, cùng cơ chế với crawl-queue.
+      - name: Commit sync-state lên main (để lastmod tiến)
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f src/data/sync-state.json ]; then echo "Không có sync-state — bỏ qua."; exit 0; fi
+          # Copy sang docs/ để bản output cũng khớp (build sẽ ghi tiếp, nhưng
+          # commit thẳng docs/ tránh phải build lại chỉ vì 1 file).
+          CONTENT_B64=$(base64 -w0 src/data/sync-state.json)
+          SHA=$(gh api "repos/${{ github.repository }}/contents/src/data/sync-state.json?ref=main" --jq '.sha')
+          for i in 1 2 3; do
+            if gh api "repos/${{ github.repository }}/contents/src/data/sync-state.json" -X PUT \
+                 -f message="sync: cập nhật sync-state (${{ steps.batch.outputs.chunk_label }})" \
+                 -f content="$CONTENT_B64" -f sha="$SHA" -f branch="main" --jq '.commit.sha'; then
+              echo "Đã commit sync-state lên main."
+              break
+            fi
+            echo "PUT sync-state thất bại (lần $i) — lấy lại SHA rồi thử lại..."
+            sleep 5
+            SHA=$(gh api "repos/${{ github.repository }}/contents/src/data/sync-state.json?ref=main" --jq '.sha')
+          done
+
       - name: Diff vs trước đó
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: node scripts/sync/diff.mjs /tmp/products-prev.json src/data/products.json > src/data/sync-diff.json
@@ -273,10 +298,11 @@ jobs:
             rm -f "src/data/products-${CAT}.full.json" "src/data/products-${CAT}.full.jsonl" "src/data/state-${CAT}.json" "src/data/run-stats-${CAT}.json" "src/data/discovery-${CAT}.json"
           done
           rm -f src/data/sync-diff.json src/data/queue-batch.json src/data/queue-urls-*.txt src/data/queue-discovery.json src/data/queue-removed.json
-          # sync-state.json không đưa vào PR chunk (mỗi job đều ghi lại
-          # last_run_at/totals -> 2 PR sẽ conflict nhau khi merge).
-          # Tiến độ vòng crawl giờ nằm ở data/crawl-queue.json (commit thẳng main).
-          git checkout -- src/data/sync-state.json 2>/dev/null || true
+          # sync-state.json KHÔNG đưa vào PR chunk (2 job song song sẽ conflict
+          # last_run_at). File này đã được commit riêng lên main ở step
+          # "Commit sync-state lên main" phía trên, nên KHÔNG khôi phục về bản
+          # git ở đây nữa — làm vậy sẽ xoá last_run_at mới và khiến sitemap
+          # lastmod kẹt ở mốc cũ (lỗi P1-2, đã sửa 2026-12-01).
           echo "Đã dọn file trung gian. File src/data/ còn lại:"
           ls -la src/data/
 
