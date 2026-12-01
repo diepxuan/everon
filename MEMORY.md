@@ -128,54 +128,265 @@ Cập nhật lần cuối: 2026-11-30 — gộp tài liệu kỹ thuật vào `R
 - **Tài liệu lag nhiều turn sẽ vô dụng.** MEMORY.md đứng từ 01/10 trong khi repo đi 37 PR — làm báo cáo phải đo lại từ đầu thay vì đọc memory.
 
 ---
-
 ## 4. Backlog / Open questions
 
-> Danh sách đầy đủ + giải thích kỹ thuật: **`README.md` §9**. Dưới đây là bản tóm tắt để tra nhanh.
+> **Đo lại trên `main` @ `a6baf82` (2026-12-01).** Danh sách này **thay thế** bản cũ đã lỗi thời (bản cũ còn ghi 11 mục dreamland "chưa làm" — thực tế đã xong 11/11 ở PR #54–#58).
 
-### 4.1. 11 tính năng đối chiếu dreamland — CHƯA LÀM (task sau)
+### 4.0. Bối cảnh: SPA đã hoàn thiện phần lõi
 
-Khảo sát `/data/dreamland` ngày 2026-11-30 (516 SP). Dreamland đang được build song song nên số trang **dao động** — đo được ~669 file HTML (657 `docs/` + 12 template `src/`), coi là xấp xỉ. Đã port 6 tính năng ở PR #46. **Còn 11 mục:**
+Kiểm chứng 2026-12-01 bằng headless Chromium trên `everon.site` (không dựa tài liệu):
 
-| # | Tính năng | Tác động | Công sức |
+| Hạng mục | Kết quả |
+|---|---|
+| Điều hướng không reload | `window.__MARK__` giữ nguyên qua nhiều lần chuyển trang |
+| Số card theo route | `/goi/` 14 · `/ruot/` 22 · `/dem/` 13 · `/phu-kien/` 32 |
+| Back / Forward | back → `/` · forward → `/goi/` 14 card |
+| Prefetch hover | hover `/dem/` → request bắn ngay |
+| OG động khi SPA nav | `og:title` đổi đúng theo route, canonical đúng |
+| JSON-LD | trang chủ 3 thẻ · chi tiết 4 thẻ |
+| `relatedProducts` | 2 SP liên quan (chi tiết) |
+| Disabled variant | 17 `.opt`, **5 disabled** thật |
+| Policy payload | **chỉ** `site.json` + `categories.json` (không tải catalog 344 KB) |
+| `/bo-chan-ga/` | **48 card / 55 KB** (không phải 181 card / 166 KB) |
+| `/danh-muc.html` | **200**, 12 danh mục, có trong sitemap |
+| Lỗi console | **0 exception, 0 error** |
+
+**Kết luận: 11/11 mục dreamland ĐÃ XONG.** Không làm lại.
+
+---
+
+### 4.1. P1 — Cần làm trước (đo được, ảnh hưởng thật)
+
+#### [ ] P1-1. `san-pham.html` canonical trỏ URL 404
+
+**Bằng chứng:**
+```
+canonical trên https://everon.site/san-pham.html  →  https://everon.site/san-pham/
+HTTP status của https://everon.site/san-pham/     →  404
+```
+
+**Vì sao quan trọng:** `san-pham.html` là trang legacy vẫn trả 200 và render đúng. Canonical trỏ vào hư không khiến Google bỏ chính trang đó khỏi index mà không thay thế bằng gì.
+
+**Đã có gì:** file **không** nằm trong sitemap (tốt, 0 hit) — nên tác động chỉ ở mức canonical nội tại.
+
+**Hướng sửa (chọn 1):**
+- **A (đơn giản nhất, 1 dòng):** canonical trỏ về chính nó → `https://everon.site/san-pham.html`. Sửa ở `scripts/build.mjs` khối "7. san-pham.html cũ" (~dòng 478-481).
+- **B (đúng hơn về SEO):** sinh thật `docs/san-pham/index.html` làm trang landing liệt kê "chọn sản phẩm", rồi canonical mới trỏ `/san-pham/`.
+- **C (triệt để):** bỏ hẳn trang legacy, nhưng **phải giữ redirect client** cho link cũ đã share (xem `maybeRedirectLegacy()` trong `app.js`).
+
+**File đụng:** `scripts/build.mjs`, `src/pages/san-pham.mjs`. **Verify:** `curl -s https://everon.site/san-pham.html | grep canonical` + `curl -o /dev/null -w "%{http_code}" <canonical-target>` phải cùng tồn tại.
+
+#### [ ] P1-2. `sync-state.last_run_at` không bao giờ tiến → sitemap `lastmod` kẹt ở 2026-11-29
+
+**Triệu chứng đo được (2026-12-01):**
+```
+src/data/sync-state.json   last_run_at = 2026-11-29T16:10:10.222Z   (đứng từ 29/11)
+docs/data/sync-state.json  last_run_at = 2026-11-29T16:10:10.222Z   (bản output, cũng đứng)
+docs/sitemap.xml           cả 459 URL đều <lastmod>2026-11-29</lastmod>
+Sync run gần nhất          2026-11-30T17:32:40Z  success   ← đã chạy thành công
+Hôm nay                    2026-12-01
+```
+
+**Chuỗi nhân quả đầy đủ (đọc code, không suy đoán):**
+
+1. `scripts/build.mjs` dòng **493-499** sinh `lastmod` cho sitemap:
+   ```js
+   let siteLastmod = "2026-11-29";                       // ← mốc fallback HARDCODE
+   try {
+     const st = JSON.parse(read("data/sync-state.json")); // read() resolve từ SRC = <repo>/src
+     if (st.last_run_at) siteLastmod = String(st.last_run_at).slice(0, 10);
+   } catch { /* chưa có sync-state: dùng mốc mặc định */ }
+   ```
+   `read()` định nghĩa ở dòng **34**: `const read = (p) => readFileSync(join(SRC, p), "utf8")` với `SRC = <repo>/src` (dòng 29). Nên `read("data/sync-state.json")` trỏ đúng `src/data/sync-state.json` — **path không sai**.
+
+2. `.github/workflows/sync.yml` dòng **276-279**, trong step "Dọn file trung gian", **cố ý khôi phục** `sync-state.json` về bản trên git trước khi tạo PR:
+   ```yaml
+   # sync-state.json không đưa vào PR chunk (mỗi job đều ghi lại
+   # last_run_at/totals -> 2 PR sẽ conflict nhau khi merge).
+   # Tiến độ vòng crawl giờ nằm ở data/crawl-queue.json (commit thẳng main).
+   git checkout -- src/data/sync-state.json 2>/dev/null || true
+   ```
+   **Lý do hợp lý:** 2 PR chunk mở song song sẽ ghi `last_run_at` khác nhau → conflict khi merge. Nên chọn loại file này khỏi PR.
+
+3. Vì (2), `src/data/sync-state.json` **không bao giờ được commit lại** kể từ `c26c4cd` (PR #44, 2026-11-29T23:46 +07). Mọi run sync sau đó đều ghi `last_run_at` mới vào working copy, rồi bị `git checkout --` xoá trước khi commit.
+
+4. Vì (3) và (1), `siteLastmod` luôn đọc ra `2026-11-29` → **mọi URL trong sitemap vĩnh viễn `lastmod=2026-11-29`**, bất kể sync chạy thành công bao nhiêu lần.
+
+**Đã kiểm chứng bằng lịch sử git (không phải giả thuyết):**
+```
+docs/sitemap.xml @ ffe0edf (#56, PR sync)   <lastmod>2026-11-30   ← sync PR tự build, đọc được 30
+docs/sitemap.xml @ 1ae11f3 (#54, feat SEO)  <lastmod>2026-11-29   ← PR không-sync build đè, quay lại 29
+docs/sitemap.xml @ 4e1d02e (#57, feat)      <lastmod>2026-11-29   ← tiếp tục 29
+```
+Giải thích: PR sync (#56) chạy `build.mjs` **ngay sau** khi exporter ghi `sync-state` mới (trước bước dọn), nên sitemap ra `2026-11-30`. Nhưng sau đó một PR **không phải sync** (#54) có sửa `src/` → buộc build lại `docs/` → lúc đó `sync-state` trên đĩa đã quay về bản git (`2026-11-29`) → sitemap bị **đè ngược về 29**.
+
+Nói cách khác: `lastmod` chỉ đúng trong đúng 1 PR sync, và bị mọi PR thường sau đó reset về mốc cũ. Đây là trạng thái **không ổn định**, không phải "kẹt vĩnh viễn".
+
+**Hệ quả với SEO:** Google đọc `lastmod` để quyết định crawl lại. Với 437 trang chi tiết + 12 danh mục đổi giá/tồn kho liên tục, `lastmod` đứng ở 29/11 khiến Google giảm tần suất crawl → dữ liệu giá trên index chậm cập nhật. Mức ảnh hưởng thực tế: trung bình (Google vẫn đọc `changefreq: weekly` và nội dung), nhưng đây là tín hiệu sai rõ ràng.
+
+**Hướng sửa — 3 lựa chọn, cân nhắc trade-off:**
+
+| | Cách làm | Ưu | Nhược |
 |---|---|---|---|
-| 1 | **Open Graph + Twitter Card** — dreamland 11 trang, everon **0** | Preview khi share Zalo/Facebook | Thấp |
-| 2 | **JSON-LD structured data** — `WebSite`, `Organization`, `LocalBusiness`, `OpeningHoursSpecification`, `ContactPoint`, `Product`, `Offer`, `Brand`, `BreadcrumbList` | Rich snippet Google | Trung bình |
-| 3 | **`setDetailMeta` / `setCategoryMeta`** — og/meta động khi SPA chuyển trang | Share đúng từng trang | Thấp |
-| 4 | **`relatedProducts`** — 4 SP liên quan cuối trang chi tiết | Tăng trang xem/phiên | Thấp |
-| 5 | **Disabled variant UX** — nút biến thể không có tổ hợp thì `disabled` | Tránh chọn tổ hợp không bán | Thấp |
-| 6 | **Trang `danh-muc` tổng** | Thêm URL SEO | Trung bình |
-| 7 | **`loadShell`** — trang policy không tải catalog 344 KB | Giảm payload không cần | Rất thấp |
-| 8 | **`setNavActive`** — menu highlight mục đang xem | UX | Rất thấp |
-| 9 | **`childCategories` / `subtreeIds`** — danh mục cha–con | Danh mục nhiều tầng | Trung bình |
-| 10 | **`prerender.mjs` tách riêng + `--check`** | Chẩn đoán nhanh | Thấp |
-| 11 | **`CATEGORY_CARDS = 48`** — giới hạn thẻ trong HTML tĩnh | `/bo-chan-ga/` đang **172,7 KB** | Thấp |
+| **A** | Thêm step riêng trong `sync.yml`: commit **chỉ** `src/data/sync-state.json` lên `main` bằng GitHub API (giống cách đang làm với `crawl-queue.json`, dòng 199-212) | `lastmod` đúng ngay sau mỗi sync; không conflict vì chỉ 1 file, và dùng API PUT với SHA retry | Thêm 1 write vào `main` ngoài PR (đã có tiền lệ với `crawl-queue`) |
+| **B** | Đổi `build.mjs` lấy `lastmod` từ nguồn khác — ví dụ mtime/commit date của `src/data/products.json` | Không đụng workflow | Vẫn là ngày commit, không phải ngày cào thật; và PR thường sửa `products.json` sẽ làm sai |
+| **C** | Giữ nguyên cơ chế, ghi rõ trong `README.md` §4.7 rằng `lastmod` là "ngày cào gần nhất được commit", không phải ngày cào thật | Không sửa code | Không giải quyết gốc; Google vẫn thấy tín hiệu cũ |
 
-**Đề xuất thứ tự:** làm 1 + 2 + 3 (SEO, tác động cao nhất) → 4 + 5 + 7 + 8 (UX/payload, đều nhỏ) → 6 + 9 + 10 + 11.
+**Đề xuất:** chọn **A** — khớp với pattern đã có sẵn trong chính workflow (commit trực tiếp `crawl-queue.json` qua `gh api ... -X PUT`), đã có retry SHA, không tạo cơ chế mới.
 
-### 4.2. Vấn đề vận hành còn treo (P1)
+**File cần đụng:** `.github/workflows/sync.yml` (thêm step sau bước "Commit file hàng đợi lên main", ~dòng 212). Không cần sửa `build.mjs`.
 
-- [ ] **Cron sync ĐÃ kiểm chứng — và HỎNG (P0).** 5 run cron liên tiếp `failure`, mới nhất 2026-11-30T04:41Z (chết sau 26 giây ở "Chọn batch"). **Root cause đã tìm ra:** PR #44 tách `src/`+`docs/` nhưng `sync.yml` còn **12 path** trỏ `data/` gốc repo (không còn tồn tại) — `queue.mjs` ghi `src/data/queue-batch.json`, workflow đọc `data/queue-batch.json` → ENOENT → exit 1. Danh sách path ở `README.md` §9.1. **Chưa sửa** — cần PR riêng đổi 12 path sang `src/data/` rồi `workflow_dispatch` xác nhận. Lưu ý: `check.yml` sạch nên CI PR vẫn xanh — gate KHÔNG kiểm `sync.yml`.
-- [ ] **Hàng đợi 735 URL, 0 item có `last_crawl`** — vòng sync mới chưa đi bước nào. `sync-state.last_run_at` đã tiến tới 2026-11-29T16:10Z (trước đứng 26/11) nhưng queue chưa được đánh dấu item nào.
+**Cách verify sau khi sửa:**
+```bash
+# 1. Chạy 1 sync (schedule hoặc dispatch), đợi xong
+gh run list --workflow=sync.yml --limit 1 --json createdAt,conclusion
 
-### 4.3. Vấn đề kỹ thuật (P2)
+# 2. sync-state trên main phải có last_run_at mới
+git fetch origin main && git show origin/main:src/data/sync-state.json \
+  | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).last_run_at))'
 
-- [ ] **Dọn 33+ branch remote** — squash-merge không xoá branch nguồn; `git branch --merged` không nhận ra, phải dọn theo `gh pr list --state merged`.
-- [ ] **Dữ liệu lệch:** `sync-state.json` ghi 743 SP nguồn, `categories.json` ghi 650. Chốt file nào chuẩn trước lần sync tới.
-- [ ] **Pháp lý scraping everon.com** — chưa có văn bản đồng ý của Everpia trong repo. Sếp tự chịu trách nhiệm.
-- [ ] **Assets nhân đôi:** `docs/` chứa cả ảnh + HTML sinh ra; repo 56 MB. Có thể build ở CI và chỉ commit `docs/`, nhưng khi đó sửa gì cũng phải build trước (dễ quên).
+# 3. build lại và kiểm sitemap lấy đúng ngày đó
+node scripts/build.mjs && grep -o "<lastmod>[^<]*" docs/sitemap.xml | head -1
+```
 
-### 4.4. Ưu tiên thấp (P3)
+**Chi tiết thêm — fallback hardcode ở dòng 496:** `let siteLastmod = "2026-11-29";` là mốc mặc định khi không đọc được `sync-state`. Nghĩa là nếu `src/data/sync-state.json` bị thiếu/hỏng, sitemap sẽ lặng lẽ ra ngày cố định `2026-11-29` mà không có log nào báo (nhánh `catch` để trống: `catch { /* chưa có sync-state: dùng mốc mặc định */ }`). Nên đổi thành ngày build thật, hoặc ghi log rõ khi rơi vào nhánh `catch` để không im lặng sai.
 
-- [ ] **`memory/<ngày>.md`** — chưa có daily log; dùng CHANGELOG + MEMORY thay thế.
-- [ ] **Trang Liên hệ riêng** — hiện hotline + showroom nằm trong index + `he-thong-cua-hang.html`.
+**Trạng thái PR đang mở liên quan:** PR **#61** (`sync/catalog-46474490736`, tạo bởi run 2026-11-30T17:32Z) đang mở. Trong PR đó: `docs/sitemap.xml` có `<lastmod>2026-11-30`, nhưng `src/data/sync-state.json` vẫn `2026-11-29T16:10Z`. Nghĩa là nếu merge #61, sitemap **tạm đúng 30/11** cho tới PR không-sync kế tiếp — đúng như cơ chế đã mô tả ở trên. Đây là bằng chứng sống cho toàn bộ phân tích này.
 
-### 4.5. Đã xong
+#### [ ] P1-3. Queue crawl mới 3/735 (0,4%) — vòng sync chưa thật sự chạy
 
-- [x] Pipeline sync mismatch (29/11) — `export-site-data.mjs` chọn src deterministic; `images.mjs` không ghi đè src ảnh dùng chung.
-- [x] 437/437 SP có ảnh local (29/11) — `images.mjs` 728 ảnh, 0 lỗi; `absAsset()` đường dẫn tuyệt đối.
-- [x] Bỏ cache-bust `app.js` (29/11) → sau đó chuyển sang **content hash cho mọi JS** (30/11, PR #48).
-- [x] 6 tính năng dreamland: SPA router, catalog split, keep-products, zero-price, sitemap priority, CI check (30/11, PR #46).
-- [x] Fix CNAME mất domain (29/11, PR #45).
-- [x] Fix SPA render sai số SP (30/11, PR #47).
-- [x] Gộp tài liệu kỹ thuật vào `README.md`, bỏ `TECHNICAL.md` trùng lặp (30/11).
+**Bằng chứng:**
+```
+src/data/crawl-queue.json  total 735 · crawled 3 · remaining 732 (0,4%)
+sync-state.totals          437 SP / 4.127 biến thể / 95 hết hàng (không đổi)
+```
+
+**Vì sao:** pipeline đã sửa path (PR #52/#53) và có run `success` (2026-11-30T17:32Z), nhưng mỗi tick chỉ cào được ~3 SP. Thiết kế là 60 SP/chunk (~95 giây/SP ⇒ ~95 phút). Nhưng 3 SP/run nghĩa là hoặc batch size bị cắt, hoặc run kết thúc sớm.
+
+**Cần làm:** đọc log run `success` gần nhất, xem bước "Sync batch (hàng đợi)" thực sự cào bao nhiêu SP và có cắt vì timeout/step-limit không.
+
+**Lệnh chẩn đoán:**
+```bash
+gh run list --workflow=sync.yml --limit 3 --json databaseId,createdAt,conclusion
+gh run view <id> --log | grep -E "Chunk:|SP|last_crawl|batch"
+```
+
+**Verify:** sau 1 run, `crawled` phải tăng ≥ **20**; sau ~12 tick phải hết 735.
+
+---
+
+#### [ ] P1-4. PR #61 đỏ gate: `KCSP401` mất danh mục `tre-em`, `categories.json` không cập nhật
+
+**Bằng chứng (review PR #61, 2026-12-01):**
+
+```
+gate trên sync/catalog-46474490736   →  2423 PASS / 6 FAIL
+main: SP thuộc tre-em               →  31
+PR#61: SP thuộc tre-em              →  30
+SP mất                              →  KCSP401
+KCSP401 trên main                   →  category_ids = [k-bedding, tre-em]
+KCSP401 trong PR                    →  category_ids = [k-bedding]
+categories.json trong PR            →  vẫn ghi tre-em = 31
+```
+
+**Nguyên nhân (đã kiểm chứng với nguồn, không suy đoán):**
+
+- `KCSP401` được cào lại trong chunk `dem x10 + dem-k-bedding x4 + k-bedding x46`.
+- Nguồn **thực sự đã gỡ** SP này khỏi danh mục trẻ em:
+  ```bash
+  curl -s https://everon.com/danh-muc-san-pham/chan-ga-goi-tre-em | grep -c kcsp401  # → 0
+  ```
+  (trang danh mục có 43 slug, không có `kcsp401`)
+- → **Sync đúng.** `products.json` đúng.
+- **Sai ở `categories.json`:** `product_count_on_source` của `tre-em` vẫn `31` vì `export-site-data.mjs` lấy từ `wrapper.category.product_count_on_source` — mà `tre-em` không nằm trong chunk lần này nên không được ghi lại.
+
+**Hướng sửa (chọn 1):**
+
+| | Cách | Ưu | Nhược |
+|---|---|---|---|
+| **A** | `export-site-data.mjs`: tính `product_count` **từ `products.json` thật** cho mọi danh mục, không dùng số từ wrapper | Luôn khớp dữ liệu; bền | Ghi đè số "nguồn công bố" — nếu nguồn báo 50 mà ta mới cào 30 thì số sẽ là 30 |
+| **B** | Gate chặn khi `categories.json` lệch `products.json` | Bắt được mọi trường hợp | Chỉ chặn, không sửa gốc |
+| **C** | Cả A + B | Đúng và có chặn | Nhiều việc hơn |
+
+**Đề xuất:** **C** — sửa cách tính (A) + thêm check (B) vào `check.mjs`:
+```js
+// mỗi danh mục: số SP thật trong products.json phải khớp categories.json
+```
+
+**Lưu ý phụ — nguồn báo 50 nhưng chỉ cào 30:** trang `chan-ga-goi-tre-em` ghi *"50 sản phẩm"* và có **4 trang** (`?page=1..4`). Discovery có xử lý phân trang (`scrape-full.mjs:490-510`) nhưng lần này chạy **chế độ hàng đợi** nên không chạy discovery. Muốn lấy đủ 50 phải chạy `--discover-all` cho `tre-em`.
+
+#### [ ] P1-5. `diff.mjs` không so giá từng biến thể → mô tả PR sync thiếu
+
+**Bằng chứng (PR #61):** mô tả PR ghi *"Đổi giá (1)"*, thực tế **4 biến thể** đổi giá ở 3 SP:
+
+| SP | Biến thể | Cũ → Mới |
+|---|---|---|
+| KMP405 | 180x200 / Bộ ga chun | 1.069.000 → 880.000 |
+| KMP405 | 120x200 / Bộ ga chun | 690.000 → 650.000 |
+| KCSP501 | 45x65 / Cặp vỏ gối | 420.000 → 539.000 |
+| DEMCAOSUNATURALCHARCOALLATEXPLUS | 140x200 / Cao 14cm | 13.000.000 → 13.700.000 |
+
+**Nguyên nhân:** `scripts/sync/diff.mjs:34` chỉ so **số lượng**:
+```js
+if ((o.variants?.length ?? 0) !== (p.variants?.length ?? 0)) { ... }
+```
+Không so `price.amount` của từng biến thể.
+
+**Hướng sửa:** thêm `variantPriceChanges` — so theo khoá `(size, set_type)`, ghi vào `sync-diff.json` và mô tả PR.
+
+**Đã kiểm chứng dữ liệu PR đúng:** `curl everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp501-k-bedding | grep 539.000` → có. Nên đây chỉ là thiếu thông tin báo cáo, không phải dữ liệu sai.
+
+### 4.2. P2 — Nên làm
+
+- [ ] **Scroll restore lệch ~300px khi Back.** Đo: đặt `scrollY=900` → vào `/goi/` → back còn **599px**. Nguyên nhân: `src/assets/js/spa.js` (~dòng 197-198) gọi `window.scrollTo(0, y)` **ngay** sau `reboot()`, chưa chờ layout/ảnh ổn định. Hướng: bọc trong `requestAnimationFrame` + kiểm `document.readyState`/chờ ảnh eager, hoặc dùng `scrollRestoration='manual'`. Mức: P2, chỉnh UX nhỏ.
+- [ ] **`sync-state --remove-only` / `export-site-data` chạy 2 lần trong workflow** (dòng 177 và 179) — cần xác nhận đây là chủ đích (remove-only trước, export đầy đủ sau) hay là tàn dư.
+- [ ] **Assets nhân đôi:** `docs/` 56 MB (1.907 ảnh WebP commit trực tiếp), `.git` 82 MB, `size-pack` 48 MiB. Cân nhắc build ở CI; nếu làm thì phải thêm chặn "sửa `src/` mà quên build" vào gate.
+- [ ] **`check.mjs` chưa kiểm `sync.yml`** — 12 check path đã có (PR #52), nhưng chưa kiểm logic batch/timeout. Đây là lỗ hổng đã để lọt 5 run fail.
+- [ ] **Check sitemap hardcode ngày** — `check.mjs:362` kiểm `sm.includes("<lastmod>2026-11-29</lastmod>")`. Mỗi lần sync cập nhật `last_run_at` là gate đỏ oan (đã xảy ra với PR #61: `lastmod=2026-11-30` → FAIL). Phải so với `sync-state.last_run_at` động thay vì hardcode.
+
+### 4.3. P3 — Ưu tiên thấp
+
+- [ ] **Pháp lý scraping `everon.com`** — chưa có văn bản đồng ý của Everpia trong repo. Sếp tự chịu trách nhiệm; nên xin phép chính thức.
+- [ ] **`memory/<ngày>.md`** — chưa có daily log; hiện dùng `CHANGELOG.md` + `MEMORY.md` thay thế.
+- [ ] **Trang Liên hệ riêng** — hotline + showroom hiện nằm trong `index.html` + `he-thong-cua-hang.html`.
+
+### 4.4. Đã xong — KHÔNG làm lại
+
+**11/11 tính năng dreamland (PR #54–#58):**
+
+- [x] Open Graph + Twitter Card (10 tag mọi trang, `og-everon.png` 1200×630).
+- [x] JSON-LD: `Organization`, `LocalBusiness`, `OpeningHoursSpecification`, `WebSite`, `SearchAction`, `Product`, `Offer`, `Brand`, `BreadcrumbList`.
+- [x] Meta động khi SPA chuyển trang.
+- [x] `relatedProducts` (4 SP, bù theo `group`).
+- [x] Disabled variant UX (sửa lại ở PR #59 — size picker lọc theo `set_type`).
+- [x] Trang tổng danh mục `/danh-muc.html` + `childCategories` + `build --check` (PR #57).
+- [x] `loadShell` (policy chỉ tải site+categories).
+- [x] `setNavActive`.
+- [x] `childCategories` / `subtreeIds`.
+- [x] `prerender --check`.
+- [x] `CATEGORY_CARDS = 48` (`/bo-chan-ga/` 48 card / 55 KB).
+
+**Khác:**
+
+- [x] Sync path `data/` → `src/data/` — 16 chỗ (PR #52), sửa tiếp lỗi `src/src/data` (PR #53), gate 12 check chặn tái diễn.
+- [x] Pipeline sync mismatch — chọn `src` deterministic; `images.mjs` không ghi đè ảnh dùng chung.
+- [x] 437/437 SP có ảnh local; `absAsset()` đường dẫn tuyệt đối.
+- [x] Content hash cho mọi JS (PR #48).
+- [x] 6 tính năng dreamland đợt đầu: SPA router, catalog split, keep-products, zero-price, sitemap priority, CI check (PR #46).
+- [x] Fix CNAME mất domain (PR #45).
+- [x] Fix SPA render sai số SP (PR #47).
+- [x] Gộp tài liệu kỹ thuật vào `README.md`, bỏ `TECHNICAL.md` (PR #51).
+- [x] Dọn 32 branch remote (PR #58) — còn `main` + `sync/catalog`.
+- [x] Giải thích 3 con số dữ liệu 743/650/437 — không phải lỗi (PR #58, README §9.3).
+- [x] Sửa dải trắng cắt khối navy giữa header và hero (PR #60).
+
+---
+
+### 4.5. Quy ước cho session làm tiếp
+
+1. **Đọc trước:** `README.md` (kỹ thuật, nguồn duy nhất) → mục này → `AGENTS.md` (quy tắc).
+2. **Mỗi task = 1 branch = 1 PR.** Base từ `main`.
+3. **Bắt buộc** `node scripts/check.mjs` → **0 FAIL** trước commit.
+4. **Đo trước khi sửa:** mọi số liệu trong mục này đã kèm bằng chứng; nếu đo lại thấy khác, **tin số đo mới** và cập nhật lại đây.
+5. **Cập nhật khi xong:** tick `[x]` + ghi PR number vào đúng mục, và thêm entry `CHANGELOG.md`.
+6. **KHÔNG tạo file tài liệu kỹ thuật riêng** — đã bỏ `TECHNICAL.md` vì trùng lặp.
