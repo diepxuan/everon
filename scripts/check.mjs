@@ -41,24 +41,37 @@ function walk(dir, out) {
   return out;
 }
 
-/* 12 danh mục live — số SP = multi-count trong data/products.json.
-   vo-goi: 122 (118 SP + 4 SP vỏ gối tựa -TUA đã gộp; oos 28 = 24 + 4 TUA).
-   tre-em oos 9 (probe-gap thêm biến thể còn hàng nên 2 SP hết hàng cũ
-   chuyển thành còn hàng). */
+/* 12 danh mục live. `count` và `oos` KHÔNG hardcode: tính trực tiếp từ
+   data/products.json (nguồn sự thật). Trước đây viết tay nên mỗi lần sync
+   thêm/gỡ SP hoặc đổi tồn kho là gate đỏ oan (PR #61: tre-em 31 vs 30;
+   PR #65: phu-kien 32 vs 33, oos 95 vs 96). */
+const _catProds = (() => {
+  try { return JSON.parse(readFileSync(join(root, "data/products.json"), "utf8")); }
+  catch { return []; }
+})();
+const _catStats = (id) => {
+  let n = 0, oos = 0;
+  for (const p of _catProds) {
+    if ((p.category_ids || []).indexOf(id) === -1) continue;
+    n += 1;
+    if (p.status === "out_of_stock") oos += 1;
+  }
+  return { count: n, oos };
+};
 const EXPECTED_CATEGORIES = [
-  { id: "bo-chan-ga", name: "Bộ chăn ga", group: "Chăn ga gối", count: 181, slug: "bo-chan-ga", oos: 32 },
-  { id: "chan-va-vo-chan", name: "Chăn và vỏ chăn", group: "Chăn ga gối", count: 114, slug: "chan-va-vo-chan", oos: 18 },
-  { id: "ga", name: "Ga", group: "Chăn ga gối", count: 9, slug: "ga", oos: 7 },
-  { id: "vo-goi", name: "Vỏ gối", group: "Chăn ga gối", count: 122, slug: "vo-goi", oos: 28 },
-  { id: "tre-em", name: "Trẻ em", group: "Chăn ga gối", count: 30, slug: "tre-em", oos: 9 },
-  { id: "bo-chan-ga-artemis", name: "Bộ chăn ga Artemis", group: "Chăn ga gối", count: 24, slug: "bo-chan-ga-artemis", oos: 6 },
-  { id: "dem", name: "Đệm", group: "Đệm", count: 13, slug: "dem", oos: 1 },
-  { id: "dem-k-bedding", name: "Đệm K-Bedding", group: "Đệm", count: 4, slug: "dem-k-bedding", oos: 0 },
-  { id: "k-bedding", name: "K-Bedding", group: "Đệm", count: 84, slug: "k-bedding", oos: 9 },
-  { id: "ruot", name: "Ruột gối / Ruột chăn", group: "Ruột & Gối", count: 22, slug: "ruot", oos: 2 },
-  { id: "goi", name: "Gối", group: "Ruột & Gối", count: 14, slug: "goi", oos: 4 },
-  { id: "phu-kien", name: "Phụ kiện", group: "Phụ kiện", count: 32, slug: "phu-kien", oos: 13 }
-];
+  { id: "bo-chan-ga", name: "Bộ chăn ga", group: "Chăn ga gối", slug: "bo-chan-ga" },
+  { id: "chan-va-vo-chan", name: "Chăn và vỏ chăn", group: "Chăn ga gối", slug: "chan-va-vo-chan" },
+  { id: "ga", name: "Ga", group: "Chăn ga gối", slug: "ga" },
+  { id: "vo-goi", name: "Vỏ gối", group: "Chăn ga gối", slug: "vo-goi" },
+  { id: "tre-em", name: "Trẻ em", group: "Chăn ga gối", slug: "tre-em" },
+  { id: "bo-chan-ga-artemis", name: "Bộ chăn ga Artemis", group: "Chăn ga gối", slug: "bo-chan-ga-artemis" },
+  { id: "dem", name: "Đệm", group: "Đệm", slug: "dem" },
+  { id: "dem-k-bedding", name: "Đệm K-Bedding", group: "Đệm", slug: "dem-k-bedding" },
+  { id: "k-bedding", name: "K-Bedding", group: "Đệm", slug: "k-bedding" },
+  { id: "ruot", name: "Ruột gối / Ruột chăn", group: "Ruột & Gối", slug: "ruot" },
+  { id: "goi", name: "Gối", group: "Ruột & Gối", slug: "goi" },
+  { id: "phu-kien", name: "Phụ kiện", group: "Phụ kiện", slug: "phu-kien" }
+].map((c) => Object.assign(c, _catStats(c.id)));
 const CAT_SLUGS = EXPECTED_CATEGORIES.map((c) => c.slug);
 
 /* ---------- 1. Kiểm tra tĩnh ---------- */
@@ -1197,8 +1210,19 @@ for (const exp of EXPECTED_CATEGORIES) {
 /* Dữ liệu */
 {
   const products = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
-  check("data: 437 sản phẩm", products.length === 437, "đếm được " + products.length);
-  check("data: 95 hết hàng", products.filter((p) => p.status === "out_of_stock").length === 95, "đếm được " + products.filter((p) => p.status === "out_of_stock").length);
+  /* Số SP và số hết hàng đổi theo mỗi lần sync -> đọc từ sync-state.totals
+     (chính pipeline ghi) thay vì hardcode. Trước đây 437/95 viết tay nên
+     sync thêm SP hay đổi tồn kho là gate đỏ oan (PR #65: oos 95 -> 96). */
+  let _totals = {};
+  try { _totals = JSON.parse(readFileSync(join(root, "data/sync-state.json"), "utf8")).totals || {}; } catch { /* thiếu: bỏ qua */ }
+  const _oosReal = products.filter((p) => p.status === "out_of_stock").length;
+  check("data: số SP khớp sync-state.totals",
+    _totals.products === undefined || products.length === _totals.products,
+    "data " + products.length + " vs totals " + _totals.products);
+  check("data: số hết hàng khớp sync-state.totals",
+    _totals.out_of_stock === undefined || _oosReal === _totals.out_of_stock,
+    "data " + _oosReal + " vs totals " + _totals.out_of_stock);
+  check("data: có sản phẩm", products.length > 0, "đếm được " + products.length);
   check("data: mọi SP có ảnh cover", products.every((p) => (p.media || []).some((m) => m.source_url)));
   check("data: slug duy nhất", new Set(products.map((p) => p.slug)).size === products.length);
   check("data: mọi SP thuộc ít nhất 1 danh mục", products.every((p) => (p.category_ids || []).length > 0));

@@ -41,7 +41,8 @@ const site = readJSON("data/site.json");
    31, thật 30 — PR #61). Nên TÍNH LẠI từ products.json ngay khi build:
    products.json là nguồn sự thật. File categories.json chỉ giữ metadata
    (id, name, group, slug, source_url). */
-const categoriesRaw = readJSON("data/categories.json").categories;
+const categoriesFileRaw = readJSON("data/categories.json");
+const categoriesRaw = categoriesFileRaw.categories;
 const _productsAll = readJSON("data/products.json");
 const _countByCat = new Map();
 for (const _p of _productsAll) {
@@ -309,6 +310,12 @@ if (existsSync(preserveTmp)) {
   rmSync(preserveTmp, { recursive: true, force: true });
 }
 cpSync(join(SRC, "data"), join(DIST, "data"), { recursive: true });
+
+/* Ghi đè categories.json bằng bản ĐÃ TÍNH LẠI số SP (biến `categories` ở đầu
+   file). Nếu chỉ cpSync thì docs/data/categories.json giữ số cũ trong
+   src/data/categories.json -> danh mục hiển thị sai số (phu-kien ghi 32 thật
+   33 — PR #65). src/data/categories.json vẫn giữ số viết tay làm metadata. */
+write("data/categories.json", JSON.stringify({ ...categoriesFileRaw, categories }, null, 2) + "\n");
 
 /* ---------- payload tách nhẹ (học từ dreamland) ----------
    products.json đầy đủ 5.7 MB, trong khi trang chủ/danh mục chỉ cần thông
