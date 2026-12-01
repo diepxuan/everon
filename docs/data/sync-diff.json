@@ -1,0 +1,284 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 437,
+  "new_count": 437,
+  "added_count": 0,
+  "added": [],
+  "removed_count": 0,
+  "removed": [],
+  "price_changes": [
+    {
+      "sku": "KMS401",
+      "name": "Bộ ga chun Microfiber KMS401_K-Bedding",
+      "old_price": 739000,
+      "new_price": 600000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS402",
+      "name": "Bộ ga chun Microfiber KMS402_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS403",
+      "name": "Bộ ga chun Microfiber KMS403_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS404",
+      "name": "Bộ ga chun Microfiber KMS404_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS405",
+      "name": "Bộ ga chun Microfiber KMS405_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS406",
+      "name": "Bộ ga chun Microfiber KMS406_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS407",
+      "name": "Bộ ga chun Microfiber KMS407_K-Bedding",
+      "old_price": 600000,
+      "new_price": 739000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMP401",
+      "name": "Bộ trải tiện ích K-Bedding",
+      "old_price": 650000,
+      "new_price": 950000,
+      "old_discount": 0,
+      "new_discount": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "KMP401",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "KMP407",
+      "name": "Bộ ga chun Microfiber KMP407_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "18717",
+      "name": "Bộ ga chun Microfiber KMP407_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP501",
+      "name": "Bộ ga chun chần Microfiber KMP501_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP502",
+      "name": "Bộ ga chun chần Microfiber KMP502_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP503",
+      "name": "Bộ ga chun chần Microfiber KMP503_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP504",
+      "name": "Bộ ga chun chần Microfiber KMP504_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP505",
+      "name": "Bộ ga chun chần Microfiber KMP505_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMP506",
+      "name": "Bộ ga chun chần Microfiber KMP506_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "KMS401",
+      "name": "Bộ ga chun Microfiber KMS401_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 8
+    },
+    {
+      "sku": "KMS402",
+      "name": "Bộ ga chun Microfiber KMS402_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 10
+    },
+    {
+      "sku": "KMS403",
+      "name": "Bộ ga chun Microfiber KMS403_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 10
+    },
+    {
+      "sku": "KMS404",
+      "name": "Bộ ga chun Microfiber KMS404_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 10
+    },
+    {
+      "sku": "KMS405",
+      "name": "Bộ ga chun Microfiber KMS405_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 10
+    },
+    {
+      "sku": "KMS406",
+      "name": "Bộ ga chun Microfiber KMS406_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 10
+    },
+    {
+      "sku": "KMS407",
+      "name": "Bộ ga chun Microfiber KMS407_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 9
+    },
+    {
+      "sku": "KMS408",
+      "name": "Bộ ga chun Microfiber KMS408_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 8
+    },
+    {
+      "sku": "KMTS102",
+      "name": "Bộ ga chun chần MicroTencel K-Bedding KMTS102_K-Bedding",
+      "old_variants": 3,
+      "new_variants": 4
+    },
+    {
+      "sku": "KMP401",
+      "name": "Bộ trải tiện ích K-Bedding",
+      "old_variants": 6,
+      "new_variants": 4
+    },
+    {
+      "sku": "KBTNTE80140KITTEN",
+      "name": "Bộ túi ngủ trẻ em K-Bedding",
+      "old_variants": 3,
+      "new_variants": 4
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "KMS401",
+      "name": "Bộ ga chun Microfiber KMS401_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 739000,
+      "new_price": 600000
+    },
+    {
+      "sku": "KMS402",
+      "name": "Bộ ga chun Microfiber KMS402_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMS403",
+      "name": "Bộ ga chun Microfiber KMS403_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMS404",
+      "name": "Bộ ga chun Microfiber KMS404_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMS405",
+      "name": "Bộ ga chun Microfiber KMS405_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMS405",
+      "name": "Bộ ga chun Microfiber KMS405_K-Bedding",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 170000,
+      "new_price": 209000
+    },
+    {
+      "sku": "KMS406",
+      "name": "Bộ ga chun Microfiber KMS406_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMS407",
+      "name": "Bộ ga chun Microfiber KMS407_K-Bedding",
+      "set_type": "Bộ ga chun",
+      "size": "120x200",
+      "old_price": 600000,
+      "new_price": 739000
+    },
+    {
+      "sku": "KMTP454",
+      "name": "Bộ ga chun MicroTencel K-Bedding KMTP454",
+      "set_type": "Bộ ga chun",
+      "size": "140x200",
+      "old_price": 1639000,
+      "new_price": 1350000
+    }
+  ],
+  "media_changes": [
+    {
+      "sku": "KMP401",
+      "added_images": [
+        "https://everon.com/upload/k-bedding/bo-trai/kmp407-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/k-bedding/kmp/1-min-540x600.png"
+      ]
+    }
+  ]
+}

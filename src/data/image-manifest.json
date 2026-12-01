@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T18:07:03.226Z",
+  "generated_at": "2026-12-01T08:25:05.892Z",
   "summary": {
     "total": 1925,
-    "downloaded": 0,
-    "skipped": 1925,
-    "converted": 0,
+    "downloaded": 1,
+    "skipped": 1924,
+    "converted": 1,
     "fallback_original": 0,
     "failed": 0,
-    "pruned": 0,
-    "bytes_total": 0,
-    "duration_ms": 66,
+    "pruned": 1,
+    "bytes_total": 18800,
+    "duration_ms": 1712,
     "failures": [],
     "warnings": []
   },
@@ -14238,17 +14238,6 @@
       "sku": "KMS408",
       "updated_at": "2026-11-29T16:11:05.805Z"
     },
-    "https://everon.com/upload/k-bedding/kmp/1-min-540x600.png": {
-      "local_path": "assets/img/products/kmp401/cover.webp",
-      "sha256": "b7bb86a611baf4f42d703b316e8e0fb9f00f3e629802ad6e9dd66df575afc270",
-      "bytes": 29436,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "KMP401",
-      "updated_at": "2026-11-29T16:11:05.829Z"
-    },
     "https://everon.com/upload/k-bedding/kmp/17-min-540x600.png": {
       "local_path": "assets/img/products/kmp402/cover.webp",
       "sha256": "84f2f95a1193780c0d74796fa3182b963a819ae83976eeca27a66797a8c6454d",
@@ -20991,6 +20980,17 @@
       "role": "cover",
       "sku": "EBINHGIUNHIET500GREEN",
       "updated_at": "2026-11-29T16:11:57.779Z"
+    },
+    "https://everon.com/upload/k-bedding/bo-trai/kmp407-540x600.jpg": {
+      "local_path": "assets/img/products/kmp401/cover.webp",
+      "sha256": "81f8bc20ec9cecc5182920168f87da9e25bf523b1ba6fc164ff2b88c6ea4493b",
+      "bytes": 18800,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "KMP401",
+      "updated_at": "2026-12-01T08:25:05.890Z"
     }
   }
 }

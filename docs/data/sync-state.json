@@ -1,7 +1,12 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-11-29T16:10:10.222Z",
+  "last_run_at": "2026-12-01T08:25:04.071Z",
   "categories": [
+    {
+      "id": "k-bedding",
+      "name": "K-Bedding",
+      "product_count_on_source": 120
+    },
     {
       "id": "dem",
       "name": "Đệm",
@@ -11,11 +16,6 @@
       "id": "dem-k-bedding",
       "name": "Đệm K-Bedding",
       "product_count_on_source": 4
-    },
-    {
-      "id": "k-bedding",
-      "name": "K-Bedding",
-      "product_count_on_source": 120
     },
     {
       "id": "tre-em",
@@ -64,16 +64,16 @@
     }
   ],
   "category": {
-    "id": "dem",
-    "name": "Đệm",
-    "product_count_on_source": 13
+    "id": "k-bedding",
+    "name": "K-Bedding",
+    "product_count_on_source": 120
   },
   "source": {
     "site": "everon.com",
     "category_urls": [
+      "k-bedding",
       "dem",
       "dem-k-bedding",
-      "k-bedding",
       "tre-em",
       "bo-chan-ga-artemis",
       "bo-chan-ga",
@@ -88,8 +88,8 @@
   },
   "totals": {
     "products": 437,
-    "variants": 4127,
-    "out_of_stock": 95
+    "variants": 4213,
+    "out_of_stock": 96
   },
   "url_lastmod": {
     "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn": "2026-11-01T05:06:20+07:00",
