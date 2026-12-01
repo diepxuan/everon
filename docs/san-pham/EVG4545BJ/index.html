@@ -109,6 +109,10 @@
     </table>
       </div>
     </div>
+    <!-- Sản phẩm liên quan nằm NGOÀI .detail (grid 2 cột 7fr/5fr). Nếu để
+         trong grid, section thành item thứ 3 -> chỉ rộng nửa trang và bị
+         .gallery (position:sticky) đè lên khi cuộn. app.js render vào đây. -->
+    <div id="related-mount"></div>
     <div class="empty" id="not-found" style="display:none">
       <p><b>Không tìm thấy sản phẩm <span data-missing-sku></span>.</b></p>
       <p>Mã sản phẩm có thể đã thay đổi. Quay lại danh mục để chọn mẫu khác, hoặc nhắn Zalo để nhân viên kiểm tra giúp.</p>
@@ -163,8 +167,8 @@
   </div>
 </footer>
 <script src="/assets/js/router.js?v=6c4497c332"></script>
-<script src="/assets/js/views.js?v=2b4161e3cf"></script>
-<script src="/assets/js/app.js?v=4010ffcfd9"></script>
+<script src="/assets/js/views.js?v=66113692da"></script>
+<script src="/assets/js/app.js?v=a07d90516d"></script>
 <script src="/assets/js/spa.js?v=5aba18855e"></script>
 </body>
 </html>

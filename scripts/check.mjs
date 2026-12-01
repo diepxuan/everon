@@ -632,6 +632,25 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
   check("hub: dropdown menu trỏ tới danh-muc.html", appJs.includes('danh-muc.html'));
   check("UX: childCategories lấy cùng group",
     appJs.includes("function childCategories") && appJs.includes("c.group === me.group"));
+  /* Sản phẩm liên quan KHÔNG được nằm trong .detail. Lỗi 2026-12-01:
+     relatedHTML nối vào box.innerHTML của #product-detail (grid 2 cột) ->
+     section thành grid item thứ 3, chỉ rộng nửa trang, và .gallery
+     (position:sticky) đè lên card khi cuộn (overlap đo được 586px). */
+  check("UX: related mount NGOÀI .detail (id=related-mount)",
+    appJs.includes('getElementById("related-mount")') &&
+    !/box\.innerHTML\s*=\s*[^;]*relatedHTML\(/.test(appJs));
+  check("UX: HTML tĩnh có #related-mount sau .detail", (() => {
+    const f = join(preRoot, "san-pham/ASHM22103/index.html");
+    if (!existsSync(f)) return false;
+    const h = readFileSync(f, "utf8");
+    const iDetail = h.indexOf('id="product-detail"');
+    const iMount = h.indexOf('id="related-mount"');
+    return iDetail !== -1 && iMount > iDetail;
+  })());
+  check("UX: views.js cũng có #related-mount (route động)",
+    readFileSync(join(repoRoot, "src/assets/js/views.js"), "utf8").includes('id="related-mount"'));
+  check("CSS: .related tách khỏi grid (có border-top + margin-top)",
+    cssSrc.includes(".related { border-top") && cssSrc.includes("#related-mount:empty"));
   check("build: có --check mode phát hiện docs/ lệch",
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
