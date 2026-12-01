@@ -681,6 +681,36 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
+/* Không được có href="tel:" rỗng — app.js điền sau nhưng bot/khách chưa tải
+   JS thấy link hỏng (đo live 2026-12-01: 2 href="tel:" rỗng ở MỌI trang + 8
+   trang chính sách). Hotline phải nằm NGAY trong HTML tĩnh. */
+for (const rel of ["index.html", "goi/index.html", "san-pham/EPM25028/index.html",
+                   "chinh-sach-doi-tra.html", "404.html"]) {
+  const f = join(preRoot, rel);
+  if (!existsSync(f)) continue;
+  check("HTML: không có href=\"tel:\" rỗng: " + rel,
+    !readFileSync(f, "utf8").includes('href="tel:"'));
+}
+/* Mọi ảnh phải có alt MÔ TẢ (không rỗng). Lỗi 2026-12-01: galleryInner
+   truyền "" làm alt -> 13 thumbnail/trang chi tiết không có alt, mất
+   accessibility + tín hiệu SEO ảnh. */
+{
+  const _badAlt = [];
+  for (const p of (() => { try { return JSON.parse(readFileSync(join(root, "data/products.json"), "utf8")); } catch { return []; } })()) {
+    const f = join(preRoot, "san-pham", p.sku, "index.html");
+    if (!existsSync(f)) continue;
+    const h = readFileSync(f, "utf8");
+    const imgs = [...h.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    for (const im of imgs) {
+      const a = im.match(/alt="([^"]*)"/);
+      if (!a || a[1].trim() === "") { _badAlt.push(p.sku); break; }
+    }
+  }
+  check("UX: mọi ảnh trong trang chi tiết có alt không rỗng",
+    _badAlt.length === 0, _badAlt.slice(0, 3).join(", "));
+}
+check("UX: galleryInner không truyền alt rỗng cho thumbnail",
+  !/imgHTML\(x, "", /.test(appJs));
 check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   existsSync(join(preRoot, "CNAME")) && readFileSync(join(preRoot, "CNAME"), "utf8").trim() === "everon.site");
 /* san-pham.html: canonical phải trỏ CHÍNH NÓ. Trước đây trỏ /san-pham/

@@ -895,7 +895,10 @@
             media.map(function (x, i) {
               return (
                 '<button type="button" data-gal-idx="' + i + '" class="' + (i === galIndex ? "active" : "") + '" aria-label="Ảnh ' + (i + 1) + '">' +
-                imgHTML(x, "", ' loading="lazy"') + "</button>"
+                /* Alt phải MÔ TẢ được ảnh: trước đây truyền "" -> 13 ảnh
+                   thumbnail không có alt (đo live 2026-12-01), vừa mất điểm
+                   accessibility vừa mất tín hiệu SEO ảnh. */
+                imgHTML(x, p.name + " — " + p.sku + " — ảnh " + (i + 1), ' loading="lazy"') + "</button>"
               );
             }).join("") +
             "</div>"

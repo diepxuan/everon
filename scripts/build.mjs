@@ -36,6 +36,13 @@ const readJSON = (p) => JSON.parse(read(p));
 
 const products = readJSON("data/products.json");
 const site = readJSON("data/site.json");
+/* Hotline cho link "Gọi showroom" — điền ngay trong HTML tĩnh (xem layout.mjs).
+   Lấy từ zalo[1] (0363089565) vì đó là số hotline/showroom. */
+const HOTLINE = (() => {
+  const z = Array.isArray(site.zalo) ? site.zalo : [];
+  const hit = z.find((x) => /hotline|showroom|cửa hàng/i.test(x.label || "")) || z[1] || z[0];
+  return hit && hit.phone ? String(hit.phone).replace(/\D/g, "") : "0363089565";
+})();
 /* categories.json là file viết tay (không script nào sinh). Số SP mỗi danh
    mục dễ lệch khi sync gỡ/thêm SP mà quên sửa file (đã xảy ra: tre-em ghi
    31, thật 30 — PR #61). Nên TÍNH LẠI từ products.json ngay khi build:
@@ -432,6 +439,7 @@ ${blocks}
     bodyPage: "categories",
     content,
     root: "/",
+    hotline: HOTLINE,
   }));
 }
 
@@ -451,6 +459,7 @@ for (const [file] of POLICY_LINKS) {
     bodyPage: mod.meta.bodyPage || "policy",
     content: mod.content,
     root: "/",
+    hotline: HOTLINE,
   }));
 }
 
@@ -521,6 +530,7 @@ for (const p of products) {
     bodyPage: "detail",
     content: detailContent(p),
     root: "/",
+    hotline: HOTLINE,
     ogType: "product",
     jsonLd: [layout.organizationJsonLd(), layout.localBusinessJsonLd(), productLd, breadcrumbLd],
     extraHead: `<script>window.__SKU__ = ${JSON.stringify(p.sku)};</script>\n`,

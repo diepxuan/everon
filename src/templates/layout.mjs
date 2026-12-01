@@ -125,8 +125,12 @@ ${extraHead}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 }
 
 /* ---------- header ---------- */
-export function header({ root = "/" }) {
+export function header({ root = "/", hotline = "" }) {
   const r = root;
+  /* Hotline điền NGAY trong HTML tĩnh, không đợi JS. Trước đây để
+     href="tel:" rỗng rồi app.js điền sau -> bot/khách chưa tải JS thấy
+     link hỏng (đo trên live: 2 href="tel:" rỗng ở mọi trang). */
+  const telHref = hotline ? "tel:" + hotline : "tel:0363089565";
   return `<header class="site-header">
   <div class="wrap">
     <a class="brand" href="${r}"><span class="brand-lockup"><img class="brand-logo" src="${r}assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="34" height="35"><span class="brand-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span></span><span>Chăn ga gối đệm chính hãng · Quảng Bình – Quảng Trị</span></a>
@@ -149,9 +153,9 @@ export function header({ root = "/" }) {
           <a href="${r}bo-chan-ga/?collection=bst-cutie-2027">Cutie 2027</a>
         </div>
       </div>
-      <a class="drawer-call" data-hotline data-keep-label href="tel:">Gọi showroom</a>
+      <a class="drawer-call" data-hotline data-keep-label href="${telHref}">Gọi showroom</a>
     </nav>
-    <a class="header-call" data-hotline href="tel:">Gọi showroom</a>
+    <a class="header-call" data-hotline href="${telHref}">Gọi showroom</a>
   </div>
 </header>
 <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>`;
@@ -229,7 +233,7 @@ export function assetVersion(relPath) {
 }
 
 /* ---------- ghép trang hoàn chỉnh ---------- */
-export function page({ title, description, canonical, bodyPage, bodyAttrs = "", content, root = "/", extraHead = "", scripts = SCRIPTS, ogType = "website", jsonLd = null }) {
+export function page({ title, description, canonical, bodyPage, bodyAttrs = "", content, root = "/", extraHead = "", scripts = SCRIPTS, ogType = "website", jsonLd = null, hotline = "" }) {
   const r = root;
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -237,7 +241,7 @@ export function page({ title, description, canonical, bodyPage, bodyAttrs = "", 
 ${head({ title, description, canonical, extraHead, root: r, ogType, jsonLd })}
 </head>
 <body data-page="${bodyPage}"${bodyAttrs}>
-${header({ root: r })}
+${header({ root: r, hotline })}
 <main id="app">
 ${content}
 </main>
