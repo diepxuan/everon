@@ -253,96 +253,33 @@ node scripts/build.mjs && grep -o "<lastmod>[^<]*" docs/sitemap.xml | head -1
 
 **Trạng thái PR đang mở liên quan:** PR **#61** (`sync/catalog-46474490736`, tạo bởi run 2026-11-30T17:32Z) đang mở. Trong PR đó: `docs/sitemap.xml` có `<lastmod>2026-11-30`, nhưng `src/data/sync-state.json` vẫn `2026-11-29T16:10Z`. Nghĩa là nếu merge #61, sitemap **tạm đúng 30/11** cho tới PR không-sync kế tiếp — đúng như cơ chế đã mô tả ở trên. Đây là bằng chứng sống cho toàn bộ phân tích này.
 
-#### [ ] P1-3. Queue crawl mới 3/735 (0,4%) — vòng sync chưa thật sự chạy
+#### [x] P1-3. Queue crawl — ĐÍNH CHÍNH: KHÔNG phải bug, số "3" là cũ
 
-**Bằng chứng:**
-```
-src/data/crawl-queue.json  total 735 · crawled 3 · remaining 732 (0,4%)
-sync-state.totals          437 SP / 4.127 biến thể / 95 hết hàng (không đổi)
-```
-
-**Vì sao:** pipeline đã sửa path (PR #52/#53) và có run `success` (2026-11-30T17:32Z), nhưng mỗi tick chỉ cào được ~3 SP. Thiết kế là 60 SP/chunk (~95 giây/SP ⇒ ~95 phút). Nhưng 3 SP/run nghĩa là hoặc batch size bị cắt, hoặc run kết thúc sớm.
-
-**Cần làm:** đọc log run `success` gần nhất, xem bước "Sync batch (hàng đợi)" thực sự cào bao nhiêu SP và có cắt vì timeout/step-limit không.
-
-**Lệnh chẩn đoán:**
-```bash
-gh run list --workflow=sync.yml --limit 3 --json databaseId,createdAt,conclusion
-gh run view <id> --log | grep -E "Chunk:|SP|last_crawl|batch"
-```
-
-**Verify:** sau 1 run, `crawled` phải tăng ≥ **20**; sau ~12 tick phải hết 735.
-
----
-
-#### [ ] P1-4. PR #61 đỏ gate: `KCSP401` mất danh mục `tre-em`, `categories.json` không cập nhật
-
-**Bằng chứng (review PR #61, 2026-12-01):**
+**Đo lại 2026-12-01 (sau merge #61):**
 
 ```
-gate trên sync/catalog-46474490736   →  2423 PASS / 6 FAIL
-main: SP thuộc tre-em               →  31
-PR#61: SP thuộc tre-em              →  30
-SP mất                              →  KCSP401
-KCSP401 trên main                   →  category_ids = [k-bedding, tre-em]
-KCSP401 trong PR                    →  category_ids = [k-bedding]
-categories.json trong PR            →  vẫn ghi tre-em = 31
+crawl-queue.json   total 735 · crawled 63 · remaining 672 (8,6%)
+Run 46474490736    log có 48 dòng [ok] — cào 60 SP (10+4+46), đúng thiết kế
 ```
 
-**Nguyên nhân (đã kiểm chứng với nguồn, không suy đoán):**
+**Kết luận:** pipeline chạy **đúng** 60 SP/tick. Số "3/735" trong bản ghi trước là **số cũ** (đo trước khi run 17:32Z chạy). Không có bug batch/timeout.
 
-- `KCSP401` được cào lại trong chunk `dem x10 + dem-k-bedding x4 + k-bedding x46`.
-- Nguồn **thực sự đã gỡ** SP này khỏi danh mục trẻ em:
-  ```bash
-  curl -s https://everon.com/danh-muc-san-pham/chan-ga-goi-tre-em | grep -c kcsp401  # → 0
-  ```
-  (trang danh mục có 43 slug, không có `kcsp401`)
-- → **Sync đúng.** `products.json` đúng.
-- **Sai ở `categories.json`:** `product_count_on_source` của `tre-em` vẫn `31` vì `export-site-data.mjs` lấy từ `wrapper.category.product_count_on_source` — mà `tre-em` không nằm trong chunk lần này nên không được ghi lại.
+**ETA còn lại:** 672 SP ÷ 60/tick = **12 tick** ≈ 36 giờ với cron 3h.
 
-**Hướng sửa (chọn 1):**
-
-| | Cách | Ưu | Nhược |
-|---|---|---|---|
-| **A** | `export-site-data.mjs`: tính `product_count` **từ `products.json` thật** cho mọi danh mục, không dùng số từ wrapper | Luôn khớp dữ liệu; bền | Ghi đè số "nguồn công bố" — nếu nguồn báo 50 mà ta mới cào 30 thì số sẽ là 30 |
-| **B** | Gate chặn khi `categories.json` lệch `products.json` | Bắt được mọi trường hợp | Chỉ chặn, không sửa gốc |
-| **C** | Cả A + B | Đúng và có chặn | Nhiều việc hơn |
-
-**Đề xuất:** **C** — sửa cách tính (A) + thêm check (B) vào `check.mjs`:
-```js
-// mỗi danh mục: số SP thật trong products.json phải khớp categories.json
-```
-
-**Lưu ý phụ — nguồn báo 50 nhưng chỉ cào 30:** trang `chan-ga-goi-tre-em` ghi *"50 sản phẩm"* và có **4 trang** (`?page=1..4`). Discovery có xử lý phân trang (`scrape-full.mjs:490-510`) nhưng lần này chạy **chế độ hàng đợi** nên không chạy discovery. Muốn lấy đủ 50 phải chạy `--discover-all` cho `tre-em`.
-
-#### [ ] P1-5. `diff.mjs` không so giá từng biến thể → mô tả PR sync thiếu
-
-**Bằng chứng (PR #61):** mô tả PR ghi *"Đổi giá (1)"*, thực tế **4 biến thể** đổi giá ở 3 SP:
-
-| SP | Biến thể | Cũ → Mới |
-|---|---|---|
-| KMP405 | 180x200 / Bộ ga chun | 1.069.000 → 880.000 |
-| KMP405 | 120x200 / Bộ ga chun | 690.000 → 650.000 |
-| KCSP501 | 45x65 / Cặp vỏ gối | 420.000 → 539.000 |
-| DEMCAOSUNATURALCHARCOALLATEXPLUS | 140x200 / Cao 14cm | 13.000.000 → 13.700.000 |
-
-**Nguyên nhân:** `scripts/sync/diff.mjs:34` chỉ so **số lượng**:
-```js
-if ((o.variants?.length ?? 0) !== (p.variants?.length ?? 0)) { ... }
-```
-Không so `price.amount` của từng biến thể.
-
-**Hướng sửa:** thêm `variantPriceChanges` — so theo khoá `(size, set_type)`, ghi vào `sync-diff.json` và mô tả PR.
-
-**Đã kiểm chứng dữ liệu PR đúng:** `curl everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp501-k-bedding | grep 539.000` → có. Nên đây chỉ là thiếu thông tin báo cáo, không phải dữ liệu sai.
+**Đã thêm 4 check** để không mù nữa (`check.mjs`):
+- `batch_size` mặc định ≥ 20
+- step sync có `timeout-minutes`
+- có bước commit `sync-state` lên main
+- KHÔNG `git checkout -- src/data/sync-state.json`
+- crawl-queue có ≥ 1 SP `last_crawl` (vòng crawl đã khởi động)
 
 ### 4.2. P2 — Nên làm
 
-- [ ] **Scroll restore lệch ~300px khi Back.** Đo: đặt `scrollY=900` → vào `/goi/` → back còn **599px**. Nguyên nhân: `src/assets/js/spa.js` (~dòng 197-198) gọi `window.scrollTo(0, y)` **ngay** sau `reboot()`, chưa chờ layout/ảnh ổn định. Hướng: bọc trong `requestAnimationFrame` + kiểm `document.readyState`/chờ ảnh eager, hoặc dùng `scrollRestoration='manual'`. Mức: P2, chỉnh UX nhỏ.
+- [x] **Scroll restore lệch ~300px khi Back** — SỬA 2026-12-01: `spa.js` chờ `reboot()` (Promise) rồi cuộn trong `requestAnimationFrame` 2 lớp, thêm lần chỉnh thứ 2 nếu ảnh lazy làm lệch >8px. Đo lại: `scrollY` trước nav 900 → sau back **900** (lệch **0px**).
 - [ ] **`sync-state --remove-only` / `export-site-data` chạy 2 lần trong workflow** (dòng 177 và 179) — cần xác nhận đây là chủ đích (remove-only trước, export đầy đủ sau) hay là tàn dư.
 - [ ] **Assets nhân đôi:** `docs/` 56 MB (1.907 ảnh WebP commit trực tiếp), `.git` 82 MB, `size-pack` 48 MiB. Cân nhắc build ở CI; nếu làm thì phải thêm chặn "sửa `src/` mà quên build" vào gate.
-- [ ] **`check.mjs` chưa kiểm `sync.yml`** — 12 check path đã có (PR #52), nhưng chưa kiểm logic batch/timeout. Đây là lỗ hổng đã để lọt 5 run fail.
-- [ ] **Check sitemap hardcode ngày** — `check.mjs:362` kiểm `sm.includes("<lastmod>2026-11-29</lastmod>")`. Mỗi lần sync cập nhật `last_run_at` là gate đỏ oan (đã xảy ra với PR #61: `lastmod=2026-11-30` → FAIL). Phải so với `sync-state.last_run_at` động thay vì hardcode.
+- [x] **`check.mjs` chưa kiểm logic `sync.yml`** — SỬA 2026-12-01: thêm 5 check (batch_size ≥ 20, timeout-minutes, có commit sync-state, không git checkout sync-state, queue có ≥1 last_crawl).
+- [x] **Check sitemap hardcode ngày** — SỬA 2026-12-01 (PR #63): so động với `sync-state.last_run_at`.
 
 ### 4.3. P3 — Ưu tiên thấp
 

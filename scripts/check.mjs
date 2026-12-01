@@ -524,6 +524,23 @@ if (existsSync(syncWfPath)) {
     wfCode.includes("--queue data/crawl-queue.json"));
   check("sync.yml: KHÔNG double src/src/", !wfCode.includes("src/src/data/"));
   check("sync.yml: KHÔNG truyền src/data vào --urls-file", !wfCode.includes('--urls-file "src/data'));
+  /* Logic vận hành: batch size + timeout. Thiếu 2 thứ này thì workflow chạy
+     nhưng cào được rất ít SP mỗi tick mà không ai biết (lỗ hổng P2-5). */
+  check("sync.yml: có batch_size mặc định (>= 20)", (() => {
+    const m = wfCode.match(/batch_size:[\s\S]{0,200}?default:\s*"?([0-9]+)"?/);
+    return !!m && Number(m[1]) >= 20;
+  })());
+  check("sync.yml: step sync có timeout-minutes (chặn treo vô hạn)", /timeout-minutes:\s*[0-9]+/.test(wfCode));
+  check("sync.yml: có bước commit sync-state lên main (để lastmod tiến)",
+    wfCode.includes("Commit sync-state") || wfCode.includes("sync-state.json?ref=main"));
+  check("sync.yml: KHÔNG khôi phục sync-state bằng git checkout (sẽ xoá last_run_at)",
+    !/git checkout -- src\/data\/sync-state/.test(wfCode));
+  /* Queue phải có tiến độ thật: chỉ báo nếu TẤT CẢ item đều 0 last_crawl
+     (nghĩa là vòng crawl chưa từng chạy) — không chặn khi đang chạy dở. */
+  check("sync: crawl-queue có ít nhất 1 SP đã cào (vòng crawl đã khởi động)", (() => {
+    const q = JSON.parse(readFileSync(join(root, "data/crawl-queue.json"), "utf8"));
+    return Array.isArray(q) && q.some((x) => x.last_crawl);
+  })());
 }
 /* ---------- SEO: Open Graph + JSON-LD ----------
    Trước 2026-11-30 site không có og:* nào -> share Zalo/Facebook không có
