@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2446 assertion** — 2446 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2424 assertion** — 2424 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -224,8 +224,9 @@ Trước 30/11 site **không có** `og:*` nào → share Zalo/Facebook không c�
 | `priority` trong sitemap | 1.0 chủ / 0.8 danh mục / 0.6 SP / 0.5–0.3 policy |
 | `changefreq` | daily / weekly / monthly |
 | `robots.txt` | allow + `Disallow: /404.html` |
-| 404 | `noindex, follow` |
-| URL sạch | `/san-pham/<sku>/`; URL cũ `?sku=` redirect client |
+| 404 | `noindex, follow` — **tĩnh trong HTML** (không chỉ thêm bằng JS) |
+| URL sạch | `/san-pham/<sku>/` — **`?sku=` đã bị loại bỏ hoàn toàn** (2026-12-01). `/san-pham.html` là trang redirect tĩnh (meta refresh + noindex + canonical) về `/danh-muc.html` |
+| Structured data | `Product` + `Offer` **chỉ xuất khi giá > 0**; có `price`, `validFrom`, `priceValidUntil`, `itemCondition`, `availability` |
 
 ### 4.8 Data pipeline (sync everon.com)
 
@@ -302,7 +303,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2446 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2424 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|

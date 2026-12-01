@@ -129,7 +129,7 @@
      Dùng ROOT tương đối của trang hiện tại ("../" ở trang danh mục,
      "/" ở shell 404.html) nên chạy đúng cả root domain và subpath.
      GitHub Pages trả 404.html cho path này, router render chi tiết.
-     Trang tĩnh cũ san-pham.html?sku= vẫn được router nhận làm legacy. */
+     URL cũ san-pham.html?sku= đã bị loại bỏ hoàn toàn (2026-12-01). */
   function productUrl(p) {
     return ROOT + "san-pham/" + encodeURIComponent(p.sku) + "/";
   }
@@ -825,10 +825,9 @@
   /* ---------- trang chi tiết ---------- */
   function initDetail(data) {
     var site = data.site;
-    var params = new URLSearchParams(window.location.search);
-    /* window.__SKU__ do shell SPA set từ route /san-pham/<sku>/;
-       trang tĩnh cũ vẫn dùng ?sku= như trước. */
-    var sku = (window.__SKU__ || params.get("sku") || "").trim();
+    /* SKU do HTML tĩnh (window.__SKU__) hoặc router SPA cung cấp. Không còn
+       đọc `?sku=` — URL dạng đó đã bị loại bỏ hoàn toàn 2026-12-01. */
+    var sku = (window.__SKU__ || "").trim();
     var box = document.getElementById("product-detail");
     var notFound = document.getElementById("not-found");
 
@@ -1293,25 +1292,8 @@
     return false;
   }
 
-  /* ---------- redirect URL cũ -> URL sạch (SPA Phase 2) ----------
-     Chỉ áp dụng cho trang chi tiết cũ san-pham.html?sku=X. Giữ lại
-     ?q= và ?collection= nếu có để không mất ngữ cảnh tìm kiếm.
-     Dùng location.replace để không thêm entry vào history. */
-  function maybeRedirectLegacy() {
-    if (window.__EVERON_SPA__ === true) return false;
-    var path = window.location.pathname || "";
-    if (!/(^|\/)san-pham\.html$/.test(path)) return false;
-    var params = new URLSearchParams(window.location.search);
-    var sku = (params.get("sku") || "").trim();
-    if (!sku) return false;
-    var base = path.replace(/san-pham\.html$/, "");
-    window.location.replace(base + "san-pham/" + encodeURIComponent(sku) + "/");
-    return true;
-  }
-
   /* ---------- khởi động ---------- */
   function init() {
-    if (maybeRedirectLegacy()) return;
     var page = document.body ? document.body.getAttribute("data-page") : null;
     initContactFab();
     var isSpa = page === "spa" || window.__EVERON_SPA__ === true;
