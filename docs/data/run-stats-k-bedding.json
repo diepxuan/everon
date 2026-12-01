@@ -1,0 +1,535 @@
+{
+  "crawled_at": "2026-11-30T18:07:02.813Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp401": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp402": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp403": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp404": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-kcsp501-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-knts401": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-knts402": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-knts404": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chan-bong-cool-flex-knts405": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-5-mon-k-bedding-mtp": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-cotton-k-bedding-kcp301": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-cotton-k-bedding-kcp302": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-cotton-k-bedding-kcp303": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-cotton-k-bedding-kcp304": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-chan-cotton-k-bedding-kcp306": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-everon-lite-k-bedding-kcp101": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-everon-lite-k-bedding-kcp101-copy-19120": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-everon-lite-k-bedding-kcp101-copy-19120-copy-19124": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-everon-lite-k-bedding-kcp101-copy-19120-copy-19124-copy-19128": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-everon-lite-k-bedding-kcp101-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp301": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp302": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp303": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp304": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp305": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp305-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp306": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp307": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-cotton-k-bedding-kcp308": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp301": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp302": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp303": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp304": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp305": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp306": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp307": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp401-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp401-k-bedding-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp402-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp402-k-bedding-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp404-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp404-k-bedding-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp405-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp405-k-bedding-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp406-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/bo-ga-chun-microfiber-kmp406-k-bedding-nv": "bo-chan-ga"
+    },
+    "category_count_on_source": 120
+  },
+  "total_urls": 46,
+  "changed_urls": 46,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 34,
+  "skipped": 0,
+  "out_of_stock": 2,
+  "missing_material": [],
+  "missing_colors": [
+    "KCSP401",
+    "KCSP402",
+    "KCSP403",
+    "KCSP404",
+    "KCSP501",
+    "KNTS401",
+    "KNTS402",
+    "KNTS404",
+    "KNTS405",
+    "MTP451",
+    "KCP301",
+    "KCP302",
+    "KCP303",
+    "KCP304",
+    "KCP306",
+    "KCP101",
+    "KCP305",
+    "KCP307",
+    "KCP308",
+    "KMP301",
+    "KMP302",
+    "KMP303",
+    "KMP304",
+    "KMP305",
+    "KMP306",
+    "KMP307",
+    "KMP401",
+    "KMP402",
+    "KMP404",
+    "KMP405",
+    "KMP406"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 29,
+    "partial": 5,
+    "default_only": 0
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "KCSP401",
+      "name": "Ga chần bông",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCSP402",
+      "name": "Ga chần bông",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCSP403",
+      "name": "Ga chần bông",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCSP404",
+      "name": "Ga chần bông",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCSP501",
+      "name": "Ga chần bông",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KNTS401",
+      "name": "Ga chần bông",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KNTS402",
+      "name": "Ga chần bông",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KNTS404",
+      "name": "Ga chần bông",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KNTS405",
+      "name": "Ga chần bông",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "MTP451",
+      "name": "Bộ ga chun chần 5 món Micro Tencel",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KCP301",
+      "name": "Bộ ga chun chần Cotton K-Bedding KCP301",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP302",
+      "name": "Bộ ga chun chần Cotton K-Bedding KCP302",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 18,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP303",
+      "name": "Bộ ga chun chần Cotton K-Bedding KCP303",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP304",
+      "name": "Bộ ga chun chần Cotton K-Bedding KCP304",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP306",
+      "name": "Bộ ga chun chần Cotton K-Bedding KCP306",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP101",
+      "name": "Bộ ga chun Cotton Everon Lite K-Bedding KCP101",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP104",
+      "name": "Chăn hè Cotton K-Bedding KCP104",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KCP107",
+      "name": "Chăn hè Cotton K-Bedding KCP107",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP108",
+      "name": "Chăn hè Cotton K-Bedding KCP108",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KCP305",
+      "name": "Bộ ga chun Cotton K-Bedding KCP305",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP307",
+      "name": "Bộ ga chun Cotton K-Bedding KCP307",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KCP308",
+      "name": "Bộ ga chun Cotton K-Bedding KCP308",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 17,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu",
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "KMP301",
+      "name": "Bộ ga chun Microfiber KMP301_K-Bedding",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KMP302",
+      "name": "Bộ ga chun Microfiber KMP302_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP303",
+      "name": "Bộ ga chun Microfiber KMP303_K-Bedding",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP304",
+      "name": "Bộ ga chun Microfiber KMP304_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP305",
+      "name": "Bộ ga chun Microfiber KMP305_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP306",
+      "name": "Bộ ga chun Microfiber KMP306_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP307",
+      "name": "Bộ ga chun Microfiber KMP307_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP401",
+      "name": "Bộ ga chun Microfiber KMP401_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP402",
+      "name": "Bộ ga chun Microfiber KMP402_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP404",
+      "name": "Bộ ga chun Microfiber KMP404_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP405",
+      "name": "Bộ ga chun Microfiber KMP405_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KMP406",
+      "name": "Bộ ga chun Microfiber KMP406_K-Bedding",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn: tim thay o size thu"
+      ]
+    }
+  ]
+}

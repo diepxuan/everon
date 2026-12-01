@@ -1,0 +1,94 @@
+{
+  "crawled_at": "2026-11-30T17:42:40.658Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/dem-bong-ep-essentials-kms-k-bedding": "bong-ep",
+      "https://everon.com/san-pham/dem-bong-ep-essentials-kms-k-bedding-nv": "bong-ep",
+      "https://everon.com/san-pham/dem-bong-ep-microtencel-mtp-k-bedding": "bong-ep",
+      "https://everon.com/san-pham/dem-bong-ep-microtencel-mtp-k-bedding-nv": "bong-ep"
+    },
+    "category_count_on_source": 4
+  },
+  "total_urls": 4,
+  "changed_urls": 4,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 4,
+  "skipped": 0,
+  "out_of_stock": 0,
+  "missing_material": [
+    "DEMBONGEPESSENTIALSKMSKBEDDING",
+    "DEMBONGEPESSENTIALSKMSKBEDDINGNV",
+    "DEMBONGEPMICROTENCELMTPKBEDDING",
+    "DEMBONGEPMICROTENCELMTPKBEDDINGNV"
+  ],
+  "missing_colors": [
+    "DEMBONGEPESSENTIALSKMSKBEDDING",
+    "DEMBONGEPESSENTIALSKMSKBEDDINGNV",
+    "DEMBONGEPMICROTENCELMTPKBEDDING",
+    "DEMBONGEPMICROTENCELMTPKBEDDINGNV"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 0,
+    "partial": 2,
+    "default_only": 2
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "DEMBONGEPESSENTIALSKMSKBEDDING",
+      "name": "Đệm Bông Ép Essentials KMS_K-Bedding",
+      "variants": 20,
+      "price_table_status": "partial",
+      "variation_calls": 28,
+      "tried_combos": 28,
+      "possible_combos": 40,
+      "notes": [
+        "anh lay tu slideImage: 10 anh"
+      ]
+    },
+    {
+      "sku": "DEMBONGEPESSENTIALSKMSKBEDDINGNV",
+      "name": "Đệm Bông Ép Essentials KMS_K-Bedding",
+      "variants": 20,
+      "price_table_status": "partial",
+      "variation_calls": 28,
+      "tried_combos": 28,
+      "possible_combos": 40,
+      "notes": [
+        "anh lay tu slideImage: 10 anh"
+      ]
+    },
+    {
+      "sku": "DEMBONGEPMICROTENCELMTPKBEDDING",
+      "name": "Đệm Bông Ép MicroTencel MTP_K-Bedding",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "thieu variation id / nhom kich thuoc / nhom chieu cao — chi co gia mac dinh",
+        "variation khong tra ve bien the — dung gia mac dinh tu trang",
+        "anh lay tu slideImage: 1 anh"
+      ]
+    },
+    {
+      "sku": "DEMBONGEPMICROTENCELMTPKBEDDINGNV",
+      "name": "Đệm Bông Ép MicroTencel MTP_K-Bedding",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "thieu variation id / nhom kich thuoc / nhom chieu cao — chi co gia mac dinh",
+        "variation khong tra ve bien the — dung gia mac dinh tu trang",
+        "anh lay tu slideImage: 1 anh"
+      ]
+    }
+  ]
+}
