@@ -193,9 +193,28 @@
         updateBody(page);
         swapContent(page);
         currentUrl = url;
-        reboot();
         var y = e && e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : 0;
-        window.scrollTo(0, y);
+        /* reboot() render lại <main> BẤT ĐỒNG BỘ (loadData().then(...)), nên
+           gọi scrollTo() ngay sau đó là cuộn trên layout CŨ -> lệch vài trăm px
+           khi trang mới ngắn/dài hơn. Cách đúng: chờ reboot xong (nó trả
+           Promise), rồi cuộn trong requestAnimationFrame để layout + ảnh eager
+           đã ổn định; cuộn lại lần 2 sau khi ảnh lazy tải xong nếu còn lệch. */
+        Promise.resolve(reboot())
+          .then(function () {
+            return new Promise(function (resolve) {
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  window.scrollTo(0, y);
+                  resolve();
+                });
+              });
+            });
+          })
+          .then(function () {
+            /* Ảnh lazy làm chiều cao trang tăng sau khi cuộn -> chỉnh lại 1 lần
+               nếu vị trí thực tế lệch quá 8px so với ý định. */
+            if (Math.abs(window.scrollY - y) > 8) window.scrollTo(0, y);
+          });
       })
       .catch(function () { location.reload(); });
   }
