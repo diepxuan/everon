@@ -7,7 +7,7 @@
      /                      -> { name: "home" }
      /<slug>/               -> { name: "category", slug }
      /san-pham/<sku>/       -> { name: "detail", sku }
-     /san-pham.html?sku=X   -> { name: "detail", sku }   (URL cũ)
+                (URL /san-pham.html?sku=X đã bị loại bỏ hoàn toàn 2026-12-01)
      /<trang>.html          -> { name: "page", slug }    (URL cũ)
      khác                   -> { name: "notfound" }
 
@@ -98,13 +98,6 @@
       return { name: NOTFOUND, path: p, query: query };
     }
 
-    /* /san-pham.html?sku=X (URL cũ, Phase 2 redirect) */
-    if (seg.length === 1 && seg[0] === "san-pham.html") {
-      var sku = (query.sku || query.slug || "").trim();
-      if (sku) return { name: DETAIL, sku: sku, legacy: true, path: p, query: query };
-      return { name: NOTFOUND, path: p, query: query };
-    }
-
     /* /<trang>.html (URL cũ) */
     if (seg.length === 1 && /\.html$/.test(seg[0])) {
       var slug = seg[0].replace(/\.html$/, "");
@@ -139,7 +132,10 @@
     var query = parseQuery(search);
     if (page === "home") return { name: HOME, query: query };
     if (page === "category") return { name: CATEGORY, slug: categoryId || "bo-chan-ga", query: query };
-    if (page === "detail") return { name: DETAIL, sku: (query.sku || "").trim(), query: query };
+    /* Trang chi tiết: sku do window.__SKU__ (HTML tĩnh) hoặc route pathname
+       cung cấp. KHÔNG còn đọc ?sku= — URL dạng đó đã bị loại bỏ hoàn toàn
+       (2026-12-01, Sếp yêu cầu). */
+    if (page === "detail") return { name: DETAIL, sku: "", query: query };
     return { name: NOTFOUND, query: query };
   }
 

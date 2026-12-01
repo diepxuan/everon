@@ -471,17 +471,35 @@ for (const p of products) {
     description: (p.description || p.name + " — Everon chính hãng tại Đồng Hới, Quảng Bình.").slice(0, 500),
     brand: { "@type": "Brand", name: "Everon" },
     image: coverP && coverP.src ? ORIGIN + "/" + String(coverP.src).replace(/^\//, "") : ORIGIN + "/assets/img/og-everon.png",
-    offers: {
+  };
+  /* offers CHỈ xuất khi có giá > 0. Trước đây luôn gán `price: priceP > 0 ?
+     priceP : 0` — với SP giá 0 (hàng trưng bày, hiển thị "Liên hệ") Google
+     hiểu là MIỄN PHÍ, và Search Console báo "Either price or
+     priceSpecification should be specified" nếu giá bị thiếu.
+     validFrom/priceValidUntil: mốc lấy từ sync-state.last_run_at (deterministic,
+     KHÔNG dùng Date.now() — dreamland từng dính lỗi prerender lệch mỗi ngày). */
+  if (priceP > 0) {
+    let runDate = "";
+    try { runDate = String(JSON.parse(read("data/sync-state.json")).last_run_at || "").slice(0, 10); } catch { /* bỏ qua */ }
+    if (!runDate) runDate = new Date().toISOString().slice(0, 10);
+    const validFrom = runDate;
+    /* priceValidUntil: 1 năm sau validFrom, neo vào year để output ổn định
+       trong suốt năm (không đổi mỗi ngày). */
+    const until = String(Number(runDate.slice(0, 4)) + 1) + runDate.slice(4);
+    productLd.offers = {
       "@type": "Offer",
       url: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/",
       priceCurrency: "VND",
-      price: priceP > 0 ? priceP : 0,
+      price: priceP,
       availability: isOOS(p)
         ? "https://schema.org/OutOfStock"
         : "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      validFrom: validFrom,
+      priceValidUntil: until,
       seller: { "@type": "Organization", name: "Công ty TNHH Điệp Xuân" },
-    },
-  };
+    };
+  }
   const crumbs = [{ name: "Trang chủ", url: ORIGIN + "/" }];
   if (catForP) crumbs.push({ name: catForP.name, url: ORIGIN + "/" + catForP.slug + "/" });
   crumbs.push({ name: p.name, url: ORIGIN + "/san-pham/" + encodeURIComponent(p.sku) + "/" });
@@ -523,21 +541,34 @@ if (existsSync(join(SRC, "pages/404.html"))) {
   write("404.html", nf);
 }
 
-// 7. san-pham.html cũ (URL legacy) — render qua template
+/* 7. ĐÃ BỎ trang legacy san-pham.html (2026-12-01).
+   Lý do: đây là nguồn duy nhất sinh URL dạng `?sku=<X>`, gây 2 lỗi Search
+   Console ("Duplicate without user-selected canonical" + "Page with redirect")
+   vì mọi biến thể `?sku=A/B/C` đều canonical về cùng 1 trang. Sếp yêu cầu
+   loại bỏ hoàn toàn. Toàn bộ 437 sản phẩm đã có URL sạch /san-pham/<sku>/
+   trong sitemap, nên trang legacy không còn vai trò gì. */
+
+/* 7b. Redirect cho URL cũ /san-pham.html → /danh-muc.html
+   GitHub Pages (legacy build) KHÔNG cho cấu hình 301 server-side, nên dùng
+   cách Pages hỗ trợ: sinh file HTML có meta refresh + canonical + noindex.
+   Google hiểu đây là redirect; khách bấm link cũ vẫn tới nơi. */
 {
-  const mod = await import(pathToFileURL(join(SRC, "pages/san-pham.mjs")).href);
-  write("san-pham.html", page({
-    title: mod.meta.title,
-    description: mod.meta.description,
-    /* Canonical trỏ CHÍNH trang này: /san-pham/ không tồn tại (404) nên
-       canonical cũ trỏ vào hư không -> Google bỏ trang khỏi index mà không
-       thay bằng gì. Trang này là fallback cho deep link san-pham.html?sku=…,
-       router tự chuyển sang /san-pham/<sku>/. */
-    canonical: ORIGIN + "/san-pham.html",
-    bodyPage: "detail",
-    content: mod.content,
-    root: "/",
-  }));
+  write("san-pham.html", `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh mục sản phẩm Everon | Everon Điệp Xuân</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${ORIGIN}/danh-muc.html">
+<meta http-equiv="refresh" content="0; url=${ORIGIN}/danh-muc.html">
+<script>location.replace("${ORIGIN}/danh-muc.html");</script>
+</head>
+<body>
+<p>Trang đã chuyển về <a href="${ORIGIN}/danh-muc.html">Danh mục sản phẩm</a>.</p>
+</body>
+</html>
+`);
 }
 
 // 8. sitemap + robots

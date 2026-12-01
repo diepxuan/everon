@@ -2,6 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<!-- 404 KHÔNG BAO GIỜ được index. Trước đây noindex chỉ được thêm bằng JS
+     (app.js) nên bot không chạy JS thấy 404 "sạch" -> có thể index nhầm.
+     Nay đặt tĩnh trong HTML để mọi crawler đều thấy. -->
+<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everon Điệp Xuân — Chăn ga gối đệm Everon tại Quảng Bình, Quảng Trị</title>
 <meta name="description" content="Chăn ga gối đệm Everon chính hãng tại Đồng Hới, Quảng Bình — nhà phân phối Công ty TNHH Điệp Xuân. Xem giá, nhắn Zalo đặt hàng, ghé 2 showroom tại Đồng Hới.">
@@ -79,9 +83,9 @@
   </div>
 </footer>
 
-<script src="/assets/js/router.js?v=6c4497c332"></script>
+<script src="/assets/js/router.js?v=f65f72f9ab"></script>
 <script src="/assets/js/views.js?v=66113692da"></script>
-<script src="/assets/js/app.js?v=a07d90516d"></script>
+<script src="/assets/js/app.js?v=bca772a04f"></script>
 <script src="/assets/js/spa.js?v=5aba18855e"></script>
 </body>
 </html>

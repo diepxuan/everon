@@ -80,12 +80,24 @@ const CAT_SLUGS = EXPECTED_CATEGORIES.map((c) => c.slug);
 const files = walk(root, []).filter(
   (f) => /\.(html|css|js)$/.test(f) && !f.includes("/scripts/") && !f.includes("/.prerender/")
 );
+/* san-pham.html KHÔNG còn là trang nội dung — từ 2026-12-01 nó chỉ là trang
+   redirect tĩnh về /danh-muc.html (loại bỏ URL `?sku=`). Nên không áp các
+   check markup header/footer/menu của trang thật. Có block riêng kiểm nó là
+   redirect + noindex. */
+const isLegacyRedirect = (rel) => rel === "san-pham.html";
+/* Trang HTML "nội dung thật" — dùng cho mọi loop kiểm markup. Loại:
+   - san-pham/<sku>/index.html (output prerender, kiểm riêng ở Phase 3)
+   - san-pham.html (trang redirect legacy, kiểm riêng) */
+const relOf = (f) => String(f).replace(root + "/", "");
+const isContentPage = (f) => f.endsWith(".html") && !isPrerenderedDetail(relOf(f)) && !isLegacyRedirect(relOf(f));
 /* Trang chi tiết prerender (san-pham/<sku>/index.html) là output sinh tự
    động, không phải trang viết tay — không áp các check markup header/footer
    của 22 trang tĩnh. Có block kiểm tra riêng cho chúng ở Phase 3. */
 const isPrerenderedDetail = (rel) => /^san-pham\/[^/]+\/index\.html$/.test(rel);
 for (const f of files) {
   const relF = f.replace(root + "/", "");
+  /* Trang redirect legacy: không có header/footer/menu để kiểm. */
+  if (isLegacyRedirect(relF)) continue;
   const src = readFileSync(f, "utf8");
   /* everon.com chỉ được xuất hiện trong data-fallback của ảnh (nguồn gốc
      để hiển thị khi ảnh tự lưu lỗi) — KHÔNG được là link điều hướng.
@@ -117,7 +129,11 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 /* Menu header (gọn 2026-11-26): chỉ còn Sản phẩm ▾ | Bộ sưu tập ▾,
    logo link về trang chủ; ô tìm kiếm ở header (?q=). Link dùng đường
    dẫn tương đối theo từng trang ("../" ở trang danh mục). */
-for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
+for (const f of files.filter((x) => {
+  if (!x.endsWith(".html")) return false;
+  const r = x.replace(root + "/", "");
+  return !isPrerenderedDetail(r) && !isLegacyRedirect(r);
+})) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   /* 404.html là shell SPA: route tuyệt đối từ gốc domain ("/"), không
@@ -194,7 +210,7 @@ check(
   "site.json: 241 có đánh giá 4.7 (3 đánh giá), MG15 không ghi đánh giá",
   !!loc241 && loc241.rating === 4.7 && loc241.reviews === 3 && !!locMG && !("rating" in locMG)
 );
-for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
+for (const f of files.filter(isContentPage)) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   check("HTML có cả 2 địa chỉ showroom: " + rel, src.includes("241 Trần Hưng Đạo") && src.includes("MG15 Shophouse Vincom"));
@@ -218,7 +234,7 @@ check("C: hero trang chủ có slogan Chăn ga gối đệm cao cấp!", indexSr
 check("B: logo Điệp Xuân tự host tồn tại (assets/img/logo-diep-xuan.svg)", existsSync(join(root, "assets/img/logo-diep-xuan.svg")) && statSync(join(root, "assets/img/logo-diep-xuan.svg")).size > 1000);
 check("B: logo Đ đặt trên chip trắng bo tròn (mẫu DreamLand: .brand-logo 34px)", /\.brand-logo \{[^}]*background: #fff;[^}]*border-radius: 9px/.test(cssSrc) && cssSrc.includes(".footer-logo-dx { height: 24px;"));
 check("B: drawer hiện đủ cụm logo (chip Đ + EVERON/ĐIỆP XUÂN, không ẩn logo)", !cssSrc.includes(".drawer-brand .brand-logo { display: none; }") && cssSrc.includes(".drawer-text { display: flex;") && /\.drawer-brand em \{[^}]*color: var\(--rust-light\)/.test(cssSrc));
-for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
+for (const f of files.filter(isContentPage)) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const pfx = "/";
@@ -281,9 +297,9 @@ if (existsSync(routerPath)) {
     const r = R.resolve("/san-pham/EPM25028/", "", "/", cats);
     return r && r.name === "detail" && r.sku === "EPM25028";
   })());
-  check("router: URL cũ /san-pham.html?sku= -> detail legacy", (() => {
+  check("router: /san-pham.html?sku= KHÔNG còn trả detail (đã loại bỏ 2026-12-01)", (() => {
     const r = R.resolve("/san-pham.html", "?sku=EPM25028", "/", cats);
-    return r && r.name === "detail" && r.sku === "EPM25028" && r.legacy === true;
+    return !r || r.name !== "detail";
   })());
   check("router: /<trang>.html (URL cũ) -> page legacy", (() => {
     const r = R.resolve("/chinh-sach-doi-tra.html", "", "/", cats);
@@ -324,8 +340,8 @@ check("P3: app.js đưa ảnh về đường dẫn tuyệt đối (absAsset)", a
 
 /* ---------- SPA Phase 2: URL sạch + canonical ---------- */
 check("P2: productUrl trả /san-pham/<sku>/ (URL sạch)", appJs.includes('ROOT + "san-pham/" + encodeURIComponent(p.sku) + "/"'));
-check("P2: app.js có redirect URL cũ sang URL sạch", appJs.includes("function maybeRedirectLegacy") && appJs.includes("window.location.replace"));
-check("P2: redirect chỉ áp dụng cho san-pham.html cũ", appJs.includes("san-pham\\.html$"));
+check("P2: app.js KHÔNG còn maybeRedirectLegacy (đã bỏ, dùng redirect tĩnh)",
+  !appJs.includes("maybeRedirectLegacy"));
 check("P2: app.js có setMeta (canonical + description)", appJs.includes("function setMeta") && appJs.includes('rel="canonical"'));
 check("P2: route notfound có noindex", appJs.includes("noindex, follow"));
 check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_ORIGIN__ || "https://everon.site"'));
@@ -333,6 +349,16 @@ check("P2: canonical dùng origin everon.site", appJs.includes('window.__SITE_OR
 /* ---------- SPA Phase 3: prerender ---------- */
 /* Prerender ghi thẳng vào repo: san-pham/<sku>/index.html, sitemap.xml, robots.txt */
 const preRoot = root;
+
+check("P2: san-pham.html là trang redirect tĩnh (meta refresh + noindex + canonical)",
+  (() => {
+    const f = join(preRoot, "san-pham.html");
+    if (!existsSync(f)) return false;
+    const h = readFileSync(f, "utf8");
+    return h.includes('http-equiv="refresh"') && h.includes('name="robots" content="noindex, follow"')
+      && h.includes('rel="canonical" href="https://everon.site/danh-muc.html"');
+  })());
+
 
 /* ---------- UX: 5 tính năng học từ dreamland (2026-11-30) ---------- */
 check("UX: app.js có relatedProducts + renderRelated", appJs.includes("function relatedProducts") && appJs.includes("Sản phẩm liên quan"));
@@ -663,11 +689,43 @@ check("P3: docs/CNAME tồn tại (custom domain everon.site)",
   const spf = join(preRoot, "san-pham.html");
   if (existsSync(spf)) {
     const h = readFileSync(spf, "utf8");
-    check("san-pham.html: canonical trỏ chính nó (không phải /san-pham/ 404)",
-      h.includes('rel="canonical" href="https://everon.site/san-pham.html"'));
-    check("san-pham.html: KHÔNG canonical vào /san-pham/ (404)",
-      !h.includes('rel="canonical" href="https://everon.site/san-pham/"'));
+    check("san-pham.html: canonical trỏ /danh-muc.html (đích redirect)",
+      h.includes('rel="canonical" href="https://everon.site/danh-muc.html"'));
+    check("san-pham.html: có noindex (trang redirect không vào index)",
+      h.includes('name="robots" content="noindex, follow"'));
   }
+}
+/* 404.html phải có noindex TĨNH trong HTML (không chỉ thêm bằng JS) — bot
+   không chạy JS vẫn phải thấy noindex, nếu không sẽ index nhầm trang 404. */
+{
+  const nfPath = join(preRoot, "404.html");
+  check("404: có noindex TĨNH trong HTML (bot không chạy JS vẫn thấy)",
+    existsSync(nfPath) && readFileSync(nfPath, "utf8").includes('name="robots" content="noindex, follow"'));
+}
+/* Offer schema: bắt buộc có price; nên có validFrom/priceValidUntil.
+   Search Console báo "Either price or priceSpecification should be specified"
+   và "Missing field validFrom" nếu thiếu. */
+{
+  const _prodsLd = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const _badOffer = [];
+  for (const p of _prodsLd) {
+    const f = join(preRoot, "san-pham", p.sku, "index.html");
+    if (!existsSync(f)) continue;
+    const h = readFileSync(f, "utf8");
+    const blocks = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    let prod = null;
+    for (const b of blocks) { try { const o = JSON.parse(b); if (o["@type"] === "Product") prod = o; } catch { /* bỏ */ } }
+    if (!prod) { _badOffer.push(p.sku + " không có Product"); continue; }
+    if (!prod.offers) { _badOffer.push(p.sku + " thiếu offers"); continue; }
+    const off = prod.offers;
+    const hasPrice = off.price !== undefined || off.priceSpecification !== undefined;
+    if (!hasPrice) _badOffer.push(p.sku + " offer thiếu price");
+    if (off.price === 0) _badOffer.push(p.sku + " offer price=0 (Google hiểu miễn phí)");
+    if (!off.validFrom) _badOffer.push(p.sku + " thiếu validFrom");
+    if (!off.priceValidUntil) _badOffer.push(p.sku + " thiếu priceValidUntil");
+  }
+  check("structured data: mọi Offer có price > 0 + validFrom + priceValidUntil",
+    _badOffer.length === 0, _badOffer.slice(0, 3).join(" | "));
 }
 check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   check("P3: có robots.txt", existsSync(join(preRoot, "robots.txt")));
@@ -701,9 +759,9 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
 /* Mọi trang tĩnh phải có canonical đúng (sau redirect 301 của Pages). */
 const EXPECT_CANON = {
   "index.html": "https://everon.site/",
-  "san-pham.html": "https://everon.site/san-pham.html",
+  "san-pham.html": "https://everon.site/danh-muc.html",
 };
-for (const f of files.filter((x) => x.endsWith(".html") && !x.endsWith("404.html"))) {
+for (const f of files.filter((x) => x.endsWith(".html") && !x.endsWith("404.html") && !isLegacyRedirect(relOf(x)))) {
   const rel = f.replace(root + "/", "");
   const src = readFileSync(f, "utf8");
   const m = src.match(/<link rel="canonical" href="([^"]+)"/);
@@ -713,12 +771,13 @@ for (const f of files.filter((x) => x.endsWith(".html") && !x.endsWith("404.html
   else want = "https://everon.site/" + rel;
   check("P2: canonical đúng: " + rel, !!m && m[1] === want, m ? m[1] : "(thiếu)");
 }
-check("app.js: initDetail đọc window.__SKU__ (SPA) và vẫn đọc ?sku= (cũ)", appJs.includes("window.__SKU__") && appJs.includes('params.get("sku")'));
+check("app.js: initDetail chỉ đọc window.__SKU__ (KHÔNG còn ?sku=)",
+  appJs.includes("window.__SKU__") && !appJs.includes('params.get("sku")'));
 check("index.html: main có id=app (dùng chung shell)", (() => {
   const s = readFileSync(join(root, "index.html"), "utf8");
   return s.includes('<main id="app">') || s.includes("<main id='app'>");
 })());
-for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
+for (const f of files.filter(isContentPage)) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const pfx = "/";
@@ -731,7 +790,7 @@ for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(
 /* Dọn dẹp 26/11/2026: bỏ 2 dòng GPDKKD/Xưởng cũ trong footer (đã có ở dòng cuối). */
   check("footer gọn: không còn 2 dòng GPDKKD/Xưởng cũ: " + rel, !footer.includes("Xưởng: Khu làng nghề") && !footer.includes("GPDKKD: 3100349022."));
 }
-for (const f of files.filter((x) => x.endsWith(".html") && !isPrerenderedDetail(x.replace(root + "/", "")))) {
+for (const f of files.filter(isContentPage)) {
   const src = readFileSync(f, "utf8");
   const rel = f.replace(root + "/", "");
   const s = (src.match(/<section class="showroom"[\s\S]*?<\/section>/) || [""])[0];
@@ -860,7 +919,7 @@ class MiniElement {
 }
 MiniElement.registry = {};
 
-function makeEnv({ page, search, hover, mobile, category }) {
+function makeEnv({ page, search, hover, mobile, category, sku }) {
   MiniElement.registry = {};
   const byId = {};
   const doc = {
@@ -885,6 +944,8 @@ function makeEnv({ page, search, hover, mobile, category }) {
   sandbox.window.__ROOT__ = page === "category" ? "../" : "./";
   sandbox.window.__DATA_BASE__ = page === "category" ? "../data/" : "data/";
   if (category) sandbox.window.__CATEGORY__ = category;
+  /* Trang chi tiết: SKU do HTML tĩnh đặt qua window.__SKU__ (không còn ?sku=). */
+  if (sku) sandbox.window.__SKU__ = sku;
   /* Giả lập thiết bị: mặc định là cảm ứng (không hover) để kiểm tra
      bấm mở menu; truyền hover: true để giả lập desktop có chuột. */
   sandbox.matchMedia = (q) => ({ matches: (hover === true && q === "(hover: hover)") || (mobile === true && q === "(max-width: 720px)"), media: q, addListener() {}, removeListener() {} });
@@ -1167,7 +1228,7 @@ for (const exp of EXPECTED_CATEGORIES) {
    ảnh như bản cào cũ). Giá gốc mặc định và giá khi đổi biến thể giữ
    nguyên như bản cũ (4.980.000đ / 5.640.000đ). */
 {
-  const { byId, sandbox, doc } = makeEnv({ page: "detail", search: "?sku=EPM22064" });
+  const { byId, sandbox, doc } = makeEnv({ page: "detail", sku: "EPM22064" });
   await tick(300);
   const box = byId["product-detail"];
   check("menu: trang chi tiết thì Sản phẩm active", byId["nav-san-pham"].classList.contains("active"));
@@ -1221,7 +1282,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 
 /* Trang chi tiết mã không tồn tại */
 {
-  const { byId } = makeEnv({ page: "detail", search: "?sku=KHONGCO" });
+  const { byId } = makeEnv({ page: "detail", sku: "KHONGCO" });
   await tick(300);
   check("chi tiết: mã lạ hiện trang không tìm thấy", byId["not-found"].style.display === "block");
 }
