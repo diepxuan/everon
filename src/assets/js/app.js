@@ -1086,7 +1086,16 @@
         '</section>';
     }
 
-    box.innerHTML = '<div class="gallery" id="gallery">' + galleryInner() + '</div>' + '<div id="detail-info-wrap">' + renderInfo() + "</div>" + relatedHTML(p, data, site);
+    /* "Sản phẩm liên quan" PHẢI nằm NGOÀI #product-detail. Trước đây nó được
+       nối vào cuối box.innerHTML, mà #product-detail là `.detail` — grid
+       2 cột (7fr/5fr) ở desktop. Kết quả: section.related thành grid item
+       thứ 3, rơi vào cột 1 hàng 2 -> chỉ rộng 669px (nửa trang), cột 2 trống
+       trơn. Tệ hơn: `.gallery` có `position: sticky; top: 76px` nên khi cuộn
+       xuống, gallery vẫn dính ở đó và ĐÈ LÊN các card liên quan (đo được
+       overlap 586px). Tách ra ngoài grid là hết cả hai lỗi. */
+    box.innerHTML = '<div class="gallery" id="gallery">' + galleryInner() + '</div>' + '<div id="detail-info-wrap">' + renderInfo() + "</div>";
+    var relatedBox = document.getElementById("related-mount");
+    if (relatedBox) relatedBox.innerHTML = relatedHTML(p, data, site);
     bindImageFallbacks(box);
     bindSite(site);
 

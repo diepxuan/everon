@@ -72,6 +72,10 @@
       '<p class="breadcrumb"><a href="./">Trang chủ</a> / <a href="./bo-chan-ga/">Bộ chăn ga</a> / Chi tiết sản phẩm</p>',
       '<p id="load-error" class="empty" style="display:none"></p>',
       '<div id="product-detail" class="detail"></div>',
+      /* Sản phẩm liên quan nằm NGOÀI .detail (grid 2 cột) — xem ghi chú
+         trong app.js: nếu để trong grid, section thành item thứ 3 và bị
+         .gallery sticky đè lên. */
+      '<div id="related-mount"></div>',
       '<div class="empty" id="not-found" style="display:none">',
       "<p><b>Không tìm thấy sản phẩm <span data-missing-sku></span>.</b></p>",
       "<p>Mã sản phẩm có thể đã thay đổi. Quay lại danh mục để chọn mẫu khác, hoặc nhắn Zalo để nhân viên kiểm tra giúp.</p>",

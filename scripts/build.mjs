@@ -251,6 +251,10 @@ function detailContent(p) {
         ${variantTableHTML(p)}
       </div>
     </div>
+    <!-- Sản phẩm liên quan nằm NGOÀI .detail (grid 2 cột 7fr/5fr). Nếu để
+         trong grid, section thành item thứ 3 -> chỉ rộng nửa trang và bị
+         .gallery (position:sticky) đè lên khi cuộn. app.js render vào đây. -->
+    <div id="related-mount"></div>
     <div class="empty" id="not-found" style="display:none">
       <p><b>Không tìm thấy sản phẩm <span data-missing-sku></span>.</b></p>
       <p>Mã sản phẩm có thể đã thay đổi. Quay lại danh mục để chọn mẫu khác, hoặc nhắn Zalo để nhân viên kiểm tra giúp.</p>
