@@ -1,0 +1,160 @@
+{
+  "crawled_at": "2026-12-02T06:16:39.855Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/chan-he-microfiber-kmp401-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-he-microfiber-kmp403-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-he-microfiber-kmp406-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-he-microfiber-kmp406-k-bedding-nv": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-he-vo-goi-ice-soft-knss-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-to-ong-cotton-k-bedding": "bo-chan-ga",
+      "https://everon.com/san-pham/chan-tre-em-k-bedding": "phu-kien",
+      "https://everon.com/san-pham/chan-tre-em-k-bedding-nv": "phu-kien",
+      "https://everon.com/san-pham/dem-da-nang-k-bedding": "phu-kien",
+      "https://everon.com/san-pham/goi-tre-em-k-bedding": "phu-kien",
+      "https://everon.com/san-pham/goi-tre-em-k-bedding-nv": "phu-kien",
+      "https://everon.com/san-pham/tam-trai-tien-ich-k-bedding": "phu-kien",
+      "https://everon.com/san-pham/topper-k-bedding-microfiber": "phu-kien",
+      "https://everon.com/san-pham/topper-k-bedding-microfiber-nv": "phu-kien"
+    },
+    "category_count_on_source": 120
+  },
+  "total_urls": 14,
+  "changed_urls": 14,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 9,
+  "skipped": 0,
+  "out_of_stock": 2,
+  "missing_material": [
+    "KMTP556",
+    "KG6083PENGUIN",
+    "KMS402"
+  ],
+  "missing_colors": [
+    "KMP401",
+    "KMP403",
+    "KMP406",
+    "KNSS531",
+    "WBLUE505",
+    "KC100140KITTEN",
+    "KMTP556",
+    "KG6083PENGUIN",
+    "KMS402"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 0,
+    "partial": 7,
+    "default_only": 2
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "KMP401",
+      "name": "Chăn hè Microfiber KMP401_K-Bedding",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KMP403",
+      "name": "Chăn hè Microfiber KMP403_K-Bedding",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KMP406",
+      "name": "Chăn hè Microfiber KMP406_K-Bedding",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KNSS531",
+      "name": "Chăn  và vỏ gối Ice Soft KNSS _K-Bedding",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "WBLUE505",
+      "name": "Chăn văn phòng Cotton Modal  Họa Tiết Tổ Ong_Kbedding",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KC100140KITTEN",
+      "name": "Chăn trẻ em K-Bedding",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KMTP556",
+      "name": "Đệm đa năng K-Bedding",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KG6083PENGUIN",
+      "name": "Gối trẻ em K-Bedding",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 7,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KMS402",
+      "name": "Tấm trải tiện ích K-Bedding",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    }
+  ]
+}

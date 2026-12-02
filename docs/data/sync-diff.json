@@ -1,0 +1,436 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 437,
+  "new_count": 437,
+  "added_count": 0,
+  "added": [],
+  "removed_count": 0,
+  "removed": [],
+  "price_changes": [
+    {
+      "sku": "KMP401",
+      "name": "Chăn hè Microfiber KMP401_K-Bedding",
+      "old_price": 950000,
+      "new_price": 550000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMP406",
+      "name": "Chăn hè Microfiber KMP406_K-Bedding",
+      "old_price": 650000,
+      "new_price": 550000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "KMS402",
+      "name": "Tấm trải tiện ích K-Bedding",
+      "old_price": 739000,
+      "new_price": 317850,
+      "old_discount": 0,
+      "new_discount": 35
+    },
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "old_price": 1484450,
+      "new_price": 2099000,
+      "old_discount": 45,
+      "new_discount": 0
+    },
+    {
+      "sku": "EPC24041",
+      "name": "Bình Minh Trong Rừng Xanh",
+      "old_price": 2294150,
+      "new_price": 1690650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM24066",
+      "name": "Bữa Sáng Vui Vẻ",
+      "old_price": 1401650,
+      "new_price": 2668150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "CPM25205",
+      "name": "Chăn Công Chúa Điệu",
+      "old_price": 245650,
+      "new_price": 2199000,
+      "old_discount": 15,
+      "new_discount": 0
+    },
+    {
+      "sku": "KCSP401",
+      "name": "Chăn hè CoolFlex KCSP_K-Bedding",
+      "old_price": 900000,
+      "new_price": 1000000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "CPM25202",
+      "name": "Chăn Mèo Vui Vẻ",
+      "old_price": 289000,
+      "new_price": 2199000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "CPM25203",
+      "name": "Chăn Vũ Điệu Dịu Dàng",
+      "old_price": 289000,
+      "new_price": 2199000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "EPC22041",
+      "name": "EPC22041",
+      "old_price": 115500,
+      "new_price": 1028500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22070",
+      "name": "EPM22070",
+      "old_price": 340000,
+      "new_price": 2920000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "EPM22072",
+      "name": "EPM22072",
+      "old_price": 176000,
+      "new_price": 2689500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22073",
+      "name": "EPM22073",
+      "old_price": 181500,
+      "new_price": 2761000,
+      "old_discount": 45,
+      "new_discount": 45
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "KMP406",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "CPM25205",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "CPM25202",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "CPM25203",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EPM22071",
+      "old_status": "out_of_stock",
+      "new_status": "active"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "KMP401",
+      "name": "Chăn hè Microfiber KMP401_K-Bedding",
+      "old_variants": 4,
+      "new_variants": 2
+    },
+    {
+      "sku": "KMP406",
+      "name": "Chăn hè Microfiber KMP406_K-Bedding",
+      "old_variants": 6,
+      "new_variants": 2
+    },
+    {
+      "sku": "KMS402",
+      "name": "Tấm trải tiện ích K-Bedding",
+      "old_variants": 10,
+      "new_variants": 2
+    },
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "old_variants": 6,
+      "new_variants": 25
+    },
+    {
+      "sku": "EPC24041",
+      "name": "Bình Minh Trong Rừng Xanh",
+      "old_variants": 6,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM24066",
+      "name": "Bữa Sáng Vui Vẻ",
+      "old_variants": 6,
+      "new_variants": 24
+    },
+    {
+      "sku": "CPM25205",
+      "name": "Chăn Công Chúa Điệu",
+      "old_variants": 4,
+      "new_variants": 1
+    },
+    {
+      "sku": "KCSP401",
+      "name": "Chăn hè CoolFlex KCSP_K-Bedding",
+      "old_variants": 8,
+      "new_variants": 2
+    },
+    {
+      "sku": "CPM25202",
+      "name": "Chăn Mèo Vui Vẻ",
+      "old_variants": 4,
+      "new_variants": 1
+    },
+    {
+      "sku": "CPM25203",
+      "name": "Chăn Vũ Điệu Dịu Dàng",
+      "old_variants": 4,
+      "new_variants": 1
+    },
+    {
+      "sku": "EPC22041",
+      "name": "EPC22041",
+      "old_variants": 2,
+      "new_variants": 6
+    },
+    {
+      "sku": "EPM22070",
+      "name": "EPM22070",
+      "old_variants": 3,
+      "new_variants": 11
+    },
+    {
+      "sku": "EPM22071",
+      "name": "EPM22071",
+      "old_variants": 7,
+      "new_variants": 6
+    },
+    {
+      "sku": "EPM22072",
+      "name": "EPM22072",
+      "old_variants": 4,
+      "new_variants": 10
+    },
+    {
+      "sku": "EPM22073",
+      "name": "EPM22073",
+      "old_variants": 3,
+      "new_variants": 15
+    },
+    {
+      "sku": "EPM22074",
+      "name": "EPM22074",
+      "old_variants": 9,
+      "new_variants": 7
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "set_type": "Vỏ chăn",
+      "size": "160x200",
+      "old_price": 906950,
+      "new_price": 1649000
+    },
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 1484450,
+      "new_price": 2699000
+    },
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "set_type": "Vỏ chăn",
+      "size": "180x200",
+      "old_price": 1044450,
+      "new_price": 1899000
+    },
+    {
+      "sku": "EPM23068",
+      "name": "Bestie",
+      "set_type": "Vỏ chăn",
+      "size": "200x220",
+      "old_price": 1264450,
+      "new_price": 2299000
+    }
+  ],
+  "media_changes": [
+    {
+      "sku": "KMP401",
+      "added_images": [
+        "https://everon.com/upload/k-bedding/kmp/9-min-540x600.png"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/k-bedding/bo-trai/kmp407-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "KMP406",
+      "added_images": [
+        "https://everon.com/upload/k-bedding/kmp/kmp406-vuong-min-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/k-bedding/kmp/kmp406-coppy-min-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "KMS402",
+      "added_images": [
+        "https://everon.com/upload/k-bedding/tam-trai/7-artboard-1-at-15x-100-scaled-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/k-bedding/bo-ga-kms/bogakms402-540x600.png"
+      ]
+    },
+    {
+      "sku": "EPM23068",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/15-epm23068-bestie/bo-ga-phu-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/15-epm23068-bestie/chan-dong-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPC24041",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/13-epc24041-binh-minh-trong-rung-xanh/set-ga-phu-3-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/13-epc24041-binh-minh-trong-rung-xanh/vo-chan-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM24066",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/20-epm24066-bua-sang-vui-ve/set-ga-phu-3-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/20-epm24066-bua-sang-vui-ve/vo-chan-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "CPM25205",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/cpm25205/e1554-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1592-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1597-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1558-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/205-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/205-1-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/cpm25205/e1450-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1459-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1493-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e0496-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e0489-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1482-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1477-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1466-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25205/e1470-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "KCSP401",
+      "added_images": [
+        "https://everon.com/upload/k-bedding/kcsp/1-copy-540x600.png"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/pattern-2024/2-min-540x600.png"
+      ]
+    },
+    {
+      "sku": "CPM25202",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/cpm25202/e1273-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1301-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1307-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1306-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/202-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/202-2-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/cpm25202/e1319-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1327-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1200-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e0202-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e0199-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1214-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25202/e1207-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "CPM25203",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/cpm25203/e1795-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1802-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1808-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/203-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/203-1-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/cpm25203/e1811-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1742-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e0384-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e0376-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1752-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1815-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1748-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1746-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPM22070",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epm22070/2-1630904028-1-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22070/4-1630903160-600x0.jpg"
+      ],
+      "removed_images": []
+    },
+    {
+      "sku": "EPM22072",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epm22072/1-1630913661-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22072/2-1630913657-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22072/9-1630913659-600x0.jpg"
+      ],
+      "removed_images": []
+    },
+    {
+      "sku": "EPM22073",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epm22073/11-1630914159-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22073/6-1630914047-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22073/10-1630917134-600x0.jpg"
+      ],
+      "removed_images": []
+    }
+  ]
+}
