@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2431 assertion** — 2431 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2435 assertion** — 2435 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -133,7 +133,9 @@ Sinh `<script src="/assets/js/spa.js?v=c813bc9c9d">`.
 
 **Tại sao:** GitHub Pages + Cloudflare trả `Cache-Control: max-age=14400` (4 giờ). Không version → bản mới deploy nhưng khách vẫn chạy bản cũ. **Đã xảy ra thật** ngày 2026-11-30.
 
-**Khác biệt:** CSS dùng `?v=7` (bump tay), JS dùng content hash (tự động).
+**CSS + JS đều dùng content hash** (10 ký tự sha1 đầu, `assetVersion()` trong `layout.mjs`). Trước đây CSS dùng `?v=7` **bump tay** — sửa CSS mà quên tăng số thì khách nhận bản cũ 4 giờ; JS đã từng dính lỗi này (PR #48). Nay **không thể lệch**: sửa CSS → hash đổi tự động.
+
+**Kiểm chứng:** `docs/index.html` và `docs/404.html` (file viết tay) cùng hash `1cd4cc129e`; thêm 1 dòng vào `style.css` → hash đổi `52af389c39`, xoá đi → về lại.
 
 ### 4.4 SPA 3 lớp
 
@@ -224,7 +226,7 @@ Trước 30/11 site **không có** `og:*` nào → share Zalo/Facebook không c�
 | `priority` trong sitemap | 1.0 chủ / 0.8 danh mục / 0.6 SP / 0.5–0.3 policy |
 | `changefreq` | daily / weekly / monthly |
 | `robots.txt` | allow + `Disallow: /404.html` |
-| 404 | `noindex, follow` — **tĩnh trong HTML** (không chỉ thêm bằng JS) |
+| 404 | `noindex, follow` **tĩnh trong HTML** + `<title>Không tìm thấy trang` (không copy title trang chủ) |
 | URL sạch | `/san-pham/<sku>/` — **`?sku=` đã bị loại bỏ hoàn toàn** (2026-12-01). `/san-pham.html` là trang redirect tĩnh (meta refresh + noindex + canonical) về `/danh-muc.html` |
 | Structured data | `Product` + `Offer` **chỉ xuất khi giá > 0**; có `price`, `validFrom`, `priceValidUntil`, `itemCondition`, `availability` |
 
@@ -303,7 +305,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2431 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2435 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|

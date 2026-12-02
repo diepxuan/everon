@@ -14,6 +14,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 /* Verification chạy trên OUTPUT THẬT (docs/) vì đó là thứ GitHub Pages
@@ -241,7 +242,10 @@ for (const f of files.filter(isContentPage)) {
   check("logo header: lockup chip Đ + EVERON/ĐIỆP XUÂN xếp chồng: " + rel, src.includes('<span class="brand-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="34"'));
   check("logo drawer: đầu drawer chip Đ + EVERON/ĐIỆP XUÂN: " + rel, src.includes('<span class="drawer-text"><strong>EVERON</strong><em>ĐIỆP XUÂN</em></span>') && src.includes('src="' + pfx + 'assets/img/logo-diep-xuan.svg" alt="Điệp Xuân" width="30"'));
   check("logo header: không còn brand-logo-dx / wordmark Everon trong header+drawer (footer-logo-dx giữ nguyên): " + rel, !src.includes("brand-logo-dx") && !src.includes("logo-everon-trang.png") && src.includes('class="footer-logo-dx"'));
-  check("logo header: CSS ?v=8 (cache-bust sau khi đổi CSS): " + rel, src.includes("style.css?v=8"));
+  /* CSS dùng content hash (10 ký tự hex) — KHÔNG còn ?v=8 viết tay. Sửa CSS
+   là hash tự đổi, không thể quên bump (lỗi đã xảy ra với JS ở PR #48). */
+  check("logo header: CSS có cache-bust ?v=<hash>: " + rel,
+    /style\.css\?v=[0-9a-f]{6,}/.test(src));
   /* JS phải có cache-bust ?v=<content-hash>: Pages/Cloudflare giữ JS 4 giờ,
    không version thì bản mới deploy mà khách vẫn chạy bản cũ (sự cố 30/11). */
   check("app.js: có cache-bust ?v=<hash> (nội dung đổi -> URL đổi): " + rel,
@@ -725,6 +729,34 @@ check("P3: docs/CNAME tồn tại (custom domain everon.site)",
       h.includes('name="robots" content="noindex, follow"'));
   }
 }
+/* 404 phải có <title> MÔ TẢ trang không tìm thấy. Trước đây copy nguyên
+   title trang chủ -> khách mở link hỏng thấy tab ghi tên trang chủ. */
+{
+  const nfPath = join(preRoot, "404.html");
+  if (existsSync(nfPath)) {
+    const h = readFileSync(nfPath, "utf8");
+    const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    check("404: <title> mô tả trang không tìm thấy (không copy trang chủ)",
+      /không tìm thấy|404|not found/i.test(t) && !/Chăn ga gối đệm Everon tại Quảng Bình/.test(t), t.slice(0, 60));
+  }
+}
+/* CSS phải dùng content hash, KHÔNG viết tay ?v=N. Lỗi đã xảy ra với JS
+   (PR #48): sửa file mà quên bump số -> khách nhận bản cũ 4 giờ. */
+{
+  check("CSS: layout KHÔNG còn hằng CSS_VERSION viết tay",
+    !readFileSync(join(repoRoot, "src/templates/layout.mjs"), "utf8").includes('CSS_VERSION = "'));
+  const _ver = new Set();
+  for (const rel of ["index.html", "goi/index.html", "san-pham/EPM25028/index.html", "404.html", "danh-muc.html"]) {
+    const f = join(preRoot, rel);
+    if (!existsSync(f)) continue;
+    const m = readFileSync(f, "utf8").match(/style\.css\?v=([0-9a-f]{6,})/);
+    if (m) _ver.add(m[1]);
+  }
+  check("CSS: mọi trang dùng CÙNG một content hash", _ver.size === 1, [..._ver].join(", "));
+  /* Hash phải khớp nội dung file thật — không lệch được. */
+  const real = createHash("sha1").update(readFileSync(join(repoRoot, "src/assets/css/style.css"))).digest("hex").slice(0, 10);
+  check("CSS: hash trong HTML khớp nội dung src/assets/css/style.css", _ver.has(real), "html=" + [..._ver].join(",") + " real=" + real);
+}
 /* 404.html phải có noindex TĨNH trong HTML (không chỉ thêm bằng JS) — bot
    không chạy JS vẫn phải thấy noindex, nếu không sẽ index nhầm trang 404. */
 {
@@ -895,7 +927,8 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("trang danh mục: " + exp.slug + " có breadcrumb + h1", src.includes('class="breadcrumb"') && src.includes('<h1 class="page-title">'));
   check("trang danh mục: " + exp.slug + " lead ghi đúng số SP", src.includes("Đầy đủ " + exp.count + " mẫu"));
   check("trang danh mục: " + exp.slug + " có ô lọc loại ẩn #filter-type-wrap", src.includes('id="filter-type-wrap"') && src.includes('id="filter-type"'));
-  check("trang danh mục: " + exp.slug + " dùng style.css?v=8", src.includes('assets/css/style.css?v=8'));
+  check("trang danh mục: " + exp.slug + " dùng style.css?v=<hash>",
+    /assets\/css\/style\.css\?v=[0-9a-f]{6,}/.test(src));
 }
 
 /* ---------- 2. DOM shim + chạy thử app.js ---------- */

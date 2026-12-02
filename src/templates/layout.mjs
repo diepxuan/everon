@@ -8,7 +8,10 @@
  */
 
 export const ORIGIN = "https://everon.site";
-export const CSS_VERSION = "8";
+/* ĐÃ BỎ hằng CSS_VERSION viết tay (2026-12-01). Lý do: sửa CSS mà quên tăng
+   số -> khách vẫn nhận CSS cũ 4 giờ (Cloudflare max-age=14400). Đây là lỗi
+   đã xảy ra thật với JS (PR #48). Nay CSS cũng dùng content hash y như JS —
+   xem assetVersion() bên dưới; không thể lệch được nữa. */
 
 /* ---------- head ---------- */
 export const SITE_NAME = "Everon Điệp Xuân";
@@ -120,7 +123,7 @@ ${ld.map(jsonLdScript).join("\n")}
 ${extraHead}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
-<link rel="stylesheet" href="${root}assets/css/style.css?v=${CSS_VERSION}">
+<link rel="stylesheet" href="${root}assets/css/style.css?v=${assetVersion("assets/css/style.css")}">
 <script>window.__ROOT__ = ${JSON.stringify(root)}; window.__DATA_BASE__ = ${JSON.stringify(root + "data/")};</script>`;
 }
 

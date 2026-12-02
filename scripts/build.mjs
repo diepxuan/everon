@@ -547,7 +547,9 @@ if (existsSync(join(SRC, "pages/404.html"))) {
     nf = nf.replace(re, 'src="/' + rel + "?v=" + v + '"');
   }
   /* CSS: đồng bộ version với template (404 là file viết tay, dễ quên bump). */
-  nf = nf.replace(/style\.css\?v=\d+/g, "style.css?v=" + layout.CSS_VERSION);
+  /* 404 là file viết tay nên có thể lệch version — inject bằng content hash
+     (giống mọi trang khác), không còn hằng CSS_VERSION viết tay. */
+  nf = nf.replace(/style\.css\?v=[0-9a-f]*/g, "style.css?v=" + layout.assetVersion("assets/css/style.css"));
   write("404.html", nf);
 }
 
