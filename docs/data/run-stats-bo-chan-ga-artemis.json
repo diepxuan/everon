@@ -1,0 +1,257 @@
+{
+  "crawled_at": "2026-12-04T17:40:39.716Z",
+  "discovery": {
+    "sub_type_by_url": {},
+    "category_count_on_source": 24
+  },
+  "total_urls": 23,
+  "changed_urls": 23,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 23,
+  "skipped": 0,
+  "out_of_stock": 6,
+  "missing_material": [],
+  "missing_colors": [],
+  "missing_collections": [],
+  "price_table": {
+    "full": 0,
+    "partial": 23,
+    "default_only": 0
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "ASHM24101",
+      "name": "Apricot",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM22101",
+      "name": "ASHM22101",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM22102",
+      "name": "ASHM22102",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM22103",
+      "name": "ASHM22103",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM22104",
+      "name": "ASHM22104",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASBMS27101",
+      "name": "Baroque",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM24102",
+      "name": "Baroque",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23101",
+      "name": "Crane",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASBM26101",
+      "name": "Cung điện Bạch Kim",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23104",
+      "name": "Fresh Flowers",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASBM26104",
+      "name": "Khúc Baroque Lộng Lẫy",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM25102",
+      "name": "Lâu Đài Tráng Lệ",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM24103",
+      "name": "Luxe Mirror",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASME25103",
+      "name": "Mẫu Đơn Vĩnh Cửu",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASCD26103",
+      "name": "Ngọc Trai",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23102",
+      "name": "Ottoman",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23103",
+      "name": "Pink Peony",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM24104",
+      "name": "Secret Garden",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASCJ27102",
+      "name": "Sunflower",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM24105",
+      "name": "The Crown",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM25101",
+      "name": "Thiên Hà Cao Quý",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23105",
+      "name": "Victory",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ASHM23106",
+      "name": "White Blossom",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    }
+  ]
+}
