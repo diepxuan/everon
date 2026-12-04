@@ -1325,7 +1325,7 @@ for (const exp of EXPECTED_CATEGORIES) {
   type.value = "ruot-goi";
   type.dispatch("change");
   await tick(50);
-  check("lọc loại: Ruột gối ra 14 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 14);
+  check("lọc loại: Ruột gối ra 15 sản phẩm (ERG3550 đã sửa sub_type)", (grid.innerHTML.match(/<article class="card">/g) || []).length === 15);
   type.value = "ruot-chan";
   type.dispatch("change");
   await tick(50);
