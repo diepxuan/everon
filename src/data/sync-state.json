@@ -1,26 +1,11 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-03T11:08:30.635Z",
+  "last_run_at": "2026-12-04T08:42:51.922Z",
   "categories": [
-    {
-      "id": "k-bedding",
-      "name": "K-Bedding",
-      "product_count_on_source": 120
-    },
     {
       "id": "tre-em",
       "name": "Trẻ em",
       "product_count_on_source": 55
-    },
-    {
-      "id": "dem",
-      "name": "Đệm",
-      "product_count_on_source": 13
-    },
-    {
-      "id": "dem-k-bedding",
-      "name": "Đệm K-Bedding",
-      "product_count_on_source": 4
     },
     {
       "id": "bo-chan-ga-artemis",
@@ -31,6 +16,21 @@
       "id": "bo-chan-ga",
       "name": "Bộ chăn ga",
       "product_count_on_source": 189
+    },
+    {
+      "id": "k-bedding",
+      "name": "K-Bedding",
+      "product_count_on_source": 120
+    },
+    {
+      "id": "dem",
+      "name": "Đệm",
+      "product_count_on_source": 13
+    },
+    {
+      "id": "dem-k-bedding",
+      "name": "Đệm K-Bedding",
+      "product_count_on_source": 4
     },
     {
       "id": "ga",
@@ -64,19 +64,19 @@
     }
   ],
   "category": {
-    "id": "k-bedding",
-    "name": "K-Bedding",
-    "product_count_on_source": 120
+    "id": "tre-em",
+    "name": "Trẻ em",
+    "product_count_on_source": 55
   },
   "source": {
     "site": "everon.com",
     "category_urls": [
-      "k-bedding",
       "tre-em",
-      "dem",
-      "dem-k-bedding",
       "bo-chan-ga-artemis",
       "bo-chan-ga",
+      "k-bedding",
+      "dem",
+      "dem-k-bedding",
       "ga",
       "vo-goi",
       "chan-va-vo-chan",
@@ -88,8 +88,8 @@
   },
   "totals": {
     "products": 437,
-    "variants": 4268,
-    "out_of_stock": 99
+    "variants": 4247,
+    "out_of_stock": 98
   },
   "url_lastmod": {
     "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn": "2026-11-01T05:06:20+07:00",
