@@ -273,6 +273,100 @@ Run 46474490736    log có 48 dòng [ok] — cào 60 SP (10+4+46), đúng thiế
 - KHÔNG `git checkout -- src/data/sync-state.json`
 - crawl-queue có ≥ 1 SP `last_crawl` (vòng crawl đã khởi động)
 
+#### [ ] P1-3b. BUG GỐC: gộp nhầm SKU — 1 mã gốc ứng với nhiều sản phẩm khác loại
+
+> Phát hiện 2026-12-04 khi review 2 PR sync #71/#72. **Đây là bug gốc của toàn bộ cơ chế sync**, không phải lỗi của PR data. Sửa cái này trước mọi việc khác về sync.
+
+**Triệu chứng ban đầu khiến phải điều tra:** PR #72 đổi 16 SKU sang sản phẩm khác loại. Ví dụ `CPM25205` từ "Vỏ gối Công Chúa Điệu" (4 cỡ vỏ gối) thành "Chăn Công Chúa Điệu" (200x220, 2.199.000đ). Không phải bịa dữ liệu — PR cào một URL khác.
+
+**Bản chất: trên `everon.com`, một `CPM25205` là MÃ GỐC (mã BST/mã bộ), không phải SKU.** Nó sinh ra nhiều sản phẩm khác loại, mỗi sản phẩm có `.sku` riêng với prefix chỉ loại:
+
+| URL | `<title>` | `.sku` thật | Biến thể |
+|---|---|---|---|
+| `vo-goi-cong-chua-dieu-cpm25205` | Vỏ gối Công Chúa Điệu | `EVG4565CPM25205` | 35x50, 45x65, 60x80, 80x100 |
+| `chan-cong-chua-dieu-cpm25205` | **Chăn** Công Chúa Điệu | `ECBM2022CPM25205` | 200x220 (Chăn bốn mùa) |
+| `cong-chua-dieu-cpm25205` | Công Chúa Điệu (gốc) | `EBGC1220CPM25205` | Bộ ga + Vỏ gối + Chăn |
+
+Prefix = loại: `EVG`=Vỏ gối, `ECBM`=Chăn, `EBGC`=Bộ ga chun.
+
+**Root cause — `coreSku()` trong `scripts/sync/scrape-full.mjs` (~dòng 444):**
+
+```js
+const m1 = String(code).trim().match(/([A-Z]{2,5}\d{3,5})\s*$/);
+if (m1) return m1[1];   // ← luôn lấy phần ĐUÔI làm SKU sản phẩm
+```
+
+Test thật:
+```
+EVG4565CPM25205   -> CPM25205
+ECBM2022CPM25205  -> CPM25205     ← 3 sản phẩm khác loại về CÙNG 1 khóa
+EBGC1220CPM25205  -> CPM25205
+```
+
+Vì `export-site-data.mjs` gộp theo khóa `sku`, **3 sản phẩm tranh nhau 1 khóa → ai cào sau thì thắng**. Kết quả lật qua lật lại giữa các lần sync: `main` là "Vỏ gối", PR #72 là "Chăn", lần sau có thể là "Bộ ga".
+
+**Bug #2 (độc lập, nặng hơn) — regex bắt nhầm mã của sản phẩm khác:**
+
+Trang `tam-trai-tien-ich-k-bedding` (Tấm trải tiện ích KMP401) hiển thị `.sku` = `KTTTI80195KMS402` — chứa **KMS402**. Test:
+```
+KBGC1220KMS402     -> KMS402   OK  (đúng là Bộ ga chun KMS402)
+KTTTI80195KMS402   -> KMS402   ***LỆCH***  (thực ra là Tấm trải KMP401)
+```
+→ Tấm trải KMP401 bị ghi đè sang khóa của Bộ ga chun KMS402. Hai sản phẩm khác nhau bị trộn dữ liệu.
+
+**Quy mô (đo 2026-12-04 từ `sync-state.url_lastmod`, 755 URL):**
+- **136 mã gốc có >1 URL nguồn**
+- **399/755 URL** thuộc nhóm trùng mã — hơn một nửa
+- Pattern phổ biến: mỗi BST có **4 sản phẩm** — `<ten>-epm25028`, `chan-<ten>-epm25028`, `vo-goi-<ten>-epm25028`, `vo-goi-tua-<ten>-epm25028`.
+
+**Bằng chứng sản phẩm bị MẤT (không chỉ sai):** BST `EPM25028` có 4 URL, nhưng `products.json` chỉ có **2 SKU**: `EPM25028` (Đích Đến Hạnh Phúc) và `EPM25028-TUA` (Vỏ gối tựa). Hai sản phẩm **Chăn** (`ECBM2022EPM25028`) và **Vỏ gối** (`EVG4565EPM25028`) **không tồn tại trong data** dù có trang thật trên nguồn. Khách không thể tìm thấy 2 sản phẩm đó trên site.
+
+**Vì sao `coreSku()` được viết vậy (đừng phá mà không hiểu):** comment dòng 82-90 giải thích `.sku` trên trang **không ổn định** — nó là SKU của biến thể mặc định đang phục vụ, mã hóa cả kích thước (khan-soi-tre lúc `EKTAM70140PK` lúc `EKMAT4080PK`). Nếu dùng `.sku` trực tiếp thì mỗi sync sản phẩm đổi mã → URL cũ hỏng, SP "biến mất rồi xuất hiện". Đã có `src/data/sku-pins.json` để ghim tay. **Ý tưởng đúng, giả định sai:** giả định "phần đuôi = mã sản phẩm" chỉ đúng khi 1 mã gốc ↔ 1 sản phẩm.
+
+**Hướng sửa (cần Sếp chốt trước khi làm):**
+
+| | Cách | Ưu | Nhược |
+|---|---|---|---|
+| **A** | Khóa gộp = `(mã gốc + sub_type)` thay vì chỉ `mã gốc` | Phân biệt được 4 sản phẩm cùng BST; giữ `coreSku()` cho tính ổn định | Phải map sub_type tin cậy; URL sản phẩm sẽ là `<mã>-<subtype>` → cần redirect URL cũ |
+| **B** | Khóa gộp = **slug URL** (đã duy nhất: 755 slug cho 755 URL) | Đơn giản nhất, không bao giờ trùng; giữ nguyên mọi sản phẩm | 755 sản phẩm thay vì 437 → nhiều SP chỉ khác loại; cần gộp hiển thị ở tầng UI |
+| **C** | Giữ nguyên, chỉ thêm `sku-pins.json` cho 136 mã gốc bị trùng | Không đổi kiến trúc | 136 entry ghim tay — dễ sai, không tự bảo trì |
+| **D** | Tách `coreSku()` làm 2 nhánh: nếu URL slug có prefix loại (`chan-`, `vo-goi-`, `vo-goi-tua-`) thì dùng prefix đó làm phần phân biệt | Trung dung, tận dụng thông tin có sẵn trong slug | Cần kiểm diện rộng xem prefix có nhất quán |
+
+**Đề xuất:** **D** — vì prefix loại sản phẩm nằm sẵn trong slug nguồn (`chan-`, `vo-goi-`, `vo-goi-tua-`), không cần ghim tay 136 chỗ. Cần đo trước khi làm: tỷ lệ slug có prefix nhất quán trên 755 URL.
+
+**File cần đụng:** `scripts/sync/scrape-full.mjs` (`coreSku`), `scripts/sync/export-site-data.mjs` (khóa gộp), có thể `scripts/sync/queue.mjs`. Sau khi sửa phải chạy `workflow_dispatch` và kiểm `products.json` tăng từ 437 lên đúng số sản phẩm thật.
+
+**Verify sau khi sửa:**
+```bash
+# 1. Không còn mã gốc ứng với >1 SKU trong data
+node -e 'const p=require("./src/data/products.json");const c={};
+p.forEach(x=>{const m=(x.source?.url||"").match(/([A-Z]{2,5}\d{3,5})$/i);if(m)(c[m[1]]=c[m[1]]||[]).push(x.sku)});
+const bad=Object.entries(c).filter(([k,v])=>v.length>1);console.log("mã gốc trùng:",bad.length)'
+
+# 2. BST EPM25028 phải có đủ 4 sản phẩm
+node -e 'const p=require("./src/data/products.json");
+console.log(p.filter(x=>(x.source?.url||"").includes("epm25028")).map(x=>x.sku))'
+# kỳ vọng: EPM25028, EPM25028-CHAN, EPM25028-VOGOI, EPM25028-TUA (hoặc tương đương)
+```
+
+**HẬU QUẢ ĐANG SỐNG — `main` ĐỎ GATE sau khi merge #72 (kiểm 2026-12-04):**
+
+```
+origin/main @ b7a55f74   node scripts/check.mjs → EXIT=1
+PASS=2434  FAIL=1
+FAIL — lọc loại: Ruột có đủ 2 loại (ruột gối/ruột chăn)
+```
+
+Nguyên nhân: `ERG3550` ("Ruột gối trẻ em") được thêm vào danh mục `ruot` nhưng mang `sub_type: "ruot"` thay vì `"ruot-goi"`. Danh mục `ruot` có 23 SP: `ruot-goi` 14, `ruot-chan` 8, `ruot` **1** (lỗi). Bộ lọc UI cần đúng 2 giá trị `ruot-goi`/`ruot-chan` nên FAIL.
+
+Đây là **cùng họ bug** với P1-3b: `ERG3550` và `ERG4565OK` (cũng `sub_type: "ruot"`) là sản phẩm trẻ em bị gán sub_type chung thay vì sub_type theo loại. Cần map `sub_type` đúng khi sửa khóa gộp.
+
+**Việc cần làm ngay:** sửa `sub_type` của `ERG3550`/`ERG4565OK`/`PKE25006` về đúng loại, hoặc nới check cho chấp nhận `ruot` — nhưng **nới check là che bug**, nên ưu tiên sửa dữ liệu.
+
+**Trạng thái PR liên quan:**
+- **#72 đã merge** (2026-12-04, `b7a55f74`) — mang theo 16 SKU bị lật sang sản phẩm khác loại. **Cần sync lại sau khi sửa bug này để khôi phục.**
+- **#71 đã đóng** — kiểm chứng: 437/437 SP khớp #72, chỉ khác `synced_at`/`source.updated_at`. Merge sẽ không thêm dữ liệu.
+
 ### 4.2. P2 — Nên làm
 
 - [x] **Scroll restore lệch ~300px khi Back** — SỬA 2026-12-01: `spa.js` chờ `reboot()` (Promise) rồi cuộn trong `requestAnimationFrame` 2 lớp, thêm lần chỉnh thứ 2 nếu ảnh lazy làm lệch >8px. Đo lại: `scrollY` trước nav 900 → sau back **900** (lệch **0px**).
