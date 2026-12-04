@@ -191,6 +191,9 @@ function categoryContent(cat) {
       <div><label for="filter-stock">Tình trạng</label><select id="filter-stock"><option value="">Tất cả</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select></div>
       <div><label for="filter-sort">Sắp xếp</label><select id="filter-sort"><option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="name-asc">Tên A–Z</option></select></div>
     </div>
+    <!-- "Bạn đã xem": app.js render vào đây từ localStorage, KHÔNG trộn vào
+         #product-grid để thứ tự xếp hạng chính luôn ổn định. -->
+    <div id="seen-mount" style="display:none"></div>
     <p class="result-count" id="result-count">Hiển thị ${items.length} / ${items.length} sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
     <div class="grid" id="product-grid">
 ${items.slice(0, CATEGORY_CARDS).map(cardHTML).join("\n")}

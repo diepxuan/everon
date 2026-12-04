@@ -785,6 +785,113 @@
       if (headerQ) headerQ.value = qParam;
     }
 
+    /* ---------- Tải bất tận: render theo đợt 48 (Sếp chốt) ----------
+       HTML tĩnh đã có 48 card cho bot; khách xem dần từng đợt để máy yếu
+       không phải dựng 181 card cùng lúc.
+       - IntersectionObserver trên sentinel cuối lưới (1 observer, không
+         scroll listener).
+       - Reset về đợt 1 mỗi khi đổi bộ lọc / sắp xếp / danh mục.
+       - Ảnh đã loading="lazy" nên chỉ tải khi vào khung nhìn. */
+    var CHUNK = 48;
+    var shown = 0;
+    var currentList = [];
+    var sentinel = null;
+    var observer = null;
+
+    function renderChunk() {
+      if (shown >= currentList.length) {
+        if (sentinel) sentinel.textContent = currentList.length ? "Đã xem hết " + currentList.length + " sản phẩm." : "";
+        return;
+      }
+      var end = Math.min(shown + CHUNK, currentList.length);
+      var frag = currentList.slice(shown, end).map(function (p) { return cardHTML(p, site); }).join("\n");
+      if (shown === 0) grid.innerHTML = frag;
+      else grid.insertAdjacentHTML("beforeend", frag);
+      bindImageFallbacks(grid);
+      shown = end;
+      if (sentinel) {
+        sentinel.textContent = shown < currentList.length
+          ? "Đang tải thêm… (" + shown + "/" + currentList.length + ")"
+          : "Đã xem hết " + currentList.length + " sản phẩm.";
+      }
+    }
+
+    /* Render phần còn lại một lượt (dùng khi không gắn được sentinel). */
+    function renderChunkAll() {
+      if (shown >= currentList.length) return;
+      var frag = currentList.slice(shown).map(function (p) { return cardHTML(p, site); }).join("\n");
+      if (shown === 0) grid.innerHTML = frag;
+      else grid.insertAdjacentHTML("beforeend", frag);
+      bindImageFallbacks(grid);
+      shown = currentList.length;
+    }
+
+    function ensureSentinel() {
+      if (sentinel && sentinel.parentNode) return;
+      /* Chỉ appendChild — KHÔNG dùng parentNode.insertBefore: DOM mô phỏng
+         trong check.mjs không có insertBefore, và tải bất tận chỉ là tăng
+         cường: thiếu sentinel thì vẫn phải render đợt đầu bình thường. */
+      var host = grid && grid.parentNode;
+      if (!host || !host.appendChild) {
+        /* Môi trường không có DOM thật (test, DOM mô phỏng): không có nơi
+           gắn sentinel. Render HẾT ngay thay vì chỉ 48 — nếu để 48 thì mất
+           sản phẩm mà khách không có cách nào xem tiếp. */
+        sentinel = null;
+        renderChunkAll();
+        return;
+      }
+      sentinel = document.createElement("div");
+      /* id cố định để test (check.mjs) lấy được như mọi phần tử khác. */
+      sentinel.id = "load-more";
+      sentinel.className = "load-more";
+      sentinel.setAttribute("aria-live", "polite");
+      host.appendChild(sentinel);
+      if (typeof IntersectionObserver === "function") {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) renderChunk(); });
+        }, { rootMargin: "400px 0px" });
+        observer.observe(sentinel);
+      } else {
+        /* Fallback trình duyệt cũ: nút bấm thay vì quan sát. */
+        sentinel.addEventListener("click", renderChunk);
+        sentinel.style.cursor = "pointer";
+      }
+    }
+
+    function resetChunks() {
+      shown = 0;
+      grid.innerHTML = "";
+      if (observer && sentinel) { observer.unobserve(sentinel); }
+      if (observer) { observer.disconnect && observer.disconnect(); observer = null; }
+      sentinel = null;
+      ensureSentinel();
+    }
+
+    /* ---------- "Bạn đã xem" (localStorage) ----------
+       Ghi sku khi mở trang chi tiết; ở danh mục thì tách thành khối riêng
+       phía trên, KHÔNG trộn vào thứ tự chính (để thứ tự vẫn ổn định). */
+    var SEEN_KEY = "everon.seen";
+    var SEEN_MAX = 24;
+    function readSeen() {
+      try { return JSON.parse(localStorage.getItem(SEEN_KEY) || "[]") || []; } catch (e) { return []; }
+    }
+    function renderSeen() {
+      var mount = document.getElementById("seen-mount");
+      if (!mount) return;
+      var seen = readSeen();
+      var bySku = {};
+      products.forEach(function (p) { bySku[p.sku] = p; });
+      var items = seen.map(function (sku) { return bySku[sku]; }).filter(Boolean).slice(0, 8);
+      if (items.length < 2) { mount.innerHTML = ""; mount.style.display = "none"; return; }
+      mount.style.display = "";
+      mount.innerHTML =
+        '<section class="section seen" aria-labelledby="seen-title">' +
+        '<div class="section-head"><h2 id="seen-title">Bạn đã xem</h2></div>' +
+        '<div class="grid">' + items.map(function (p) { return cardHTML(p, site); }).join("\n") + "</div>" +
+        "</section>";
+      bindImageFallbacks(mount);
+    }
+
     function applyFilters() {
       var q = norm(qInput.value.trim());
       var col = colSelect.value;
@@ -799,19 +906,23 @@
         if (stock === "out" && !isOOS(p)) return false;
         return true;
       });
-      /* Sắp xếp theo GIÁ GỐC hiển thị, không theo giá sale. Không còn lựa
-         chọn "giảm giá nhiều nhất" vì site không hiện % giảm nữa. */
+      /* "Mặc định": thứ tự XẾP HẠNG của rank.js (điểm ưu tiên + mã năm +
+         xoay vòng theo giờ + đa dạng họa tiết). Các lựa chọn còn lại do
+         khách chủ động chọn nên giữ nguyên — không trộn xếp hạng vào. */
       if (sort === "price-asc") list.sort(function (a, b) { return displayPriceOfProduct(a) - displayPriceOfProduct(b); });
       else if (sort === "price-desc") list.sort(function (a, b) { return displayPriceOfProduct(b) - displayPriceOfProduct(a); });
       else if (sort === "name-asc") list.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      else if (window.EveronRank) list = window.EveronRank.rank(list, catId);
 
+      currentList = list;
+      resetChunks();
       countEl.textContent =
         "Hiển thị " + list.length + " / " + products.length + " sản phẩm" +
         (list.some(isOOS) || stock !== "in"
           ? " — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”."
           : ".");
-      grid.innerHTML = list.map(function (p) { return cardHTML(p, site); }).join("\n");
-      bindImageFallbacks(grid);
+      renderChunk();
+      renderSeen();
       emptyEl.style.display = list.length ? "none" : "block";
     }
     [qInput, colSelect, stockSelect, sortSelect, typeSelect].forEach(function (el) {
@@ -850,6 +961,15 @@
       return;
     }
     document.title = p.name + " (" + p.sku + ") | Everon Điệp Xuân";
+
+    /* Ghi "đã xem" vào localStorage để danh mục hiện khối "Bạn đã xem".
+       Chỉ lưu sku — không lưu gì khác, không gửi lên server. */
+    try {
+      var SEEN = "everon.seen";
+      var list = JSON.parse(localStorage.getItem(SEEN) || "[]") || [];
+      list = [p.sku].concat(list.filter(function (x) { return x !== p.sku; })).slice(0, 24);
+      localStorage.setItem(SEEN, JSON.stringify(list));
+    } catch (e) { /* localStorage bị chặn (chế độ riêng tư): bỏ qua */ }
 
     var variants = p.variants || [];
     var groups = [];

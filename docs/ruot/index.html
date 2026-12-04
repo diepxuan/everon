@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=1cd4cc129e">
+<link rel="stylesheet" href="/assets/css/style.css?v=b6edb95deb">
 <script>window.__ROOT__ = "/"; window.__DATA_BASE__ = "/data/";</script>
 </head>
 <body data-page="category">
@@ -71,6 +71,9 @@
       <div><label for="filter-stock">Tình trạng</label><select id="filter-stock"><option value="">Tất cả</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select></div>
       <div><label for="filter-sort">Sắp xếp</label><select id="filter-sort"><option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="name-asc">Tên A–Z</option></select></div>
     </div>
+    <!-- "Bạn đã xem": app.js render vào đây từ localStorage, KHÔNG trộn vào
+         #product-grid để thứ tự xếp hạng chính luôn ổn định. -->
+    <div id="seen-mount" style="display:none"></div>
     <p class="result-count" id="result-count">Hiển thị 22 / 22 sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
     <div class="grid" id="product-grid">
 <article class="card"><a href="/san-pham/ERG4065LX/" aria-label="RUỘT GỐI LÒ XO"><img src="/assets/img/products/erg4065lx/cover.webp" data-fallback="https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-600x0.jpg" alt="RUỘT GỐI LÒ XO — ERG4065LX" loading="lazy" width="600" height="600" class="oos-img" onerror="this.onerror=null;this.src=this.dataset.fallback||'assets/img/placeholder.svg';"></a><span class="badge badge-oos">Hết hàng</span><div class="card-body"><h3><a href="/san-pham/ERG4065LX/">RUỘT GỐI LÒ XO</a></h3><p class="sku">Mã: ERG4065LX</p><p class="price">1.599.000đ</p><ul class="attrs"><li><b>Chất liệu:</b> <span class="missing">N/A</span></li><li><b>Kiểu bộ:</b> Bộ ga chun chần · Bộ ga chun</li></ul><div class="cta"><a class="btn btn-zalo" href="https://zalo.me/0911825151" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn btn-ghost" href="/san-pham/ERG4065LX/">Xem chi tiết</a></div></div></article>
@@ -151,7 +154,8 @@
 </footer>
 <script src="/assets/js/router.js?v=f65f72f9ab"></script>
 <script src="/assets/js/views.js?v=66113692da"></script>
-<script src="/assets/js/app.js?v=04a9458621"></script>
+<script src="/assets/js/rank.js?v=ff74bf0942"></script>
+<script src="/assets/js/app.js?v=7012f546b1"></script>
 <script src="/assets/js/spa.js?v=5aba18855e"></script>
 </body>
 </html>
