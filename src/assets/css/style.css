@@ -286,6 +286,20 @@ a { color: var(--brand); }
 /* ---------- Sections ---------- */
 main { padding: 8px 0 40px; }
 .section { padding: 26px 0 6px; }
+/* Tải bất tận: sentinel cuối lưới. Không chiếm chỗ khi đã hết. */
+.load-more {
+  margin: 22px 0 6px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border-radius: var(--radius);
+}
+.load-more:empty { display: none; }
+/* "Bạn đã xem": khối riêng trên danh mục, không trộn vào thứ tự chính. */
+.seen { padding: 18px 0 6px; }
+.seen .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.seen .section-head h2 { font-size: 18px; color: var(--muted); }
 /* Sản phẩm liên quan: nằm ngoài .detail, luôn full-width. Khi ở trong grid
    .detail (lỗi cũ) nó chỉ rộng 1 cột và bị .gallery sticky đè lên. */
 .related { border-top: 1px solid var(--line); margin-top: 34px; padding-top: 26px; }

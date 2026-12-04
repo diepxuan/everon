@@ -204,6 +204,8 @@ ${POLICY_LINKS.map(([h, t]) => `          <li><a href="${r}${h}">${t}</a></li>`)
 export const SCRIPTS = [
   "assets/js/router.js",
   "assets/js/views.js",
+  /* rank.js TRƯỚC app.js: app.js gọi window.EveronRank khi render danh mục. */
+  "assets/js/rank.js",
   "assets/js/app.js",
   /* spa.js sau app.js: cần window.EveronUI đã có để gọi reboot(). */
   "assets/js/spa.js",
