@@ -1690,8 +1690,17 @@ async function main() {
          chung thì dùng khoá "<prefix>-<core>" để không gộp nhầm sản phẩm
          khác loại (bug EPM25028: Bộ ga / Chăn / Vỏ gối cùng về 1 khoá).
          sharedPrefixMap được dựng trong main() từ toàn bộ .sku đã thấy. */
-      const rawSkuCandidate = d?.sku && /^[A-Z0-9]{3,}$/.test(String(d.sku).trim())
-        ? String(d.sku).trim() : (base.skuOnPage || "");
+      /* THỨ TỰ QUAN TRỌNG: ưu tiên .sku TRÊN TRANG (base.skuOnPage), KHÔNG
+         ưu tiên d.sku của API variation. Lý do (đúng như comment ở trên):
+         - .sku trên trang là SKU SẢN PHẨM (vd EBGC1820EPT24084 -> EPT24084).
+         - .sku trong API variation là SKU BIẾN THỂ, và với một số sản phẩm
+           nó LỆCH hẳn: trang dien-vi-toa-sac-ept24084 ghi EPT24084 nhưng
+           API trả "EPT24083" -> cào xong EPT24084 BIẾN MẤT khỏi catalog,
+           lại mọc ra EPT24083 (PR #80). Đây là bug em tự tạo khi thêm
+           splitSku ở #78: đặt d.sku lên trước.
+         Chỉ dùng d.sku làm dự phòng khi trang KHÔNG có .sku. */
+      const rawSkuCandidate = (base.skuOnPage && String(base.skuOnPage).trim())
+        || (d?.sku && /^[A-Z0-9]{3,}$/.test(String(d.sku).trim()) ? String(d.sku).trim() : "");
       const split = splitSku(rawSkuCandidate);
       const resolvedByType = resolveSku(split, sharedPrefixMap);
       const sku = CAT.mode === 'mattress'
