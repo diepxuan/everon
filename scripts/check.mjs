@@ -716,6 +716,25 @@ check("UX: childCategories lấy cùng group",
   check("build: có --check mode phát hiện docs/ lệch",
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
+/* ---------- Bug gộp nhầm SKU (sửa 2026-12-05) ----------
+   coreSku() cũ chỉ lấy phần đuôi .sku -> nhiều SP khác loại về cùng khoá;
+   EPM25028 có 4 URL nguồn nhưng data chỉ 2 SKU. Kiểm: splitSku/resolveSku
+   tồn tại, và SKU trong data luôn DUY NHẤT (không được trùng). */
+{
+  const scrapeSrc = String(readFileSync(join(repoRoot, "scripts/sync/scrape-full.mjs"), "utf8"));
+  check("SKU: có splitSku() tách prefix loại", scrapeSrc.includes("function splitSku"));
+  check("SKU: có resolveSku() + buildSharedPrefixMap()",
+    scrapeSrc.includes("function resolveSku") && scrapeSrc.includes("function buildSharedPrefixMap"));
+  check("SKU: lưu source.raw_sku để lần sau phân biệt được nhóm trùng",
+    scrapeSrc.includes("raw_sku: rawSkuCandidate"));
+  check("SKU: có script chẩn đoán verify-sku.js",
+    existsSync(join(repoRoot, "scripts/sync/verify-sku.js")));
+  const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const _seen = new Set();
+  const _dup = [];
+  for (const p of _prods) { if (_seen.has(p.sku)) _dup.push(p.sku); _seen.add(p.sku); }
+  check("SKU: không có SKU trùng trong products.json", _dup.length === 0, _dup.slice(0, 3).join(", "));
+}
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 /* Không được có href="tel:" rỗng — app.js điền sau nhưng bot/khách chưa tải
    JS thấy link hỏng (đo live 2026-12-01: 2 href="tel:" rỗng ở MỌI trang + 8

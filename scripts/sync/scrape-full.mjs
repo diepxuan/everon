@@ -444,6 +444,84 @@ const parseVnd = (s) => {
 // Thu tu: (1) tach ma chuan o cuoi neu co (EBBM1620EPC27027 -> EPC27027);
 // (2) neu khong tach duoc ma van la ma that (bat dau bang >=2 chu hoa,
 // co chu so, dai >=6) thi dung nguyen ma .sku.
+/* ------------------------------------------------------------------
+   BUG GỐC (sửa 2026-12-05): một MÃ GỐC sinh nhiều SẢN PHẨM khác loại.
+
+   Everon đặt .sku dạng <LOẠI><KÍCH THƯỚC><MÃ GỐC>:
+     EBGC1620EPM25028  -> Bộ ga
+     ECBM2022EPM25028  -> Chăn bốn mùa
+     EVG4565EPM25028   -> Vỏ gối
+   coreSku() cũ chỉ lấy phần đuôi (#[A-Z]{2,5}\d{3,5}$) nên CẢ BA cùng ra
+   "EPM25028" -> export-site-data gộp theo sku -> 3 sản phẩm tranh 1 khóa,
+   ai cào sau thì thắng. Hậu quả:
+     - giá/tên/ảnh lật qua lại giữa các lần sync (PR #71/#72 trông như
+       "giá sai" nhưng thực ra là SP khác đội lốt);
+     - SẢN PHẨM THẬT BỊ MẤT: EPM25028 có 4 URL nguồn nhưng products.json
+       chỉ có 2 SKU -> khách không tìm thấy Chăn/Vỏ gối trên site.
+   Và: trang Tấm trải KMP401 có .sku = KTTTI80195KMS402 -> bị ghi sang khóa
+   KMS402 của Bộ ga chun.
+
+   CÁCH SỬA (hướng D, không ghim tay):
+   Khi mã gốc bị nhiều sản phẩm dùng chung, GIỮ PREFIX LOẠI trong khóa:
+     EBGC1620EPM25028 -> EBGC1620-EPM25028
+     ECBM2022EPM25028 -> ECBM2022-EPM25028
+   Prefix <LOẠI><KÍCH THƯỚC> đã phân biệt loại sản phẩm một cách tự nhiên.
+   Khóa cũ (EPM25028) vẫn được GIỮ cho sản phẩm "đại diện" để không gãy
+   URL đã share/index — chi tiết xem resolveSku().
+   ------------------------------------------------------------------ */
+
+/* Prefix loại + kích thước đứng trước mã gốc, vd EBGC1620 / ECBM2022 /
+   EVG4565 / EBGC1820. Bắt buộc có >=2 chữ + >=4 số để không ăn nhầm mã
+   sản phẩm thường (EPM25028 không khớp vì chỉ 3 số). */
+const TYPE_PREFIX_RE = /^((?:EB|EV|EC|IB|KB|KM|KC|KN|EG|ES|EP|ER)[A-Z]{1,3}\d{4})(?=[A-Z]{2,5}\d{3,5}$)/;
+
+/* Tách .sku thô -> { prefix, core }. core = mã gốc (như coreSku cũ),
+   prefix = phần loại/kích thước nếu nhận ra, ngược lại "". */
+function splitSku(code) {
+  const raw = String(code || "").trim().toUpperCase();
+  if (!raw) return { prefix: "", core: null, raw };
+  const core = coreSku(raw);
+  if (!core) return { prefix: "", core: null, raw };
+  /* prefix = phần đứng TRƯỚC core trong chuỗi gốc */
+  const idx = raw.lastIndexOf(core);
+  const prefix = idx > 0 ? raw.slice(0, idx) : "";
+  const ok = TYPE_PREFIX_RE.test(raw) && prefix.length >= 6;
+  return { prefix: ok ? prefix : "", core, raw };
+}
+
+/* Khóa gộp cuối cùng của một sản phẩm trong products.json.
+   - Mặc định: core (giữ nguyên hành vi cũ, không phá 400+ SKU đang có).
+   - Khi core bị dùng chung bởi >1 sản phẩm khác loại: dùng
+     "<prefix>-<core>" cho MỌI sản phẩm trong nhóm, trừ một sản phẩm
+     "đại diện" giữ core trần (deterministic: prefix nhỏ nhất theo
+     lexicographic) để URL cũ vẫn sống. */
+function resolveSku({ prefix, core }, sharedPrefixes) {
+  if (!core) return null;
+  const list = sharedPrefixes && sharedPrefixes.get(core);
+  if (!list || list.length <= 1 || !prefix) return core;
+  const sorted = list.slice().sort();
+  const keepBare = sorted[0] === prefix;
+  return keepBare ? core : prefix + "-" + core;
+}
+
+/* Gom tất cả .sku thô -> map core => danh sách prefix KHÁC NHAU.
+   Dùng trước khi ghi sản phẩm để resolveSku biết nhóm nào bị trùng. */
+function buildSharedPrefixMap(rawSkus) {
+  const coreToPrefixes = new Map();
+  for (const code of rawSkus) {
+    const { prefix, core } = splitSku(code);
+    if (!core || !prefix) continue;
+    const set = coreToPrefixes.get(core) || new Set();
+    set.add(prefix);
+    coreToPrefixes.set(core, set);
+  }
+  const out = new Map();
+  for (const [core, set] of coreToPrefixes) {
+    if (set.size > 1) out.set(core, [...set]);
+  }
+  return out;
+}
+
 const coreSku = (code) => {
   if (!code) return null;
   const m1 = String(code).trim().match(/([A-Z]{2,5}\d{3,5})\s*$/);
@@ -1492,11 +1570,25 @@ async function main() {
   // Luu y chuyen tiep: lastmod dang luu tren main hien deu null (do regex
   // cu), nen lan chay dau tien sau PR nay se cao lai toan bo 189 san pham
   // (nhu mot lan full scan); tu lan sau tro di moi tang dan that su.
+  /* Dựng map "core -> danh sách prefix loại" từ: (a) sản phẩm cũ + (b) các
+     URL sẽ cào lần này. Dùng để quyết định khoá nào phải thêm prefix loại
+     (bug gộp nhầm SKU — xem splitSku/resolveSku ở trên).
+     Lấy từ prevProducts vì .sku thô không còn lưu trong products.json; dùng
+     trường source.raw_sku nếu có, còn không thì lấy sku hiện tại (đã là core)
+     để ít nhất giữ hành vi cũ cho nhóm chưa bị đổi. */
   let prevProducts = [];
   try {
     const rawPrev = JSON.parse(readFileSync(`${ROOT}/data/products.json`, 'utf8'));
     prevProducts = Array.isArray(rawPrev) ? rawPrev : rawPrev.products ?? [];
   } catch { /* chua co ban truoc: cao toan bo */ }
+
+  /* Dựng map "core -> danh sách prefix loại" từ .sku thô của lần cào trước
+     (lưu ở source.raw_sku) ĐỂ quyết định khoá nào phải thêm prefix loại —
+     tránh gộp nhầm sản phẩm khác loại về cùng một khoá (bug EPM25028: Bộ ga
+     / Chăn / Vỏ gối cùng ra "EPM25028"). Nhóm chưa có raw_sku thì bỏ qua,
+     giữ nguyên hành vi cũ (không phá 400+ SKU đang chạy). */
+  const rawSkuCandidates = prevProducts.map((p) => p?.source?.raw_sku).filter(Boolean);
+  const sharedPrefixMap = buildSharedPrefixMap(rawSkuCandidates);
   let prevLastmod = {};
   try {
     prevLastmod = JSON.parse(readFileSync(`${ROOT}/data/sync-state.json`, 'utf8')).url_lastmod ?? {};
@@ -1588,9 +1680,17 @@ async function main() {
       // SKU PIN (data/sku-pins.json) thang truoc ca .sku: mot so .sku
       // khong on dinh giua cac lan cao (khan...), pin giu ma co dinh.
       const pinnedSku = CAT.mode === 'mattress' ? null : (SKU_PINS[base.slug || slugGuess] ?? null);
+      /* Mã gốc (core) như trước, nhưng nếu mã này bị NHIỀU prefix loại dùng
+         chung thì dùng khoá "<prefix>-<core>" để không gộp nhầm sản phẩm
+         khác loại (bug EPM25028: Bộ ga / Chăn / Vỏ gối cùng về 1 khoá).
+         sharedPrefixMap được dựng trong main() từ toàn bộ .sku đã thấy. */
+      const rawSkuCandidate = d?.sku && /^[A-Z0-9]{3,}$/.test(String(d.sku).trim())
+        ? String(d.sku).trim() : (base.skuOnPage || "");
+      const split = splitSku(rawSkuCandidate);
+      const resolvedByType = resolveSku(split, sharedPrefixMap);
       const sku = CAT.mode === 'mattress'
         ? slugToCode(base.slug || slugGuess)
-        : pinnedSku ?? base.sku ?? coreSku(d?.sku) ?? coreSku(base.skuOnPage)
+        : pinnedSku ?? resolvedByType ?? base.sku ?? coreSku(d?.sku) ?? coreSku(base.skuOnPage)
           ?? (d?.sku && /^[A-Z0-9]{3,}$/.test(String(d.sku).trim()) ? String(d.sku).trim().toUpperCase() : null);
       const name = (d?.name && d.name !== sku ? d.name : null) ?? (base.nameFromTitle || sku);
       if (!sku) { skipped.push({ url, reason: 'khong xac dinh duoc SKU' }); console.log(`[skip] ${url}: khong xac dinh duoc SKU`); continue; }
@@ -1680,7 +1780,10 @@ async function main() {
         compare_at_price: (compareAt ?? price) ? { amount: compareAt ?? price, currency: 'VND' } : null,
         discount_percent: discount ?? 0,
         local_override: null,
-        source: { site: 'everon.com', url, updated_at: new Date().toISOString().slice(0, 10) },
+        /* raw_sku: .sku THÔ trên trang nguồn (vd EBGC1620EPM25028). Giữ lại
+           để lần cào sau dựng được sharedPrefixMap -> biết nhóm nào bị nhiều
+           loại sản phẩm dùng chung mã gốc (bug gộp nhầm SKU). */
+        source: { site: 'everon.com', url, raw_sku: rawSkuCandidate || null, updated_at: new Date().toISOString().slice(0, 10) },
         synced_at: new Date().toISOString(),
         status: outOfStock ? 'out_of_stock' : 'active',
       };
