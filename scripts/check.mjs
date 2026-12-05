@@ -1059,6 +1059,13 @@ for (const exp of EXPECTED_CATEGORIES) {
   /* Bộ đếm chỉ nêu SỐ LƯỢNG "N / M sản phẩm" (Sếp yêu cầu 2026-12-05) —
      không kèm câu giải thích hết hàng, vì nhãn "Hết hàng" đã nằm trên
      từng thẻ. */
+  /* Thẻ sản phẩm chỉ in mã trần, KHÔNG có tiền tố "Mã: " (Sếp yêu cầu
+     2026-12-05) — nhãn đó thừa vì mã tự nói lên nó là mã. Trang CHI TIẾT
+     vẫn giữ "Mã: " vì ở đó cần phân biệt với biến thể. */
+  check("trang danh mục: " + exp.slug + " thẻ SP in mã trần (không 'Mã:')",
+    (src.match(/<p class="sku">Mã:/g) || []).length === 0);
+  check("trang danh mục: " + exp.slug + " thẻ SP vẫn có mã",
+    /<p class="sku">[A-Z0-9_-]+<\/p>/.test(src));
   check("trang danh mục: " + exp.slug + " bộ đếm dạng 'N / M sản phẩm'",
     new RegExp('id="result-count">' + exp.count + " / " + exp.count + " sản phẩm<").test(src));
   check("trang danh mục: " + exp.slug + " bộ đếm KHÔNG kèm câu hết hàng",

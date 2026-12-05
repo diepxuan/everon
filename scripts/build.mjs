@@ -146,7 +146,7 @@ function cardHTML(p) {
     "</a>" + oos +
     '<div class="card-body">' +
     '<h3><a href="' + esc(productUrl(p)) + '">' + esc(p.name) + "</a></h3>" +
-    '<p class="sku">Mã: ' + esc(p.sku) + "</p>" +
+    '<p class="sku">' + esc(p.sku) + "</p>" +
     '<p class="price">' + vnd(displayPriceOfProduct(p)) + "</p>" +
     '<ul class="attrs">' + material +
     (colors ? "<li><b>Màu:</b> " + esc(colors) + "</li>" : "") +
