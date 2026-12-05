@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T01:31:50.579Z",
+  "generated_at": "2026-12-05T12:37:38.626Z",
   "summary": {
-    "total": 1941,
-    "downloaded": 36,
-    "skipped": 1905,
-    "converted": 36,
+    "total": 1940,
+    "downloaded": 1,
+    "skipped": 1939,
+    "converted": 1,
     "fallback_original": 0,
     "failed": 0,
-    "pruned": 5,
-    "bytes_total": 540788,
-    "duration_ms": 3927,
+    "pruned": 1,
+    "bytes_total": 20922,
+    "duration_ms": 1699,
     "failures": [],
     "warnings": []
   },
@@ -2854,15 +2854,15 @@
       "updated_at": "2026-12-05T01:31:50.573Z"
     },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/25-ept24084-dien-vi-toa-sac-1/set-goi-ga-chun-chan-540x600.jpg": {
-      "local_path": "assets/img/products/ept24084/cover.webp",
+      "local_path": "assets/img/products/ept24083/cover.webp",
       "sha256": "f206a8b54bf027ca71dc2da258259d2fb9b14f54481915e3061e5ee72c59fd09",
       "bytes": 20922,
       "format": "webp",
       "width": 540,
       "height": 600,
       "role": "cover",
-      "sku": "EPT24084",
-      "updated_at": "2026-11-23T04:11:38.493Z"
+      "sku": "EPT24083",
+      "updated_at": "2026-12-05T12:37:38.625Z"
     },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/24-hoa-binh-minh-ept24082/set-ga-phu-3-540x600.jpg": {
       "local_path": "assets/img/products/ept24082/cover.webp",
@@ -2874,17 +2874,6 @@
       "role": "cover",
       "sku": "EPT24082",
       "updated_at": "2026-11-23T04:11:38.618Z"
-    },
-    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/26-huong-hoang-lan-ept24083/set-ga-phu-3-540x600.jpg": {
-      "local_path": "assets/img/products/ept24083/cover.webp",
-      "sha256": "ccf8b955b50d70e44e3924fc6e1e48d9201d68a64540f8eb67f063c55a75b91f",
-      "bytes": 28636,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPT24083",
-      "updated_at": "2026-11-23T04:11:38.619Z"
     },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/33-epm24069-la-uot-suong/set-ga-phu-3-540x600.jpg": {
       "local_path": "assets/img/products/epm24069/cover.webp",
