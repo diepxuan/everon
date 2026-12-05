@@ -1,7 +1,12 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-05T01:31:46.497Z",
+  "last_run_at": "2026-12-05T12:37:36.806Z",
   "categories": [
+    {
+      "id": "bo-chan-ga",
+      "name": "Bộ chăn ga",
+      "product_count_on_source": 189
+    },
     {
       "id": "tre-em",
       "name": "Trẻ em",
@@ -11,11 +16,6 @@
       "id": "bo-chan-ga-artemis",
       "name": "Bộ chăn ga Artemis",
       "product_count_on_source": 24
-    },
-    {
-      "id": "bo-chan-ga",
-      "name": "Bộ chăn ga",
-      "product_count_on_source": 189
     },
     {
       "id": "k-bedding",
@@ -64,16 +64,16 @@
     }
   ],
   "category": {
-    "id": "tre-em",
-    "name": "Trẻ em",
-    "product_count_on_source": 55
+    "id": "bo-chan-ga",
+    "name": "Bộ chăn ga",
+    "product_count_on_source": 189
   },
   "source": {
     "site": "everon.com",
     "category_urls": [
+      "bo-chan-ga",
       "tre-em",
       "bo-chan-ga-artemis",
-      "bo-chan-ga",
       "k-bedding",
       "dem",
       "dem-k-bedding",
@@ -87,9 +87,9 @@
     "sitemap_url": "https://everon.com/sitemap.xml"
   },
   "totals": {
-    "products": 437,
-    "variants": 4247,
-    "out_of_stock": 98
+    "products": 436,
+    "variants": 4233,
+    "out_of_stock": 99
   },
   "url_lastmod": {
     "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn": "2026-11-01T05:06:20+07:00",
