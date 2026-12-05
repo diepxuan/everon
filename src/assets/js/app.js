@@ -741,25 +741,8 @@
       renderChunk();
     }
 
-    /* Trang chủ: đã render sẵn 8 card nổi bật, chỉ cần nối phần còn lại
-       theo đợt. `offset` = số card đã có trong lưới. */
-    function setListPreserving(list, offset) {
-      currentList = list;
-      shown = offset || 0;
-      if (observer && sentinel) { observer.unobserve(sentinel); }
-      if (observer) { observer.disconnect && observer.disconnect(); observer = null; }
-      sentinel = null;
-      ensureSentinel();
-      if (sentinel) {
-        sentinel.textContent = shown < currentList.length
-          ? "Đang tải thêm… (" + shown + "/" + currentList.length + ")"
-          : "";
-      }
-    }
-
     return {
       setList: setList,
-      setListPreserving: setListPreserving,
       renderChunk: renderChunk,
       count: function () { return currentList.length; },
     };
@@ -779,18 +762,13 @@
       ? window.EveronRank.rank(data.products.slice(), "__home__", { diversify: true })
       : data.products.slice();
 
-    /* 8 mẫu nổi bật (hàng đầu), rồi nối phần còn lại để cuộn xem tiếp.
-       Không cắt cứng 8: khách cuộn là xem được toàn bộ catalog ngay trang
-       chủ, giống trang danh mục. */
+    /* ĐÚNG 8 mẫu, KHÔNG tải bất tận (Sếp chốt 2026-12-05): trang chủ là
+       landing, không phải nơi duyệt toàn bộ catalog. Khách muốn xem thêm
+       thì bấm "Xem tất cả" hoặc vào danh mục — ở đó mới có bộ lọc và tải
+       bất tận. Trang chủ nhờ vậy nhẹ và đúng vai trò. */
     var featured = ranked.slice(0, 8);
-    var rest = ranked.slice(8);
     grid.innerHTML = featured.map(function (p) { return cardHTML(p, site); }).join("\n");
     bindImageFallbacks(grid);
-
-    /* Tải bất tận cho phần còn lại: dùng chung factory makeChunkedGrid.
-       Lưới trang chủ đã có sẵn 8 card nên truyền state ban đầu = 8. */
-    var chunker = makeChunkedGrid(grid, site);
-    if (rest.length) chunker.setListPreserving(rest, featured.length);
   }
 
   /* ---------- trang danh mục ---------- */
