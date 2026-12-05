@@ -1,0 +1,1297 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 436,
+  "new_count": 437,
+  "added_count": 2,
+  "added": [
+    "EPT24083",
+    "EBGCT1620MB2301MT"
+  ],
+  "removed_count": 1,
+  "removed": [
+    "MB2301MT"
+  ],
+  "price_changes": [
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "old_price": 1779000,
+      "new_price": 1601100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "old_price": 1539000,
+      "new_price": 1385100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "old_price": 1549000,
+      "new_price": 1394100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "old_price": 1549000,
+      "new_price": 1394100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "old_price": 1239000,
+      "new_price": 1115100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "old_price": 1539000,
+      "new_price": 1385100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "old_price": 1679000,
+      "new_price": 1511100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "old_price": 1799000,
+      "new_price": 1619100,
+      "old_discount": 0,
+      "new_discount": 10
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "EPT24082",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EST24035",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "ESM24015",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EPM24069",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EPM24061",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "EPT24082",
+      "name": "Hoa Bình Minh",
+      "old_variants": 26,
+      "new_variants": 25
+    },
+    {
+      "sku": "EST24035",
+      "name": "Cánh Đồng Nắng",
+      "old_variants": 29,
+      "new_variants": 26
+    },
+    {
+      "sku": "EST24034",
+      "name": "Hoa Cúc Rực Rỡ",
+      "old_variants": 26,
+      "new_variants": 25
+    },
+    {
+      "sku": "EST23036",
+      "name": "Hoa Đá",
+      "old_variants": 23,
+      "new_variants": 22
+    },
+    {
+      "sku": "EPC23047",
+      "name": "Hoa Đồng Nội",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPC23045",
+      "name": "Hoa Hẹn Ước",
+      "old_variants": 25,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESB23022",
+      "name": "Hoa Mộc Lan",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESM24015",
+      "name": "Hoa Ngọt Ngào",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EST25042",
+      "name": "Hoa Thêu Xám",
+      "old_variants": 21,
+      "new_variants": 19
+    },
+    {
+      "sku": "ESTR23054",
+      "name": "Honey Yellow",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "old_variants": 12,
+      "new_variants": 13
+    },
+    {
+      "sku": "BPC701",
+      "name": "Horizon",
+      "old_variants": 13,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPM25032",
+      "name": "Hương Cây Cỏ",
+      "old_variants": 18,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPM25039",
+      "name": "Kẻ Giao Thoa",
+      "old_variants": 19,
+      "new_variants": 18
+    },
+    {
+      "sku": "EST25022",
+      "name": "Khóm Hoa Rung Động",
+      "old_variants": 17,
+      "new_variants": 16
+    },
+    {
+      "sku": "ESMS24012",
+      "name": "Khúc Hát Cúc Chi Trắng",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPTC25037",
+      "name": "Kỷ Hà Xám",
+      "old_variants": 22,
+      "new_variants": 21
+    },
+    {
+      "sku": "EPM25031",
+      "name": "Lá Thạch Thảo",
+      "old_variants": 21,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "old_variants": 14,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPM24069",
+      "name": "Lá Ướt Sương",
+      "old_variants": 20,
+      "new_variants": 26
+    },
+    {
+      "sku": "EST25034",
+      "name": "Làn Nước Xanh",
+      "old_variants": 22,
+      "new_variants": 20
+    },
+    {
+      "sku": "OLE25001",
+      "name": "Light Pink",
+      "old_variants": 5,
+      "new_variants": 6
+    },
+    {
+      "sku": "ESTJ27020",
+      "name": "Lilac",
+      "old_variants": 15,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPMOC27025",
+      "name": "Lilies",
+      "old_variants": 16,
+      "new_variants": 18
+    },
+    {
+      "sku": "MDSM2203",
+      "name": "Lily",
+      "old_variants": 3,
+      "new_variants": 4
+    },
+    {
+      "sku": "EPC27031",
+      "name": "Linear",
+      "old_variants": 17,
+      "new_variants": 21
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "old_variants": 12,
+      "new_variants": 15
+    },
+    {
+      "sku": "ESMS24011",
+      "name": "Mẫu Đơn Kintsugi",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "old_variants": 14,
+      "new_variants": 17
+    },
+    {
+      "sku": "BPC703",
+      "name": "Melange",
+      "old_variants": 4,
+      "new_variants": 6
+    },
+    {
+      "sku": "ESB27014",
+      "name": "Meteor",
+      "old_variants": 12,
+      "new_variants": 14
+    },
+    {
+      "sku": "EST24033",
+      "name": "Miền Sa Mạc",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTC27005",
+      "name": "Mimosa",
+      "old_variants": 13,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPM23062",
+      "name": "Monstera",
+      "old_variants": 24,
+      "new_variants": 23
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "old_variants": 11,
+      "new_variants": 14
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "old_variants": 15,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "old_variants": 16,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPT25018",
+      "name": "Nét Chân Thành",
+      "old_variants": 19,
+      "new_variants": 18
+    },
+    {
+      "sku": "EST25024",
+      "name": "Nét Kiên Định",
+      "old_variants": 21,
+      "new_variants": 19
+    },
+    {
+      "sku": "EPM24061",
+      "name": "Nét Yên Bình",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "old_variants": 14,
+      "new_variants": 16
+    },
+    {
+      "sku": "ESB23021",
+      "name": "Ocean Blue",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM27034",
+      "name": "Ocean",
+      "old_variants": 13,
+      "new_variants": 15
+    },
+    {
+      "sku": "ESM23011",
+      "name": "Pearl White",
+      "old_variants": 24,
+      "new_variants": 25
+    },
+    {
+      "sku": "ESTC27006",
+      "name": "Pine",
+      "old_variants": 15,
+      "new_variants": 18
+    },
+    {
+      "sku": "ESTMC27012",
+      "name": "Pinnate",
+      "old_variants": 13,
+      "new_variants": 15
+    },
+    {
+      "sku": "BPC704",
+      "name": "Pinstripe",
+      "old_variants": 3,
+      "new_variants": 6
+    },
+    {
+      "sku": "EST23032",
+      "name": "Rừng Hoa",
+      "old_variants": 23,
+      "new_variants": 21
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "ESM24015",
+      "name": "Hoa Ngọt Ngào",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2379150,
+      "new_price": 2506650
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1779000,
+      "new_price": 1601100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 5139000,
+      "new_price": 4625100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5589000,
+      "new_price": 5030100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1109000,
+      "new_price": 998100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1759000,
+      "new_price": 1583100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2309000,
+      "new_price": 2078100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 339000,
+      "new_price": 305100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 179000,
+      "new_price": 161100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 309000,
+      "new_price": 278100
+    },
+    {
+      "sku": "ESTJ26009",
+      "name": "Hồng tỉ muội",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 229000,
+      "new_price": 206100
+    },
+    {
+      "sku": "EST25022",
+      "name": "Khóm Hoa Rung Động",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2299000,
+      "new_price": 1954150
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1539000,
+      "new_price": 1385100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1829000,
+      "new_price": 1646100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2229000,
+      "new_price": 2006100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4329000,
+      "new_price": 3896100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4399000,
+      "new_price": 3959100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 4849000,
+      "new_price": 4364100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 889000,
+      "new_price": 800100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1579000,
+      "new_price": 1421100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2099000,
+      "new_price": 1889100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2529000,
+      "new_price": 2276100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 209000,
+      "new_price": 188100
+    },
+    {
+      "sku": "EPC26016",
+      "name": "Lá Thu Đỏ",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 249000,
+      "new_price": 224100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1549000,
+      "new_price": 1394100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1649000,
+      "new_price": 1484100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1839000,
+      "new_price": 1655100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4749000,
+      "new_price": 4274100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 899000,
+      "new_price": 809100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2259000,
+      "new_price": 2033100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Bộ ga phủ",
+      "size": "200x220",
+      "old_price": 5379000,
+      "new_price": 4841100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 229000,
+      "new_price": 206100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "ESB26005",
+      "name": "Mặt hồ xanh",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 199000,
+      "new_price": 179100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1549000,
+      "new_price": 1394100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1649000,
+      "new_price": 1484100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1839000,
+      "new_price": 1655100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2289000,
+      "new_price": 2060100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4549000,
+      "new_price": 4094100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4749000,
+      "new_price": 4274100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5169000,
+      "new_price": 4652100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 899000,
+      "new_price": 809100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2259000,
+      "new_price": 2033100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2599000,
+      "new_price": 2339100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 229000,
+      "new_price": 206100
+    },
+    {
+      "sku": "ESTC26003",
+      "name": "Mẫu đơn tím",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "EPT25017",
+      "name": "Mơ Êm",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2299000,
+      "new_price": 1954150
+    },
+    {
+      "sku": "EPT25017",
+      "name": "Mơ Êm",
+      "set_type": "Vỏ chăn",
+      "size": "180x200",
+      "old_price": 1699000,
+      "new_price": 1444150
+    },
+    {
+      "sku": "EPT25017",
+      "name": "Mơ Êm",
+      "set_type": "Vỏ chăn",
+      "size": "200x220",
+      "old_price": 1999000,
+      "new_price": 1699150
+    },
+    {
+      "sku": "EPT25017",
+      "name": "Mơ Êm",
+      "set_type": "Vỏ gối ôm",
+      "size": "60x80",
+      "old_price": 269000,
+      "new_price": 228650
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1239000,
+      "new_price": 1115100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 3869000,
+      "new_price": 3482100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 4359000,
+      "new_price": 3923100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 729000,
+      "new_price": 656100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1399000,
+      "new_price": 1259100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Bộ ga phủ",
+      "size": "180x200",
+      "old_price": 3939000,
+      "new_price": 3545100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Bộ ga phủ",
+      "size": "200x220",
+      "old_price": 4499000,
+      "new_price": 4049100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 259000,
+      "new_price": 233100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 149000,
+      "new_price": 134100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 239000,
+      "new_price": 215100
+    },
+    {
+      "sku": "EPT26015",
+      "name": "Monstera",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 199000,
+      "new_price": 179100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1539000,
+      "new_price": 1385100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1829000,
+      "new_price": 1646100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2229000,
+      "new_price": 2006100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4329000,
+      "new_price": 3896100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4399000,
+      "new_price": 3959100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 4849000,
+      "new_price": 4364100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 889000,
+      "new_price": 800100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2099000,
+      "new_price": 1889100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2339000,
+      "new_price": 2105100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2529000,
+      "new_price": 2276100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 209000,
+      "new_price": 188100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 249000,
+      "new_price": 224100
+    },
+    {
+      "sku": "EPC26013",
+      "name": "Mùa quả dại",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 189000,
+      "new_price": 170100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1679000,
+      "new_price": 1511100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1819000,
+      "new_price": 1637100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 2039000,
+      "new_price": 1835100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2329000,
+      "new_price": 2096100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4529000,
+      "new_price": 4076100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4729000,
+      "new_price": 4256100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5129000,
+      "new_price": 4616100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1109000,
+      "new_price": 998100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1749000,
+      "new_price": 1574100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2349000,
+      "new_price": 2114100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2479000,
+      "new_price": 2231100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2689000,
+      "new_price": 2420100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 179000,
+      "new_price": 161100
+    },
+    {
+      "sku": "EPTC26018",
+      "name": "Muôn Hoa Vàng",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "EPBC25014",
+      "name": "Nét Đương Thời",
+      "set_type": "Vỏ chăn",
+      "size": "200x220",
+      "old_price": 1499000,
+      "new_price": 1999000
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1799000,
+      "new_price": 1619100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1919000,
+      "new_price": 1727100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 2159000,
+      "new_price": 1943100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2539000,
+      "new_price": 2285100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 5329000,
+      "new_price": 4796100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 5459000,
+      "new_price": 4913100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5899000,
+      "new_price": 5309100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1079000,
+      "new_price": 971100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1819000,
+      "new_price": 1637100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2389000,
+      "new_price": 2150100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2669000,
+      "new_price": 2402100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2879000,
+      "new_price": 2591100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 359000,
+      "new_price": 323100
+    },
+    {
+      "sku": "ESTMC26001",
+      "name": "Ngọc Thanh Liễu",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 329000,
+      "new_price": 296100
+    }
+  ],
+  "media_changes": []
+}

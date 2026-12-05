@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:37:38.626Z",
+  "generated_at": "2026-12-05T21:38:57.472Z",
   "summary": {
-    "total": 1940,
-    "downloaded": 1,
-    "skipped": 1939,
-    "converted": 1,
+    "total": 1941,
+    "downloaded": 7,
+    "skipped": 1934,
+    "converted": 7,
     "fallback_original": 0,
     "failed": 0,
-    "pruned": 1,
-    "bytes_total": 20922,
-    "duration_ms": 1699,
+    "pruned": 0,
+    "bytes_total": 102982,
+    "duration_ms": 2021,
     "failures": [],
     "warnings": []
   },
@@ -2810,37 +2810,37 @@
       "updated_at": "2026-11-23T04:11:38.147Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/mint-bo-ga-chun-chan-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/cover.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/cover.webp",
       "sha256": "09c5b5c3c2d9d460a33a5dee04702b092b4676416f709d9260c457cf66cc96cb",
       "bytes": 7112,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "cover",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-23T04:11:38.277Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.086Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/goi-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/img-2.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/img-2.webp",
       "sha256": "69c4e7b3bd46d6286326b9a79191676b59e03b8f2ff085ac958526281fe87bfc",
       "bytes": 5726,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "gallery",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-23T04:11:38.278Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.077Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/ga-detail-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/img-3.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/img-3.webp",
       "sha256": "729daf6f7b884b207a895113ab63bb4b4cdeb8c5333d3511cc113abe9cd25959",
       "bytes": 37284,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "gallery",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-23T04:11:38.431Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.346Z"
     },
     "https://everon.com/upload/ice-dream/giuong-540x600.jpg": {
       "local_path": "assets/img/products/ebgc1820icedream/cover.webp",
@@ -12149,37 +12149,37 @@
       "updated_at": "2026-11-24T07:34:08.827Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/chan-goi-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/img-4.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/img-4.webp",
       "sha256": "52d12af6b776dfd767f7a54e67c01aec142bcfd810e137b8014465edb4fba617",
       "bytes": 8724,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "gallery",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-24T07:34:08.849Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.449Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/mint-full-bo-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/img-5.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/img-5.webp",
       "sha256": "0fe7d5bd9c82ef7ede42a0497b2f906db99c017307cfa130784d9c2a0bb6c080",
       "bytes": 7690,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "gallery",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-24T07:34:08.935Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.471Z"
     },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/2-goi-600x0.jpg": {
-      "local_path": "assets/img/products/mb2301mt/img-6.webp",
+      "local_path": "assets/img/products/ebgct1620mb2301mt/img-6.webp",
       "sha256": "9c5701f458f88a9e2fe9f52b535eed4fdd01293785417c215d2bc29db5f44d78",
       "bytes": 7810,
       "format": "webp",
       "width": 600,
       "height": 600,
       "role": "gallery",
-      "sku": "MB2301MT",
-      "updated_at": "2026-11-24T07:34:09.058Z"
+      "sku": "EBGCT1620MB2301MT",
+      "updated_at": "2026-12-05T21:38:57.452Z"
     },
     "https://everon.com/upload/bst-sac-hoa/lily-mdsm2203/chan-4-mua-2203-5-600x0.jpg": {
       "local_path": "assets/img/products/mdsm2203/img-4.webp",
@@ -21156,6 +21156,17 @@
       "role": "gallery",
       "sku": "CPC25204",
       "updated_at": "2026-12-05T01:31:49.951Z"
+    },
+    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/26-huong-hoang-lan-ept24083/set-ga-phu-3-540x600.jpg": {
+      "local_path": "assets/img/products/ept24083/cover.webp",
+      "sha256": "ccf8b955b50d70e44e3924fc6e1e48d9201d68a64540f8eb67f063c55a75b91f",
+      "bytes": 28636,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPT24083",
+      "updated_at": "2026-12-05T21:38:57.330Z"
     }
   }
 }
