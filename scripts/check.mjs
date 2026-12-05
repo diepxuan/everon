@@ -1233,11 +1233,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 181);
-  check("danh mục: render đủ 181 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 181, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 183);
+  check("danh mục: render đủ 183 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 183, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
   check("danh mục: 32 nhãn Hết hàng", oos === 32, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 181 / 181", byId["result-count"].textContent.includes("181 / 181"));
+  check("danh mục: số lượng hiển thị 183 / 183", byId["result-count"].textContent.includes("183 / 183"));
   check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
@@ -1269,7 +1269,7 @@ async function renderAll(byId, sandbox, expect) {
   col.value = "everon-2027";
   col.dispatch("change");
   await tick(50);
-  check("lọc: Everon 2027 ra 24 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 24);
+  check("lọc: Everon 2027 ra 25 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 25);
   col.value = "bst-chan-ga-2022";
   col.dispatch("change");
   await tick(50);
@@ -1341,7 +1341,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=everon-2027", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: Everon 2027 trên Bộ chăn ga lọc ra 24 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 24);
+  check("?collection=: Everon 2027 trên Bộ chăn ga lọc ra 25 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 25);
   check("?collection=: ô chọn bộ sưu tập đã chọn Everon 2027", byId["filter-collection"].value === "everon-2027");
 }
 {
@@ -1353,7 +1353,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 181", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 181);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 183", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 183);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
