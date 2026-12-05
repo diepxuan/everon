@@ -50,7 +50,7 @@
       '<div class="wrap">',
       '<p class="breadcrumb"><a href="./">Trang chủ</a> / ' + esc(title) + "</p>",
       '<h1 class="page-title">' + esc(title) + "</h1>",
-      '<p class="lead">Đầy đủ ' + count + " mẫu " + esc(title) + ', giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước. Sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>',
+      '<p class="lead">Đầy đủ ' + count + " mẫu " + esc(title) + ', giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước.</p>',
       '<p id="load-error" class="empty" style="display:none"></p>',
       filterSelectsHTML(),
       '<p class="result-count" id="result-count">Đang tải sản phẩm…</p>',
