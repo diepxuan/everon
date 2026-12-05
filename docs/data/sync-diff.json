@@ -1,0 +1,622 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 437,
+  "new_count": 436,
+  "added_count": 0,
+  "added": [],
+  "removed_count": 1,
+  "removed": [
+    "EPT24084"
+  ],
+  "price_changes": [
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "old_price": 1569000,
+      "new_price": 1412100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "old_price": 1549000,
+      "new_price": 1394100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "old_price": 1779000,
+      "new_price": 1601100,
+      "old_discount": 0,
+      "new_discount": 10
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "EPT24083",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EPM22065",
+      "old_status": "out_of_stock",
+      "new_status": "active"
+    },
+    {
+      "sku": "ESP007",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EST22031",
+      "old_status": "active",
+      "new_status": "out_of_stock"
+    },
+    {
+      "sku": "EST22032",
+      "old_status": "out_of_stock",
+      "new_status": "active"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "EPMOC27024",
+      "name": "Dawn",
+      "old_variants": 14,
+      "new_variants": 18
+    },
+    {
+      "sku": "EST24036",
+      "name": "Đêm Tinh Tú",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPT24083",
+      "name": "Diên Vĩ Tỏa Sắc",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM25041",
+      "name": "Đốm Sáng",
+      "old_variants": 20,
+      "new_variants": 15
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "old_variants": 12,
+      "new_variants": 14
+    },
+    {
+      "sku": "EPT24081",
+      "name": "Dòng Thời Gian",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM24067",
+      "name": "Đường Cân Bằng",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM25038",
+      "name": "Đường Sọc Ngang",
+      "old_variants": 17,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPC25035",
+      "name": "Đường Song Song",
+      "old_variants": 23,
+      "new_variants": 21
+    },
+    {
+      "sku": "BSL710",
+      "name": "Dusty",
+      "old_variants": 12,
+      "new_variants": 16
+    },
+    {
+      "sku": "BSL711",
+      "name": "Mist",
+      "old_variants": 3,
+      "new_variants": 7
+    },
+    {
+      "sku": "EPC22056",
+      "name": "EPC22056",
+      "old_variants": 12,
+      "new_variants": 13
+    },
+    {
+      "sku": "EPM22064",
+      "name": "EPM22064",
+      "old_variants": 9,
+      "new_variants": 8
+    },
+    {
+      "sku": "EPM22066",
+      "name": "EPM22066",
+      "old_variants": 4,
+      "new_variants": 3
+    },
+    {
+      "sku": "ESB22052",
+      "name": "ESB22052",
+      "old_variants": 10,
+      "new_variants": 11
+    },
+    {
+      "sku": "ESC22003",
+      "name": "ESC22003",
+      "old_variants": 9,
+      "new_variants": 12
+    },
+    {
+      "sku": "ESM22013",
+      "name": "ESM22013",
+      "old_variants": 13,
+      "new_variants": 12
+    },
+    {
+      "sku": "ESM22014",
+      "name": "ESM22014",
+      "old_variants": 15,
+      "new_variants": 14
+    },
+    {
+      "sku": "ESM22019",
+      "name": "ESM22019",
+      "old_variants": 14,
+      "new_variants": 13
+    },
+    {
+      "sku": "ESTMC27002",
+      "name": "Espirit",
+      "old_variants": 15,
+      "new_variants": 17
+    },
+    {
+      "sku": "EST22030",
+      "name": "EST22030",
+      "old_variants": 9,
+      "new_variants": 8
+    },
+    {
+      "sku": "EST22031",
+      "name": "EST22031",
+      "old_variants": 10,
+      "new_variants": 9
+    },
+    {
+      "sku": "EST22032",
+      "name": "EST22032",
+      "old_variants": 13,
+      "new_variants": 11
+    },
+    {
+      "sku": "ESTMC27011",
+      "name": "Foliage",
+      "old_variants": 14,
+      "new_variants": 16
+    },
+    {
+      "sku": "ESTJ24032",
+      "name": "Giấc Mơ Hoa",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESJ24030",
+      "name": "Giấc Mơ Mây",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM25012",
+      "name": "Giao Lộ Hy Vọng",
+      "old_variants": 17,
+      "new_variants": 16
+    },
+    {
+      "sku": "BPC702",
+      "name": "Gingham",
+      "old_variants": 3,
+      "new_variants": 4
+    },
+    {
+      "sku": "ESTC27001",
+      "name": "Ginkgo",
+      "old_variants": 13,
+      "new_variants": 14
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "old_variants": 15,
+      "new_variants": 19
+    },
+    {
+      "sku": "EPTC27021",
+      "name": "Herb",
+      "old_variants": 12,
+      "new_variants": 16
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "old_variants": 13,
+      "new_variants": 17
+    },
+    {
+      "sku": "EPM23067",
+      "name": "Hoa Ban Trắng",
+      "old_variants": 25,
+      "new_variants": 23
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1569000,
+      "new_price": 1412100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1669000,
+      "new_price": 1502100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2209000,
+      "new_price": 1988100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4609000,
+      "new_price": 4148100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 929000,
+      "new_price": 836100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1579000,
+      "new_price": 1421100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2159000,
+      "new_price": 1943100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2519000,
+      "new_price": 2267100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 319000,
+      "new_price": 287100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 219000,
+      "new_price": 197100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "ESM26004",
+      "name": "Đồng ca hoa cỏ",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 209000,
+      "new_price": 188100
+    },
+    {
+      "sku": "EPC25035",
+      "name": "Đường Song Song",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2099000,
+      "new_price": 1784150
+    },
+    {
+      "sku": "ESM22013",
+      "name": "ESM22013",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 1314500,
+      "new_price": 2390000
+    },
+    {
+      "sku": "EST22031",
+      "name": "EST22031",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 1589500,
+      "new_price": 2890000
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1549000,
+      "new_price": 1394100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1649000,
+      "new_price": 1484100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1839000,
+      "new_price": 1655100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2289000,
+      "new_price": 2060100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4549000,
+      "new_price": 4094100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5169000,
+      "new_price": 4652100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 899000,
+      "new_price": 809100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2259000,
+      "new_price": 2033100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2409000,
+      "new_price": 2168100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2599000,
+      "new_price": 2339100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 229000,
+      "new_price": 206100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "ESB26010",
+      "name": "Gợn sóng biếc",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 199000,
+      "new_price": 179100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1779000,
+      "new_price": 1601100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2429000,
+      "new_price": 2186100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 5029000,
+      "new_price": 4526100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 5139000,
+      "new_price": 4625100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5589000,
+      "new_price": 5030100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1109000,
+      "new_price": 998100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1759000,
+      "new_price": 1583100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2309000,
+      "new_price": 2078100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2559000,
+      "new_price": 2303100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2769000,
+      "new_price": 2492100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 339000,
+      "new_price": 305100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 309000,
+      "new_price": 278100
+    },
+    {
+      "sku": "ESTJ26008",
+      "name": "Herringbone",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 229000,
+      "new_price": 206100
+    }
+  ],
+  "media_changes": [
+    {
+      "sku": "EPT24083",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/25-ept24084-dien-vi-toa-sac-1/set-goi-ga-chun-chan-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/26-huong-hoang-lan-ept24083/set-ga-phu-3-540x600.jpg"
+      ]
+    }
+  ]
+}
