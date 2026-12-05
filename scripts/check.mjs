@@ -716,6 +716,25 @@ check("UX: childCategories lấy cùng group",
   check("build: có --check mode phát hiện docs/ lệch",
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
+/* ---------- Bug gộp nhầm SKU (sửa 2026-12-05) ----------
+   coreSku() cũ chỉ lấy phần đuôi .sku -> nhiều SP khác loại về cùng khoá;
+   EPM25028 có 4 URL nguồn nhưng data chỉ 2 SKU. Kiểm: splitSku/resolveSku
+   tồn tại, và SKU trong data luôn DUY NHẤT (không được trùng). */
+{
+  const scrapeSrc = String(readFileSync(join(repoRoot, "scripts/sync/scrape-full.mjs"), "utf8"));
+  check("SKU: có splitSku() tách prefix loại", scrapeSrc.includes("function splitSku"));
+  check("SKU: có resolveSku() + buildSharedPrefixMap()",
+    scrapeSrc.includes("function resolveSku") && scrapeSrc.includes("function buildSharedPrefixMap"));
+  check("SKU: lưu source.raw_sku để lần sau phân biệt được nhóm trùng",
+    scrapeSrc.includes("raw_sku: rawSkuCandidate"));
+  check("SKU: có script chẩn đoán verify-sku.js",
+    existsSync(join(repoRoot, "scripts/sync/verify-sku.js")));
+  const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
+  const _seen = new Set();
+  const _dup = [];
+  for (const p of _prods) { if (_seen.has(p.sku)) _dup.push(p.sku); _seen.add(p.sku); }
+  check("SKU: không có SKU trùng trong products.json", _dup.length === 0, _dup.slice(0, 3).join(", "));
+}
 check("CI: có workflow check.yml chạy gate", existsSync(join(repoRoot, ".github/workflows/check.yml")));
 /* Không được có href="tel:" rỗng — app.js điền sau nhưng bot/khách chưa tải
    JS thấy link hỏng (đo live 2026-12-01: 2 href="tel:" rỗng ở MỌI trang + 8
@@ -1233,11 +1252,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 181);
-  check("danh mục: render đủ 181 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 181, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 183);
+  check("danh mục: render đủ 183 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 183, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
   check("danh mục: 32 nhãn Hết hàng", oos === 32, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 181 / 181", byId["result-count"].textContent.includes("181 / 181"));
+  check("danh mục: số lượng hiển thị 183 / 183", byId["result-count"].textContent.includes("183 / 183"));
   check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
@@ -1269,7 +1288,7 @@ async function renderAll(byId, sandbox, expect) {
   col.value = "everon-2027";
   col.dispatch("change");
   await tick(50);
-  check("lọc: Everon 2027 ra 24 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 24);
+  check("lọc: Everon 2027 ra 25 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 25);
   col.value = "bst-chan-ga-2022";
   col.dispatch("change");
   await tick(50);
@@ -1341,7 +1360,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=everon-2027", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: Everon 2027 trên Bộ chăn ga lọc ra 24 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 24);
+  check("?collection=: Everon 2027 trên Bộ chăn ga lọc ra 25 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 25);
   check("?collection=: ô chọn bộ sưu tập đã chọn Everon 2027", byId["filter-collection"].value === "everon-2027");
 }
 {
@@ -1353,7 +1372,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 181", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 181);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 183", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 183);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
