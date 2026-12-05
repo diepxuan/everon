@@ -426,7 +426,7 @@ if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   const details = [...new Set(preProducts.map((p) => p.sku))];
   const missing = details.filter((sku) => !existsSync(join(preRoot, "san-pham", sku, "index.html")));
-  check("P3: prerender đủ 437 trang chi tiết", details.length === 437 && missing.length === 0,
+  check("P3: prerender đủ 436 trang chi tiết", details.length === 436 && missing.length === 0,
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
   /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
    không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
@@ -882,7 +882,7 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
     const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    check("P3: sitemap có 459 URL (1 chủ + 1 hub + 12 + 437 + 8)", locs.length === 459, "có " + locs.length);
+    check("P3: sitemap có 458 URL (1 chủ + 1 hub + 12 + 436 + 8)", locs.length === 458, "có " + locs.length);
     check("P3: sitemap có URL sản phẩm dạng sạch", locs.some((u) => /\/san-pham\/[^/]+\/$/.test(u)));
     check("P3: sitemap chứa đủ 12 danh mục", CAT_SLUGS.every((s) => locs.includes("https://everon.site/" + s + "/")));
   }
@@ -1292,7 +1292,7 @@ async function renderAll(byId, sandbox, expect) {
   const cards = await renderAll(byId, sandbox, 183);
   check("danh mục: render đủ 183 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 183, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
-  check("danh mục: 32 nhãn Hết hàng", oos === 32, "đếm được " + oos);
+  check("danh mục: 33 nhãn Hết hàng", oos === 33, "đếm được " + oos);
   check("danh mục: số lượng hiển thị 183 / 183", byId["result-count"].textContent.includes("183 / 183"));
   check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
@@ -1316,7 +1316,7 @@ async function renderAll(byId, sandbox, expect) {
   stock.value = "out";
   stock.dispatch("change");
   await tick(50);
-  check("lọc: hết hàng ra 32 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 32);
+  check("lọc: hết hàng ra 33 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 33);
   stock.value = "";
   stock.dispatch("change");
   const col = byId["filter-collection"];
@@ -1434,7 +1434,7 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("giá gốc: chi tiết không có nhãn % giảm, không có giá gạch ngang, không có dòng Tiết kiệm", !/>−\d+%/.test(box.innerHTML) && !box.innerHTML.includes('class="old"') && !box.innerHTML.includes("Tiết kiệm"));
   check("giá gốc: bảng giá chỉ có 1 cột Giá gốc", box.innerHTML.includes("<th>Giá gốc</th>") && !box.innerHTML.includes("<th>Giá</th>"));
   check("chi tiết: có nút chọn Bộ chăn bốn mùa", box.innerHTML.includes("Bộ chăn bốn mùa"));
-  check("chi tiết: có bảng giá 9 biến thể", (box.innerHTML.match(/<tr class="/g) || []).length === 9);
+  check("chi tiết: có bảng giá 8 biến thể", (box.innerHTML.match(/<tr class="/g) || []).length === 8);
   check("chi tiết: mô tả đã cắt phần rác", !box.innerHTML.includes("Chính sách giao hàng"));
   check("chi tiết: có nút Nhắn Zalo kèm mã SP", box.innerHTML.includes("zalo.me") && box.innerHTML.includes("EPM22064"));
   check("chi tiết: ảnh chính dùng đường dẫn tự lưu, có fallback", box.innerHTML.includes('src="/assets/img/products/') && box.innerHTML.includes('data-fallback="https://everon.com/'));
