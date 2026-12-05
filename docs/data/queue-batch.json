@@ -1,0 +1,83 @@
+{
+  "last_chunk": false,
+  "batch_size": 60,
+  "total_unmarked": 552,
+  "total": 735,
+  "categories": [
+    {
+      "id": "tre-em",
+      "urls": [
+        "https://everon.com/san-pham/vu-dieu-diu-dang-cpm25203",
+        "https://everon.com/san-pham/vuon-thu-tinh-nghich-cpc25204"
+      ]
+    },
+    {
+      "id": "bo-chan-ga-artemis",
+      "urls": [
+        "https://everon.com/san-pham/apricot-ashm24101",
+        "https://everon.com/san-pham/ashm22101",
+        "https://everon.com/san-pham/ashm22102",
+        "https://everon.com/san-pham/ashm22103",
+        "https://everon.com/san-pham/ashm22104",
+        "https://everon.com/san-pham/baroque-asbms27101",
+        "https://everon.com/san-pham/baroque-ashm24102",
+        "https://everon.com/san-pham/crane-ashm23101",
+        "https://everon.com/san-pham/cung-dien-bach-kim-asbm26101",
+        "https://everon.com/san-pham/fresh-flowers-ashm23104",
+        "https://everon.com/san-pham/khuc-baroque-long-lay-asbm26104",
+        "https://everon.com/san-pham/lau-dai-trang-le-ashm25102",
+        "https://everon.com/san-pham/luxe-mirror-ashm24103",
+        "https://everon.com/san-pham/mau-don-vinh-cuu-asme25103",
+        "https://everon.com/san-pham/ngoc-trai-ascd26103",
+        "https://everon.com/san-pham/ottoman-ashm23102",
+        "https://everon.com/san-pham/pink-peony-ashm23103",
+        "https://everon.com/san-pham/secret-garden-ashm24104",
+        "https://everon.com/san-pham/sunflower-ascj27102-1",
+        "https://everon.com/san-pham/the-crown-ashm24105",
+        "https://everon.com/san-pham/thien-ha-cao-quy-ashm25101",
+        "https://everon.com/san-pham/victory-ashm23105",
+        "https://everon.com/san-pham/white-blossom-ashm23106"
+      ]
+    },
+    {
+      "id": "bo-chan-ga",
+      "urls": [
+        "https://everon.com/san-pham/am-thanh-dong-hoa-esm24013",
+        "https://everon.com/san-pham/anh-duong-lap-lanh-ept25015",
+        "https://everon.com/san-pham/ankara-20-est23031",
+        "https://everon.com/san-pham/art-decor-estj27017",
+        "https://everon.com/san-pham/beech-epc27027",
+        "https://everon.com/san-pham/binh-minh-hong-epm24068",
+        "https://everon.com/san-pham/black-pink-estr23051",
+        "https://everon.com/san-pham/blue-mb2302bl",
+        "https://everon.com/san-pham/blush-esmoc27008",
+        "https://everon.com/san-pham/bo-chan-ga-maison",
+        "https://everon.com/san-pham/bo-ga-lam-mat-ice-dream",
+        "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn",
+        "https://everon.com/san-pham/bo-tra-my-khoe-huong-epm24063",
+        "https://everon.com/san-pham/broderie-estmc27003",
+        "https://everon.com/san-pham/cam-chuong-do-estc26007",
+        "https://everon.com/san-pham/canh-dong-vang-estmc26006",
+        "https://everon.com/san-pham/canh-hoa-vang-est25040",
+        "https://everon.com/san-pham/canh-rung-hy-vong-epbc25025",
+        "https://everon.com/san-pham/cario-epc23044",
+        "https://everon.com/san-pham/chan-troi-xanh-esm24014",
+        "https://everon.com/san-pham/chang-vang-eptc26017",
+        "https://everon.com/san-pham/cherry-red-epm23061",
+        "https://everon.com/san-pham/chum-la-tinh-te-epm25026",
+        "https://everon.com/san-pham/citrus-eptmc27022",
+        "https://everon.com/san-pham/cloud-bsl713",
+        "https://everon.com/san-pham/coastal-epc27036",
+        "https://everon.com/san-pham/con-duong-moi-epm25013",
+        "https://everon.com/san-pham/cottage-eptmc27028",
+        "https://everon.com/san-pham/coventry-epm23066",
+        "https://everon.com/san-pham/creamy-white-esm23012",
+        "https://everon.com/san-pham/cuc-hoa-mi-mdsm2201b",
+        "https://everon.com/san-pham/cuoc-phieu-luu-cua-co-dai-ba-sung-cpc26204",
+        "https://everon.com/san-pham/dai-mau-manh-me-epm25043",
+        "https://everon.com/san-pham/dai-mong-mo-epm24065-177",
+        "https://everon.com/san-pham/dai-sang-trang-epm24062"
+      ]
+    }
+  ]
+}
