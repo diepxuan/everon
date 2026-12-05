@@ -194,7 +194,7 @@ function categoryContent(cat) {
     <!-- "Bạn đã xem": app.js render vào đây từ localStorage, KHÔNG trộn vào
          #product-grid để thứ tự xếp hạng chính luôn ổn định. -->
     <div id="seen-mount" style="display:none"></div>
-    <p class="result-count" id="result-count">Hiển thị ${items.length} / ${items.length} sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <p class="result-count" id="result-count">${items.length} / ${items.length} sản phẩm</p>
     <div class="grid" id="product-grid">
 ${items.slice(0, CATEGORY_CARDS).map(cardHTML).join("\n")}
     </div>

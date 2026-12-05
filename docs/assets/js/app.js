@@ -946,11 +946,9 @@
       else if (window.EveronRank) list = window.EveronRank.rank(list, catId);
 
       chunker.setList(list);
-      countEl.textContent =
-        "Hiển thị " + list.length + " / " + products.length + " sản phẩm" +
-        (list.some(isOOS) || stock !== "in"
-          ? " — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”."
-          : ".");
+      /* Bộ đếm chỉ nêu số lượng. Nhãn "Hết hàng" đã nằm ngay trên từng thẻ
+         sản phẩm nên không cần nhắc lại ở đây (Sếp yêu cầu 2026-12-05). */
+      countEl.textContent = list.length + " / " + products.length + " sản phẩm";
       renderSeen();
       emptyEl.style.display = list.length ? "none" : "block";
     }

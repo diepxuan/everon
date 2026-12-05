@@ -1056,6 +1056,13 @@ for (const exp of EXPECTED_CATEGORIES) {
      ở #result-count dạng số liệu thật, lặp lại trong lead là thừa. */
   check("trang danh mục: " + exp.slug + " lead ghi đúng số SP",
     src.includes("Đầy đủ " + exp.count + " mẫu"));
+  /* Bộ đếm chỉ nêu SỐ LƯỢNG "N / M sản phẩm" (Sếp yêu cầu 2026-12-05) —
+     không kèm câu giải thích hết hàng, vì nhãn "Hết hàng" đã nằm trên
+     từng thẻ. */
+  check("trang danh mục: " + exp.slug + " bộ đếm dạng 'N / M sản phẩm'",
+    new RegExp('id="result-count">' + exp.count + " / " + exp.count + " sản phẩm<").test(src));
+  check("trang danh mục: " + exp.slug + " bộ đếm KHÔNG kèm câu hết hàng",
+    !/id="result-count">[^<]*hết hàng/.test(src));
   check("trang danh mục: " + exp.slug + " lead KHÔNG lặp câu 'hết hàng vẫn hiển thị'",
     !/<p class="lead">[^<]*Hết hàng/.test(src));
   check("trang danh mục: " + exp.slug + " có ô lọc loại ẩn #filter-type-wrap", src.includes('id="filter-type-wrap"') && src.includes('id="filter-type"'));
