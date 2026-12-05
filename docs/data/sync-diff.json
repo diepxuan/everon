@@ -1,0 +1,798 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 437,
+  "new_count": 437,
+  "added_count": 4,
+  "added": [
+    "EBGCT2022MB2302BL",
+    "IBGCT1620MDFR",
+    "EBGC1820ICEDREAM",
+    "EBGCT1620MDSM2201B"
+  ],
+  "removed_count": 4,
+  "removed": [
+    "MAISON",
+    "ICEDREAM",
+    "MDSM2201B",
+    "MB2302BL"
+  ],
+  "price_changes": [
+    {
+      "sku": "CPM25203",
+      "name": "Vũ Điệu Dịu Dàng",
+      "old_price": 2199000,
+      "new_price": 2179000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "CPC25204",
+      "name": "Vườn Thú Tinh Nghịch",
+      "old_price": 2199000,
+      "new_price": 2029000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "old_price": 1549000,
+      "new_price": 1394100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "old_price": 1799000,
+      "new_price": 1619100,
+      "old_discount": 0,
+      "new_discount": 10
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "old_price": 1679000,
+      "new_price": 1511100,
+      "old_discount": 0,
+      "new_discount": 10
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "CPM25203",
+      "old_status": "out_of_stock",
+      "new_status": "active"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "CPM25203",
+      "name": "Vũ Điệu Dịu Dàng",
+      "old_variants": 1,
+      "new_variants": 15
+    },
+    {
+      "sku": "CPC25204",
+      "name": "Vườn Thú Tinh Nghịch",
+      "old_variants": 1,
+      "new_variants": 14
+    },
+    {
+      "sku": "ASHM24101",
+      "name": "Apricot",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM22101",
+      "name": "ASHM22101",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM22102",
+      "name": "ASHM22102",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM22103",
+      "name": "ASHM22103",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASBMS27101",
+      "name": "Baroque",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM24102",
+      "name": "Baroque",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23101",
+      "name": "Crane",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASBM26101",
+      "name": "Cung điện Bạch Kim",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23104",
+      "name": "Fresh Flowers",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASBM26104",
+      "name": "Khúc Baroque Lộng Lẫy",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM24103",
+      "name": "Luxe Mirror",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASME25103",
+      "name": "Mẫu Đơn Vĩnh Cửu",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASCD26103",
+      "name": "Ngọc Trai",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23102",
+      "name": "Ottoman",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23103",
+      "name": "Pink Peony",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM24104",
+      "name": "Secret Garden",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASCJ27102",
+      "name": "Sunflower",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM24105",
+      "name": "The Crown",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM25101",
+      "name": "Thiên Hà Cao Quý",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23105",
+      "name": "Victory",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ASHM23106",
+      "name": "White Blossom",
+      "old_variants": 3,
+      "new_variants": 2
+    },
+    {
+      "sku": "ESM24013",
+      "name": "Âm Thanh Đồng Hoa",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPT25015",
+      "name": "Ánh Dương Lấp Lánh",
+      "old_variants": 14,
+      "new_variants": 13
+    },
+    {
+      "sku": "EST23031",
+      "name": "Ankara 2.0",
+      "old_variants": 26,
+      "new_variants": 25
+    },
+    {
+      "sku": "ESTJ27017",
+      "name": "Art Decor",
+      "old_variants": 13,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPC27027",
+      "name": "Beech",
+      "old_variants": 41,
+      "new_variants": 20
+    },
+    {
+      "sku": "EPM24068",
+      "name": "Bình Minh Hồng",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTR23051",
+      "name": "Black Pink",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESMOC27008",
+      "name": "Blush",
+      "old_variants": 12,
+      "new_variants": 14
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Trà My Khoe Hương",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESTMC27003",
+      "name": "Broderie",
+      "old_variants": 13,
+      "new_variants": 14
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "old_variants": 15,
+      "new_variants": 17
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "old_variants": 14,
+      "new_variants": 18
+    },
+    {
+      "sku": "EST25040",
+      "name": "Cánh Hoa Vàng",
+      "old_variants": 20,
+      "new_variants": 18
+    },
+    {
+      "sku": "EPC23044",
+      "name": "Cairo",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "ESM24014",
+      "name": "Chân Trời Xanh",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "old_variants": 13,
+      "new_variants": 15
+    },
+    {
+      "sku": "EPTMC27022",
+      "name": "Citrus",
+      "old_variants": 10,
+      "new_variants": 12
+    },
+    {
+      "sku": "BSL713",
+      "name": "Cloud",
+      "old_variants": 12,
+      "new_variants": 14
+    },
+    {
+      "sku": "EPC27036",
+      "name": "Coastal",
+      "old_variants": 13,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPM25013",
+      "name": "Con Đường Mới",
+      "old_variants": 14,
+      "new_variants": 12
+    },
+    {
+      "sku": "EPTMC27028",
+      "name": "Cottage",
+      "old_variants": 16,
+      "new_variants": 19
+    },
+    {
+      "sku": "EPM23066",
+      "name": "Coventry",
+      "old_variants": 26,
+      "new_variants": 25
+    },
+    {
+      "sku": "ESM23012",
+      "name": "Creamy White",
+      "old_variants": 25,
+      "new_variants": 24
+    },
+    {
+      "sku": "CPC26204",
+      "name": "Cuộc phiêu lưu của Cổ Dài & Ba Sừng",
+      "old_variants": 25,
+      "new_variants": 10
+    },
+    {
+      "sku": "EPM25043",
+      "name": "Dải Màu Mạnh Mẽ",
+      "old_variants": 21,
+      "new_variants": 19
+    },
+    {
+      "sku": "EPM24065",
+      "name": "Dải Mộng Mơ",
+      "old_variants": 27,
+      "new_variants": 26
+    },
+    {
+      "sku": "EPM24062",
+      "name": "Dải Sáng Trắng",
+      "old_variants": 27,
+      "new_variants": 26
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "EPT25015",
+      "name": "Ánh Dương Lấp Lánh",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2299000,
+      "new_price": 1954150
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Trà My Khoe Hương",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2336650,
+      "new_price": 2749000
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Trà My Khoe Hương",
+      "set_type": "Vỏ chăn",
+      "size": "180x200",
+      "old_price": 1571650,
+      "new_price": 1849000
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Trà My Khoe Hương",
+      "set_type": "Vỏ chăn",
+      "size": "200x220",
+      "old_price": 1996650,
+      "new_price": 2349000
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Trà My Khoe Hương",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 254150,
+      "new_price": 299000
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1549000,
+      "new_price": 1394100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 1839000,
+      "new_price": 1655100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2289000,
+      "new_price": 2060100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4549000,
+      "new_price": 4094100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 4749000,
+      "new_price": 4274100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5169000,
+      "new_price": 4652100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 899000,
+      "new_price": 809100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1639000,
+      "new_price": 1475100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2259000,
+      "new_price": 2033100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2409000,
+      "new_price": 2168100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2599000,
+      "new_price": 2339100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 229000,
+      "new_price": 206100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "ESTC26007",
+      "name": "Cẩm chướng đỏ",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 199000,
+      "new_price": 179100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1799000,
+      "new_price": 1619100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 2159000,
+      "new_price": 1943100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2539000,
+      "new_price": 2285100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 5329000,
+      "new_price": 4796100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga phủ",
+      "size": "160x200",
+      "old_price": 5459000,
+      "new_price": 4913100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5899000,
+      "new_price": 5309100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1079000,
+      "new_price": 971100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1819000,
+      "new_price": 1637100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2389000,
+      "new_price": 2150100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2669000,
+      "new_price": 2402100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2879000,
+      "new_price": 2591100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 359000,
+      "new_price": 323100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 329000,
+      "new_price": 296100
+    },
+    {
+      "sku": "ESTMC26006",
+      "name": "Cánh đồng vàng",
+      "set_type": "Vỏ gối nằm",
+      "size": "35x50",
+      "old_price": 219000,
+      "new_price": 197100
+    },
+    {
+      "sku": "EST25040",
+      "name": "Cánh Hoa Vàng",
+      "set_type": "Chăn bốn mùa",
+      "size": "200x220",
+      "old_price": 2099000,
+      "new_price": 1784150
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun",
+      "size": "160x200",
+      "old_price": 1679000,
+      "new_price": 1511100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun",
+      "size": "180x200",
+      "old_price": 1819000,
+      "new_price": 1637100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun",
+      "size": "200x220",
+      "old_price": 2039000,
+      "new_price": 1835100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun chần",
+      "size": "160x200",
+      "old_price": 2329000,
+      "new_price": 2096100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun chần bốn mùa",
+      "size": "160x200",
+      "old_price": 4529000,
+      "new_price": 4076100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ chăn bốn mùa",
+      "size": "160x200",
+      "old_price": 5129000,
+      "new_price": 4616100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Ga chun",
+      "size": "160x200",
+      "old_price": 1109000,
+      "new_price": 998100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Ga chun chần",
+      "size": "160x200",
+      "old_price": 1749000,
+      "new_price": 1574100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Ga phủ",
+      "size": "160x200",
+      "old_price": 2349000,
+      "new_price": 2114100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun chần",
+      "size": "180x200",
+      "old_price": 2479000,
+      "new_price": 2231100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Bộ ga chun chần",
+      "size": "200x220",
+      "old_price": 2689000,
+      "new_price": 2420100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 289000,
+      "new_price": 260100
+    },
+    {
+      "sku": "EPTC26017",
+      "name": "Chạng Vạng",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 289000,
+      "new_price": 260100
+    }
+  ],
+  "media_changes": [
+    {
+      "sku": "CPM25203",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/cpm25203/e1786-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1758-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1776-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1771-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e0334-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1811-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/cpm-25203-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/cpm-25203-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e0384-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e0376-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/cpm25203/e1795-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpm25203/e1802-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "CPC25204",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/cpc25204/e1441-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1375-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1387-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e0076-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1344-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1348-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/epm-25204-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/epm-25204-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e0128-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e0120-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/cpc25204/e1406-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1425-600x0.jpg",
+        "https://everon.com/upload/bst-2025/cpc25204/e1422-600x0.jpg"
+      ]
+    }
+  ]
+}
