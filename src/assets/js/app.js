@@ -666,19 +666,131 @@
   }
 
   /* ---------- trang chủ ---------- */
+  /* ---------- Tải bất tận: render theo đợt 48 ----------
+     Factory dùng chung cho TRANG CHỦ (#featured-grid) và TRANG DANH MỤC
+     (#product-grid). Mỗi lưới có state riêng (shown/sentinel/observer)
+     nên không giẫm lên nhau.
+     - IntersectionObserver trên sentinel cuối lưới (1 observer, không
+       scroll listener).
+     - HTML tĩnh vẫn 48 card cho bot (trang danh mục) — SEO không đổi.
+     - Ảnh đã loading="lazy" nên chỉ tải khi vào khung nhìn. */
+  var CHUNK = 48;
+  function makeChunkedGrid(gridEl, site) {
+    var shown = 0;
+    var currentList = [];
+    var sentinel = null;
+    var observer = null;
+
+    function renderChunk() {
+      if (shown >= currentList.length) {
+        if (sentinel) sentinel.textContent = currentList.length ? "Đã xem hết " + currentList.length + " sản phẩm." : "";
+        return;
+      }
+      var end = Math.min(shown + CHUNK, currentList.length);
+      var frag = currentList.slice(shown, end).map(function (p) { return cardHTML(p, site); }).join("\n");
+      if (shown === 0) gridEl.innerHTML = frag;
+      else gridEl.insertAdjacentHTML("beforeend", frag);
+      bindImageFallbacks(gridEl);
+      shown = end;
+      if (sentinel) {
+        sentinel.textContent = shown < currentList.length
+          ? "Đang tải thêm… (" + shown + "/" + currentList.length + ")"
+          : "Đã xem hết " + currentList.length + " sản phẩm.";
+      }
+    }
+
+    /* Render phần còn lại một lượt (khi không gắn được sentinel). */
+    function renderChunkAll() {
+      if (shown >= currentList.length) return;
+      var frag = currentList.slice(shown).map(function (p) { return cardHTML(p, site); }).join("\n");
+      if (shown === 0) gridEl.innerHTML = frag;
+      else gridEl.insertAdjacentHTML("beforeend", frag);
+      bindImageFallbacks(gridEl);
+      shown = currentList.length;
+    }
+
+    function ensureSentinel() {
+      if (sentinel && sentinel.parentNode) return;
+      var host = gridEl && gridEl.parentNode;
+      if (!host || !host.appendChild) { sentinel = null; renderChunkAll(); return; }
+      sentinel = document.createElement("div");
+      sentinel.id = "load-more";
+      sentinel.className = "load-more";
+      sentinel.setAttribute("aria-live", "polite");
+      host.appendChild(sentinel);
+      if (typeof IntersectionObserver === "function") {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) renderChunk(); });
+        }, { rootMargin: "400px 0px" });
+        observer.observe(sentinel);
+      } else {
+        /* Fallback trình duyệt cũ: bấm sentinel để tải thêm. */
+        sentinel.addEventListener("click", renderChunk);
+        sentinel.style.cursor = "pointer";
+      }
+    }
+
+    function setList(list) {
+      currentList = list;
+      shown = 0;
+      gridEl.innerHTML = "";
+      if (observer && sentinel) { observer.unobserve(sentinel); }
+      if (observer) { observer.disconnect && observer.disconnect(); observer = null; }
+      sentinel = null;
+      ensureSentinel();
+      renderChunk();
+    }
+
+    /* Trang chủ: đã render sẵn 8 card nổi bật, chỉ cần nối phần còn lại
+       theo đợt. `offset` = số card đã có trong lưới. */
+    function setListPreserving(list, offset) {
+      currentList = list;
+      shown = offset || 0;
+      if (observer && sentinel) { observer.unobserve(sentinel); }
+      if (observer) { observer.disconnect && observer.disconnect(); observer = null; }
+      sentinel = null;
+      ensureSentinel();
+      if (sentinel) {
+        sentinel.textContent = shown < currentList.length
+          ? "Đang tải thêm… (" + shown + "/" + currentList.length + ")"
+          : "";
+      }
+    }
+
+    return {
+      setList: setList,
+      setListPreserving: setListPreserving,
+      renderChunk: renderChunk,
+      count: function () { return currentList.length; },
+    };
+  }
+
   function initHome(data) {
     var site = data.site;
     var grid = document.getElementById("featured-grid");
-    if (grid) {
-      /* Trước đây chọn 8 mẫu giảm giá sâu nhất; nay site chỉ hiện giá gốc
-         nên chọn 8 mẫu đầu tiên theo tên A–Z, trung lập và ổn định. */
-      var featured = data.products
-        .slice()
-        .sort(function (a, b) { return a.name < b.name ? -1 : 1; })
-        .slice(0, 8);
-      grid.innerHTML = featured.map(function (p) { return cardHTML(p, site); }).join("\n");
-      bindImageFallbacks(grid);
-    }
+    if (!grid) return;
+
+    /* 8 sản phẩm đầu trang chủ lấy theo XẾP HẠNG của rank.js (cùng công thức
+       với "Mặc định" ở trang danh mục): còn hàng > mới > giảm giá > đủ ảnh >
+       đủ thông tin, cộng đa dạng họa tiết + xoay vòng theo GIỜ.
+       Trước đây sort A–Z nên mỗi lần vào đều thấy đúng 8 mẫu cũ, phần lớn
+       không còn hàng hoặc không phải mẫu mới. */
+    var ranked = window.EveronRank
+      ? window.EveronRank.rank(data.products.slice(), "__home__", { diversify: true })
+      : data.products.slice();
+
+    /* 8 mẫu nổi bật (hàng đầu), rồi nối phần còn lại để cuộn xem tiếp.
+       Không cắt cứng 8: khách cuộn là xem được toàn bộ catalog ngay trang
+       chủ, giống trang danh mục. */
+    var featured = ranked.slice(0, 8);
+    var rest = ranked.slice(8);
+    grid.innerHTML = featured.map(function (p) { return cardHTML(p, site); }).join("\n");
+    bindImageFallbacks(grid);
+
+    /* Tải bất tận cho phần còn lại: dùng chung factory makeChunkedGrid.
+       Lưới trang chủ đã có sẵn 8 card nên truyền state ban đầu = 8. */
+    var chunker = makeChunkedGrid(grid, site);
+    if (rest.length) chunker.setListPreserving(rest, featured.length);
   }
 
   /* ---------- trang danh mục ---------- */
@@ -699,6 +811,7 @@
       return (p.category_ids || []).indexOf(catId) !== -1;
     });
     var grid = document.getElementById("product-grid");
+    var chunker = makeChunkedGrid(grid, site);
     var countEl = document.getElementById("result-count");
     var emptyEl = document.getElementById("empty-state");
     var qInput = document.getElementById("filter-q");
@@ -785,88 +898,6 @@
       if (headerQ) headerQ.value = qParam;
     }
 
-    /* ---------- Tải bất tận: render theo đợt 48 (Sếp chốt) ----------
-       HTML tĩnh đã có 48 card cho bot; khách xem dần từng đợt để máy yếu
-       không phải dựng 181 card cùng lúc.
-       - IntersectionObserver trên sentinel cuối lưới (1 observer, không
-         scroll listener).
-       - Reset về đợt 1 mỗi khi đổi bộ lọc / sắp xếp / danh mục.
-       - Ảnh đã loading="lazy" nên chỉ tải khi vào khung nhìn. */
-    var CHUNK = 48;
-    var shown = 0;
-    var currentList = [];
-    var sentinel = null;
-    var observer = null;
-
-    function renderChunk() {
-      if (shown >= currentList.length) {
-        if (sentinel) sentinel.textContent = currentList.length ? "Đã xem hết " + currentList.length + " sản phẩm." : "";
-        return;
-      }
-      var end = Math.min(shown + CHUNK, currentList.length);
-      var frag = currentList.slice(shown, end).map(function (p) { return cardHTML(p, site); }).join("\n");
-      if (shown === 0) grid.innerHTML = frag;
-      else grid.insertAdjacentHTML("beforeend", frag);
-      bindImageFallbacks(grid);
-      shown = end;
-      if (sentinel) {
-        sentinel.textContent = shown < currentList.length
-          ? "Đang tải thêm… (" + shown + "/" + currentList.length + ")"
-          : "Đã xem hết " + currentList.length + " sản phẩm.";
-      }
-    }
-
-    /* Render phần còn lại một lượt (dùng khi không gắn được sentinel). */
-    function renderChunkAll() {
-      if (shown >= currentList.length) return;
-      var frag = currentList.slice(shown).map(function (p) { return cardHTML(p, site); }).join("\n");
-      if (shown === 0) grid.innerHTML = frag;
-      else grid.insertAdjacentHTML("beforeend", frag);
-      bindImageFallbacks(grid);
-      shown = currentList.length;
-    }
-
-    function ensureSentinel() {
-      if (sentinel && sentinel.parentNode) return;
-      /* Chỉ appendChild — KHÔNG dùng parentNode.insertBefore: DOM mô phỏng
-         trong check.mjs không có insertBefore, và tải bất tận chỉ là tăng
-         cường: thiếu sentinel thì vẫn phải render đợt đầu bình thường. */
-      var host = grid && grid.parentNode;
-      if (!host || !host.appendChild) {
-        /* Môi trường không có DOM thật (test, DOM mô phỏng): không có nơi
-           gắn sentinel. Render HẾT ngay thay vì chỉ 48 — nếu để 48 thì mất
-           sản phẩm mà khách không có cách nào xem tiếp. */
-        sentinel = null;
-        renderChunkAll();
-        return;
-      }
-      sentinel = document.createElement("div");
-      /* id cố định để test (check.mjs) lấy được như mọi phần tử khác. */
-      sentinel.id = "load-more";
-      sentinel.className = "load-more";
-      sentinel.setAttribute("aria-live", "polite");
-      host.appendChild(sentinel);
-      if (typeof IntersectionObserver === "function") {
-        observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) renderChunk(); });
-        }, { rootMargin: "400px 0px" });
-        observer.observe(sentinel);
-      } else {
-        /* Fallback trình duyệt cũ: nút bấm thay vì quan sát. */
-        sentinel.addEventListener("click", renderChunk);
-        sentinel.style.cursor = "pointer";
-      }
-    }
-
-    function resetChunks() {
-      shown = 0;
-      grid.innerHTML = "";
-      if (observer && sentinel) { observer.unobserve(sentinel); }
-      if (observer) { observer.disconnect && observer.disconnect(); observer = null; }
-      sentinel = null;
-      ensureSentinel();
-    }
-
     /* ---------- "Bạn đã xem" (localStorage) ----------
        Ghi sku khi mở trang chi tiết; ở danh mục thì tách thành khối riêng
        phía trên, KHÔNG trộn vào thứ tự chính (để thứ tự vẫn ổn định). */
@@ -914,14 +945,12 @@
       else if (sort === "name-asc") list.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
       else if (window.EveronRank) list = window.EveronRank.rank(list, catId);
 
-      currentList = list;
-      resetChunks();
+      chunker.setList(list);
       countEl.textContent =
         "Hiển thị " + list.length + " / " + products.length + " sản phẩm" +
         (list.some(isOOS) || stock !== "in"
           ? " — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”."
           : ".");
-      renderChunk();
       renderSeen();
       emptyEl.style.display = list.length ? "none" : "block";
     }

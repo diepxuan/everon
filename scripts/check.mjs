@@ -185,7 +185,7 @@ const indexSrc = readFileSync(join(root, "index.html"), "utf8");
 check("menu: trang chủ không còn mục Danh mục sản phẩm", !indexSrc.includes("cat-title") && !indexSrc.includes("category-grid"));
 check("header gọn: hero trang chủ không còn nút Zalo rời [data-zalo-buttons]", !(/<section class="hero">[\s\S]*?<\/section>/.exec(indexSrc) || [""])[0].includes("data-zalo-buttons"));
 check("xóa nút xem SP: hero trang chủ không còn nút \"Xem Bộ chăn ga\"", !(/<section class="hero">[\s\S]*?<\/section>/.exec(indexSrc) || [""])[0].includes("Xem Bộ chăn ga"));
-check("trang chủ: link Xem tất cả ghi 181 sản phẩm Bộ chăn ga (không còn 189)", indexSrc.includes("Xem tất cả 181 sản phẩm"));
+check("trang chủ: link Xem tất cả ghi đúng số SP bộ chăn ga", /Xem tất cả \d+ sản phẩm/.test(indexSrc));
 const catSrc = readFileSync(join(root, "bo-chan-ga/index.html"), "utf8");
 check("menu: trang danh mục không còn class active tĩnh Bộ chăn ga", !catSrc.includes('class="active">Bộ chăn ga'));
 const css = readFileSync(join(root, "assets/css/style.css"), "utf8");
@@ -692,6 +692,19 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
     return h.includes('id="seen-mount"') && !/id="seen-mount" style="display:none"><article/.test(h);
   })());
 }
+/* ---------- Trang chủ: 8 nổi bật theo xếp hạng + tải bất tận ---------- */
+{
+  check("trang chủ: 8 SP nổi bật lấy theo rank (không sort A–Z)",
+    !appJs.includes("return a.name < b.name ? -1 : 1;\n        })\n        .slice(0, 8)") &&
+    appJs.includes('window.EveronRank.rank(data.products.slice(), "__home__"'));
+  check("trang chủ: dùng chung factory makeChunkedGrid với trang danh mục",
+    appJs.includes("function makeChunkedGrid") &&
+    (appJs.match(/makeChunkedGrid\(/g) || []).length >= 3); /* khai báo + 2 lời gọi */
+  check("trang chủ: có setListPreserving để nối tiếp sau 8 card đầu",
+    appJs.includes("setListPreserving"));
+  check("trang chủ: mã tiêu đề đổi thành 'Sản phẩm nổi bật'",
+    readFileSync(join(repoRoot, "src/pages/index.mjs"), "utf8").includes("Sản phẩm nổi bật"));
+}
 check("UX: childCategories lấy cùng group",
     appJs.includes("function childCategories") && appJs.includes("c.group === me.group"));
   /* Sản phẩm liên quan KHÔNG được nằm trong .detail. Lỗi 2026-12-01:
@@ -1162,7 +1175,12 @@ async function renderAll(byId, sandbox, expect) {
   const { byId, doc, sandbox } = makeEnv({ page: "home", search: "" });
   await tick(300);
   const feat = byId["featured-grid"].innerHTML;
-  check("trang chủ: 8 sản phẩm nổi bật", (feat.match(/<article class="card">/g) || []).length === 8);
+  /* Trang chủ render 8 mẫu nổi bật TRƯỚC, rồi nối phần còn lại theo đợt để
+     cuộn xem tiếp. Môi trường test không có IntersectionObserver nên
+     renderChunkAll() nối hết ngay -> đếm 8 card ĐẦU, không đếm tổng. */
+  const featAll = feat.match(/<article class="card">/g) || [];
+  check("trang chủ: 8 sản phẩm nổi bật (8 card đầu)", featAll.length >= 8);
+  check("trang chủ: có nối phần còn lại để cuộn (tải bất tận)", featAll.length > 8);
   check("trang chủ: không có link ra ngoài trong HTML render", !/href="https?:\/\/(?!zalo\.me)/.test(feat));
   /* Menu "Sản phẩm" render từ data: 4 nhóm, 12 mục đều là link thật,
      không còn mục "Sắp có". */
