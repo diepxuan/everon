@@ -182,7 +182,7 @@ function categoryContent(cat) {
   return `<div class="wrap">
     <p class="breadcrumb"><a href="/">Trang chủ</a> / ${esc(cat.name)} Everon</p>
     <h1 class="page-title">${esc(cat.name)} Everon</h1>
-    <p class="lead">Đầy đủ ${items.length} mẫu ${esc(cat.name)} Everon, giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước. Sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <p class="lead">Đầy đủ ${items.length} mẫu ${esc(cat.name)} Everon, giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước.</p>
     <p id="load-error" class="empty" style="display:none"></p>
     <div class="filters" role="search">
       <div><label for="filter-q">Tìm theo tên hoặc mã sản phẩm</label><input type="search" id="filter-q" placeholder="Ví dụ: EPM22064, Beech, hoa…" autocomplete="off"></div>

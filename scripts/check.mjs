@@ -660,7 +660,32 @@ for (const rel of ["index.html", "san-pham/EPM25028/index.html"]) {
   const sm2 = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
   check("hub: có trong sitemap", sm2.includes("https://everon.site/danh-muc.html"));
   check("hub: dropdown menu trỏ tới danh-muc.html", appJs.includes('danh-muc.html'));
-  /* ---------- Tải bất tận + xếp hạng (client-only, 2026-12-03) ---------- */
+  /* ---------- Trang danh mục: đủ yếu tố SEO sau khi bỏ <p class=lead> ----------
+   Sếp yêu cầu xoá dòng "Đầy đủ N mẫu …" (2026-12-05). Để chắc chắn KHÔNG
+   mất tín hiệu SEO, kiểm 4 thứ Google thực sự dùng cho các trang này. */
+for (const slug of ["bo-chan-ga", "vo-goi", "ga", "dem", "tre-em", "k-bedding"]) {
+  const f = join(preRoot, slug + "/index.html");
+  if (!existsSync(f)) continue;
+  const h = readFileSync(f, "utf8");
+  check("SEO " + slug + ": có <title> chứa số mẫu", /<title>[^<]*\d+ mẫu/.test(h));
+  check("SEO " + slug + ": có <meta description> dài >= 50 ký tự", (() => {
+    const m = h.match(/<meta name="description" content="([^"]*)"/);
+    return !!m && m[1].length >= 50;
+  })());
+  check("SEO " + slug + ": có đúng 1 <h1>", (h.match(/<h1[\s>]/g) || []).length === 1);
+  check("SEO " + slug + ": có canonical", h.includes('rel="canonical"'));
+  /* Danh mục nhỏ (dem 13, tre-em 31) chỉ có bấy nhiêu thẻ — đòi theo
+     min(48, số SP) chứ không phải ngưỡng cứng 40. */
+  {
+    const _exp = EXPECTED_CATEGORIES.find((c) => c.slug === slug);
+    const _want = _exp ? Math.min(48, _exp.count) : 48;
+    const _cards = (h.match(/<article class="card">/g) || []).length;
+    const _links = (h.match(/href="\/san-pham\//g) || []).length;
+    check("SEO " + slug + ": còn đủ " + _want + " thẻ + link nội bộ",
+      _cards >= _want && _links >= _want, "card " + _cards + " / link " + _links);
+  }
+}
+/* ---------- Tải bất tận + xếp hạng (client-only, 2026-12-03) ---------- */
 {
   const rankSrc = String(readFileSync(join(repoRoot, "src/assets/js/rank.js"), "utf8"));
   check("rank: có rank.js và phơi window.EveronRank", rankSrc.includes("window.EveronRank"));
@@ -1026,7 +1051,13 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("trang danh mục: " + exp.slug + " khai báo __CATEGORY__ đúng", src.includes('window.__CATEGORY__ = "' + exp.id + '"'));
   check("trang danh mục: " + exp.slug + " có <title> đúng số SP", src.includes("<title>") && src.includes(" — " + exp.count + " mẫu | Everon Điệp Xuân"));
   check("trang danh mục: " + exp.slug + " có breadcrumb + h1", src.includes('class="breadcrumb"') && src.includes('<h1 class="page-title">'));
-  check("trang danh mục: " + exp.slug + " lead ghi đúng số SP", src.includes("Đầy đủ " + exp.count + " mẫu"));
+  /* Lead giữ phần mô tả hữu ích nhưng BỎ câu cuối "Sản phẩm hết hàng vẫn
+     hiển thị kèm nhãn Hết hàng" (Sếp yêu cầu 2026-12-05) — câu đó đã có
+     ở #result-count dạng số liệu thật, lặp lại trong lead là thừa. */
+  check("trang danh mục: " + exp.slug + " lead ghi đúng số SP",
+    src.includes("Đầy đủ " + exp.count + " mẫu"));
+  check("trang danh mục: " + exp.slug + " lead KHÔNG lặp câu 'hết hàng vẫn hiển thị'",
+    !/<p class="lead">[^<]*Hết hàng/.test(src));
   check("trang danh mục: " + exp.slug + " có ô lọc loại ẩn #filter-type-wrap", src.includes('id="filter-type-wrap"') && src.includes('id="filter-type"'));
   check("trang danh mục: " + exp.slug + " dùng style.css?v=<hash>",
     /assets\/css\/style\.css\?v=[0-9a-f]{6,}/.test(src));
