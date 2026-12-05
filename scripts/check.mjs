@@ -727,6 +727,25 @@ check("UX: childCategories lấy cùng group",
     scrapeSrc.includes("function resolveSku") && scrapeSrc.includes("function buildSharedPrefixMap"));
   check("SKU: lưu source.raw_sku để lần sau phân biệt được nhóm trùng",
     scrapeSrc.includes("raw_sku: rawSkuCandidate"));
+  /* Regex prefix phải TỔNG QUÁT, không dùng danh sách tiền tố cứng: nguồn
+     còn họ khác (KTTTI80195 của Tấm trải) — bug #2 đã bị lọt vì hardcode. */
+  check("SKU: regex prefix tổng quát (không chỉ EB|EV|EC|…)", (() => {
+    const m = scrapeSrc.match(/const TYPE_PREFIX_RE = \/(.+)\/;/);
+    return !!m && !/EB\|EV\|EC/.test(m[1]) && m[1].includes("A-Z");
+  })());
+  check("SKU: resolveSku tách được KTTTI80195-KMS402 (bug #2)", (() => {
+    /* Chạy thật splitSku/resolveSku trích từ scrape-full.mjs. */
+    const i = scrapeSrc.indexOf("const TYPE_PREFIX_RE");
+    const j = scrapeSrc.indexOf("const slugify");
+    if (i < 0 || j < 0) return false;
+    const code = scrapeSrc.slice(i, j);
+    const fn = new Function(code + "; return { splitSku, resolveSku, buildSharedPrefixMap };");
+    const { splitSku, resolveSku, buildSharedPrefixMap } = fn();
+    const cases = ["KTTTI80195KMS402", "KBGC1220KMS402"];
+    const map = buildSharedPrefixMap(cases);
+    return resolveSku(splitSku("KTTTI80195KMS402"), map) === "KTTTI80195-KMS402"
+      && resolveSku(splitSku("KBGC1220KMS402"), map) === "KMS402";
+  })());
   check("SKU: có script chẩn đoán verify-sku.js",
     existsSync(join(repoRoot, "scripts/sync/verify-sku.js")));
   const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));

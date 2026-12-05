@@ -473,7 +473,13 @@ const parseVnd = (s) => {
 /* Prefix loại + kích thước đứng trước mã gốc, vd EBGC1620 / ECBM2022 /
    EVG4565 / EBGC1820. Bắt buộc có >=2 chữ + >=4 số để không ăn nhầm mã
    sản phẩm thường (EPM25028 không khớp vì chỉ 3 số). */
-const TYPE_PREFIX_RE = /^((?:EB|EV|EC|IB|KB|KM|KC|KN|EG|ES|EP|ER)[A-Z]{1,3}\d{4})(?=[A-Z]{2,5}\d{3,5}$)/;
+/* Prefix loại/kích thước: 2–6 chữ cái + tối đa 4 ký tự + 4–5 số, rồi tới
+   mã gốc. KHÔNG dùng danh sách tiền tố cứng (EB|EV|EC|…) vì nguồn còn nhiều
+   họ khác (vd KTTTI80195 của Tấm trải KMP401 — chính là ca bug #2: nó bị ghi
+   sang khoá KMS402 của Bộ ga chun).
+   Regex này BẮT BUỘC có >=4 số ở prefix nên KHÔNG ăn nhầm mã sản phẩm thường
+   (EPM25028, KMS402, EGO3860LP, ASHM27101 đều không khớp). */
+const TYPE_PREFIX_RE = /^([A-Z]{2,6}[A-Z0-9]{0,4}\d{4,5})(?=[A-Z]{2,5}\d{3,5}$)/;
 
 /* Tách .sku thô -> { prefix, core }. core = mã gốc (như coreSku cũ),
    prefix = phần loại/kích thước nếu nhận ra, ngược lại "". */
