@@ -12,7 +12,7 @@
       "id": "chan-va-vo-chan",
       "name": "Chăn và vỏ chăn",
       "group": "Chăn ga gối",
-      "product_count_on_source": 105,
+      "product_count_on_source": 87,
       "slug": "chan-va-vo-chan",
       "source_url": "https://everon.com/danh-muc-san-pham/chan-va-vo-chan"
     },
@@ -20,7 +20,7 @@
       "id": "ga",
       "name": "Ga",
       "group": "Chăn ga gối",
-      "product_count_on_source": 41,
+      "product_count_on_source": 85,
       "slug": "ga",
       "source_url": "https://everon.com/danh-muc-san-pham/ga"
     },
@@ -28,7 +28,7 @@
       "id": "vo-goi",
       "name": "Vỏ gối",
       "group": "Chăn ga gối",
-      "product_count_on_source": 113,
+      "product_count_on_source": 87,
       "slug": "vo-goi",
       "source_url": "https://everon.com/danh-muc-san-pham/vo-goi"
     },

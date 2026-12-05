@@ -1405,7 +1405,7 @@
   },
   {
     "id": "ept24083",
-    "sku": "EPT24083",
+    "sku": "EPT24084",
     "slug": "dien-vi-toa-sac-ept24084",
     "name": "Diên Vĩ Tỏa Sắc",
     "category_ids": [
@@ -1878,7 +1878,7 @@
     "source": {
       "site": "everon.com",
       "url": "https://everon.com/san-pham/dien-vi-toa-sac-ept24084",
-      "raw_sku": "EPT24083",
+      "raw_sku": "EBGC1820EPT24084",
       "updated_at": "2026-12-05"
     },
     "synced_at": "2026-12-05T11:24:37.349Z",
