@@ -146,7 +146,7 @@ function cardHTML(p) {
     "</a>" + oos +
     '<div class="card-body">' +
     '<h3><a href="' + esc(productUrl(p)) + '">' + esc(p.name) + "</a></h3>" +
-    '<p class="sku">Mã: ' + esc(p.sku) + "</p>" +
+    '<p class="sku">' + esc(p.sku) + "</p>" +
     '<p class="price">' + vnd(displayPriceOfProduct(p)) + "</p>" +
     '<ul class="attrs">' + material +
     (colors ? "<li><b>Màu:</b> " + esc(colors) + "</li>" : "") +
@@ -182,7 +182,7 @@ function categoryContent(cat) {
   return `<div class="wrap">
     <p class="breadcrumb"><a href="/">Trang chủ</a> / ${esc(cat.name)} Everon</p>
     <h1 class="page-title">${esc(cat.name)} Everon</h1>
-    <p class="lead">Đầy đủ ${items.length} mẫu ${esc(cat.name)} Everon, giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước. Sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <p class="lead">Đầy đủ ${items.length} mẫu ${esc(cat.name)} Everon, giá niêm yết theo hãng. Bấm vào ảnh hoặc tên sản phẩm để xem chi tiết và bảng giá theo kích thước.</p>
     <p id="load-error" class="empty" style="display:none"></p>
     <div class="filters" role="search">
       <div><label for="filter-q">Tìm theo tên hoặc mã sản phẩm</label><input type="search" id="filter-q" placeholder="Ví dụ: EPM22064, Beech, hoa…" autocomplete="off"></div>
@@ -194,7 +194,7 @@ function categoryContent(cat) {
     <!-- "Bạn đã xem": app.js render vào đây từ localStorage, KHÔNG trộn vào
          #product-grid để thứ tự xếp hạng chính luôn ổn định. -->
     <div id="seen-mount" style="display:none"></div>
-    <p class="result-count" id="result-count">Hiển thị ${items.length} / ${items.length} sản phẩm — sản phẩm hết hàng vẫn hiển thị kèm nhãn “Hết hàng”.</p>
+    <p class="result-count" id="result-count">${items.length} / ${items.length} sản phẩm</p>
     <div class="grid" id="product-grid">
 ${items.slice(0, CATEGORY_CARDS).map(cardHTML).join("\n")}
     </div>
