@@ -426,7 +426,7 @@ if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   const details = [...new Set(preProducts.map((p) => p.sku))];
   const missing = details.filter((sku) => !existsSync(join(preRoot, "san-pham", sku, "index.html")));
-  check("P3: prerender đủ 436 trang chi tiết", details.length === 436 && missing.length === 0,
+  check("P3: prerender đủ 437 trang chi tiết", details.length === 437 && missing.length === 0,
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
   /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
    không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
@@ -920,7 +920,7 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
     const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    check("P3: sitemap có 458 URL (1 chủ + 1 hub + 12 + 436 + 8)", locs.length === 458, "có " + locs.length);
+    check("P3: sitemap có 459 URL (1 chủ + 1 hub + 12 + 437 + 8)", locs.length === 459, "có " + locs.length);
     check("P3: sitemap có URL sản phẩm dạng sạch", locs.some((u) => /\/san-pham\/[^/]+\/$/.test(u)));
     check("P3: sitemap chứa đủ 12 danh mục", CAT_SLUGS.every((s) => locs.includes("https://everon.site/" + s + "/")));
   }
@@ -1351,11 +1351,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 183);
-  check("danh mục: render đủ 183 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 183, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 186);
+  check("danh mục: render đủ 186 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 186, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
-  check("danh mục: 33 nhãn Hết hàng", oos === 33, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 183 / 183", byId["result-count"].textContent.includes("183 / 183"));
+  check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
+  check("danh mục: số lượng hiển thị 186 / 186", byId["result-count"].textContent.includes("186 / 186"));
   check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
@@ -1378,7 +1378,7 @@ async function renderAll(byId, sandbox, expect) {
   stock.value = "out";
   stock.dispatch("change");
   await tick(50);
-  check("lọc: hết hàng ra 33 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 33);
+  check("lọc: hết hàng ra 40 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 40);
   stock.value = "";
   stock.dispatch("change");
   const col = byId["filter-collection"];
@@ -1471,7 +1471,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 183", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 183);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 186", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 186);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
