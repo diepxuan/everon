@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T21:38:57.472Z",
+  "generated_at": "2026-12-08T18:44:18.158Z",
   "summary": {
-    "total": 1941,
-    "downloaded": 7,
-    "skipped": 1934,
-    "converted": 7,
+    "total": 1926,
+    "downloaded": 47,
+    "skipped": 1879,
+    "converted": 47,
     "fallback_original": 0,
     "failed": 0,
-    "pruned": 0,
-    "bytes_total": 102982,
-    "duration_ms": 2021,
+    "pruned": 51,
+    "bytes_total": 813156,
+    "duration_ms": 6046,
     "failures": [],
     "warnings": []
   },
@@ -1786,17 +1786,6 @@
       "sku": "EPT25027",
       "updated_at": "2026-11-23T04:11:31.663Z"
     },
-    "https://everon.com/upload/bst-2025/epm25026/e0479-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/cover.webp",
-      "sha256": "2d261d62d9165b52ab0b42469690009c526682eeb868a03f07b046f5c3198488",
-      "bytes": 14968,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-23T04:11:31.853Z"
-    },
     "https://everon.com/upload/bst-2025/ept25027/e0638-600x0.jpg": {
       "local_path": "assets/img/products/ept25027/img-3.webp",
       "sha256": "7c6689fe993b03ccb4cb76a37bf75f59337d881ee5f88577ed87a9f131582399",
@@ -1807,61 +1796,6 @@
       "role": "gallery",
       "sku": "EPT25027",
       "updated_at": "2026-11-23T04:11:31.858Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/e0374-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-2.webp",
-      "sha256": "37e926114fae62b543db273883fe1f4db41a92ffe4d64f970801be199bdd6313",
-      "bytes": 21082,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-23T04:11:31.952Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/e0383-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-3.webp",
-      "sha256": "d92c5f6bfd20648e414f4544d81549b32d025e3f5cff32b391eed3f817ce3c4d",
-      "bytes": 39292,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-23T04:11:31.991Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/e0929-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/cover.webp",
-      "sha256": "e150c4889c7d3aafa7bf33e89456a6fd73993a16fd1e9c1802aece22df8397c3",
-      "bytes": 14898,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-23T04:11:32.015Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/e0896-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-2.webp",
-      "sha256": "7716be42e1eddf1f2f35478963b6b832b6a379cdb33af35f5d8f6cf2bdbef8b9",
-      "bytes": 21488,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-23T04:11:32.196Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/e0903-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-3.webp",
-      "sha256": "e072e19f9937a5c82fedf7300dd071e7889421a29de32846b9da3c3eee23bfe9",
-      "bytes": 38118,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-23T04:11:32.204Z"
     },
     "https://everon.com/upload/bst-2025/est25024/e0119-600x0.jpg": {
       "local_path": "assets/img/products/est25024/cover.webp",
@@ -2138,28 +2072,6 @@
       "sku": "EPM25043",
       "updated_at": "2026-11-23T04:11:33.913Z"
     },
-    "https://everon.com/upload/bst-2025/epm25043/37-everon9006-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-2.webp",
-      "sha256": "d91ca1df9ea54b76538d3033d3f78b742e132a1b85a251f899642179a9d09934",
-      "bytes": 13744,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-23T04:11:33.983Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/37-everon9059-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-3.webp",
-      "sha256": "a5cde56ea302734bcb9e545c643bdeee15e4c36e565887747930e26e7db388e4",
-      "bytes": 14646,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-23T04:11:34.053Z"
-    },
     "https://everon.com/upload/bst-2025/estc25042/e9391-540x600.jpg": {
       "local_path": "assets/img/products/est25042/cover.webp",
       "sha256": "c9849883041b7d7ca50b8858b89af7af443201f51f221df8d05213a27dcf5bb1",
@@ -2170,39 +2082,6 @@
       "role": "cover",
       "sku": "EST25042",
       "updated_at": "2026-11-23T04:11:34.081Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/37-everon9101-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/cover.webp",
-      "sha256": "7de4135692e867da632565fe6c2bebbb628ed3ea2abf0c06998d4d9e07083bb4",
-      "bytes": 6750,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "cover",
-      "sku": "EST25040",
-      "updated_at": "2026-11-23T04:11:34.226Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/37-everon9197-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-2.webp",
-      "sha256": "3eafba79ac470de9e18f8cffb245d458ff01e3141cdf75e9d3c0296368b67cbe",
-      "bytes": 7028,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-23T04:11:34.259Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/e0011-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-3.webp",
-      "sha256": "be61bce788cf7eefb4d05b911b6d60898ec77c8e994d2e26944bb04a82e1d581",
-      "bytes": 5548,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-23T04:11:34.318Z"
     },
     "https://everon.com/upload/bst-2025/epm25039/e8235-600x0.jpg": {
       "local_path": "assets/img/products/epm25039/cover.webp",
@@ -2798,17 +2677,6 @@
       "sku": "ESM22013",
       "updated_at": "2026-11-23T04:11:38.088Z"
     },
-    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/3-esm24013-am-thanh-dong-hoa/set-ga-chun-chan-540x600.jpg": {
-      "local_path": "assets/img/products/esm24013/cover.webp",
-      "sha256": "3af38e1cba906483147e498c08b820a47fc8b5c275b37825f916135096adc160",
-      "bytes": 16760,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "ESM24013",
-      "updated_at": "2026-11-23T04:11:38.147Z"
-    },
     "https://everon.com/upload/bedding/bst-micro-bamboo/mint-mb2301mt/mint-bo-ga-chun-chan-600x0.jpg": {
       "local_path": "assets/img/products/ebgct1620mb2301mt/cover.webp",
       "sha256": "09c5b5c3c2d9d460a33a5dee04702b092b4676416f709d9260c457cf66cc96cb",
@@ -2963,17 +2831,6 @@
       "sku": "EST23034",
       "updated_at": "2026-11-23T04:11:39.185Z"
     },
-    "https://everon.com/upload/bst-2023-su-ket-noi/23-ankara-est23031/ga-chun-tran-chan-4-mua-2-540x600.jpg": {
-      "local_path": "assets/img/products/est23031/cover.webp",
-      "sha256": "14c06cd9c23a3b0515f13fb80c41c2ffda1cd4670833433bb7451e7f0b1b6db5",
-      "bytes": 31494,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EST23031",
-      "updated_at": "2026-11-23T04:11:39.310Z"
-    },
     "https://everon.com/upload/bst-2023-su-ket-noi/24-est23032-rung-hoa/bo-ga-phu-540x600.jpg": {
       "local_path": "assets/img/products/est23032/cover.webp",
       "sha256": "98790376d86e4479b41d7a443fd39e1f578f489723480dee0412accc5a4dfb5a",
@@ -3006,17 +2863,6 @@
       "role": "cover",
       "sku": "ESB23022",
       "updated_at": "2026-11-23T04:11:39.480Z"
-    },
-    "https://everon.com/upload/bst-2023-su-ket-noi/13-epm23066-coventry/epm-23066-cd-1-540x600.jpg": {
-      "local_path": "assets/img/products/epm23066/cover.webp",
-      "sha256": "ae6faaa50c756b4fd72211d8e1a593c2210d9621948505026913bfc577a887bf",
-      "bytes": 53914,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM23066",
-      "updated_at": "2026-11-23T04:11:39.533Z"
     },
     "https://everon.com/upload/bst-2023-su-ket-noi/12-epm23065-stone-grey/epm-23065-cd-2-compressed-540x600.jpg": {
       "local_path": "assets/img/products/epm23065/cover.webp",
@@ -3062,17 +2908,6 @@
       "sku": "EPM23064",
       "updated_at": "2026-11-23T04:11:39.823Z"
     },
-    "https://everon.com/upload/bst-2023-su-ket-noi/19-esm23012-creamy-white-1/ga-chan-chan-4-mua-2-540x600.jpg": {
-      "local_path": "assets/img/products/esm23012/cover.webp",
-      "sha256": "44aec754f3ddb68ba632d3aa011dc75a0ef6f10fe3af2eebc7f6489241469a0f",
-      "bytes": 19338,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "ESM23012",
-      "updated_at": "2026-11-23T04:11:39.880Z"
-    },
     "https://everon.com/upload/bst-2023-su-ket-noi/18-esm23011-pearl-white/bo-ga-phu-7-540x600.jpg": {
       "local_path": "assets/img/products/esm23011/cover.webp",
       "sha256": "a00094efcc775128dafa2b47be332c4b431787dccda464c97401984010ea97ab",
@@ -3105,17 +2940,6 @@
       "role": "cover",
       "sku": "EPC23050",
       "updated_at": "2026-11-23T04:11:40.168Z"
-    },
-    "https://everon.com/upload/bst-2023-su-ket-noi/8-epm23061-cherry-red/chan-he-540x600.jpg": {
-      "local_path": "assets/img/products/epm23061/cover.webp",
-      "sha256": "cad021d82f337f4a72f4d81092d7bda8963517555c372745d35280fb116db8e1",
-      "bytes": 41218,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM23061",
-      "updated_at": "2026-11-23T04:11:40.172Z"
     },
     "https://everon.com/upload/bst-2023-su-ket-noi/5-epc23047-hoa-dong-noi/bo-ga-phu-1-540x600.jpg": {
       "local_path": "assets/img/products/epc23047/cover.webp",
@@ -3172,17 +2996,6 @@
       "sku": "EPC23045",
       "updated_at": "2026-11-23T04:11:40.522Z"
     },
-    "https://everon.com/upload/bst-2023-su-ket-noi/2-epc23044-cairo/bo-ga-chan-chan-4-mua-540x600.jpg": {
-      "local_path": "assets/img/products/epc23044/cover.webp",
-      "sha256": "75fe15effe56a7289f87d4830f6b2b4ba0df6b0ee29ed8417a8c585ab9fcc095",
-      "bytes": 96654,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPC23044",
-      "updated_at": "2026-11-23T04:11:40.600Z"
-    },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/8-estj24032-giac-mo-hoa/set-ga-chun-chan-540x600.jpg": {
       "local_path": "assets/img/products/estj24032/cover.webp",
       "sha256": "97b1f8a5b35b406ea665d8638ef113dc38e75d7f04f4e788dcf3d3969730f964",
@@ -3215,17 +3028,6 @@
       "role": "cover",
       "sku": "EPM24067",
       "updated_at": "2026-11-23T04:11:40.853Z"
-    },
-    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/22-epm24068-binh-minh-hong/set-ga-phu-540x600.jpg": {
-      "local_path": "assets/img/products/epm24068/cover.webp",
-      "sha256": "b02b7f2adba2938225c4f14b5f5766781af67946a465338bbcd54de463b64007",
-      "bytes": 27646,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM24068",
-      "updated_at": "2026-11-23T04:11:40.862Z"
     },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/23-ept24081-dong-thoi-gian/set-goi-ga-chun-540x600.jpg": {
       "local_path": "assets/img/products/ept24081/cover.webp",
@@ -3326,28 +3128,6 @@
       "sku": "EST24035",
       "updated_at": "2026-11-23T04:11:41.536Z"
     },
-    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/4-esm24014-chan-troi-xanh/set-ga-phu-3-540x600.jpg": {
-      "local_path": "assets/img/products/esm24014/cover.webp",
-      "sha256": "2d635a2ead5908da33df759d421591b7e43a52f412c61cd3f0abcc7af5fc6562",
-      "bytes": 13250,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "ESM24014",
-      "updated_at": "2026-11-23T04:11:41.538Z"
-    },
-    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/19-epm24065-dai-mong-mo/set-ga-phu-540x600.jpg": {
-      "local_path": "assets/img/products/epm24065/cover.webp",
-      "sha256": "6f283e08f9c65228d6b394af5b8b30e26ddf2e9fff1cac81d3dae9a9fe185427",
-      "bytes": 40634,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM24065",
-      "updated_at": "2026-11-23T04:11:41.624Z"
-    },
     "https://everon.com/upload/bst-2024-binh-minh-rang-ro/10-est24034-hoa-cuc-ruc-ro/set-ga-phu-3-540x600.jpg": {
       "local_path": "assets/img/products/est24034/cover.webp",
       "sha256": "f7df6496038afe0fce53f5e401422a07bbbcb804edad4d1f2b0833927b784ade",
@@ -3425,17 +3205,6 @@
       "sku": "EPM25012",
       "updated_at": "2026-11-23T04:11:42.072Z"
     },
-    "https://everon.com/upload/ss-col/23013/set-ga-chun-chan-540x600.jpg": {
-      "local_path": "assets/img/products/epm25013/cover.webp",
-      "sha256": "c2af13f08ab007c7f15d787efe64d8d93f833a1ab7ea4e71170a009ddb24365c",
-      "bytes": 24414,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPM25013",
-      "updated_at": "2026-11-23T04:11:42.206Z"
-    },
     "https://everon.com/upload/set-ga-chun-chan-540x600.jpg": {
       "local_path": "assets/img/products/epm25009/cover.webp",
       "sha256": "bf9589f8d02ac640501871ba87d2d9317becb692db62aff26058ca544a2d39c0",
@@ -3467,17 +3236,6 @@
       "height": 600,
       "role": "cover",
       "sku": "EPM25016",
-      "updated_at": "2026-11-23T04:11:42.406Z"
-    },
-    "https://everon.com/upload/ss-col/25015/set-ga-chun-chan-540x600.jpg": {
-      "local_path": "assets/img/products/ept25015/cover.webp",
-      "sha256": "9981e9b6e41c06baa95aeb94f1543c5aa30322bb50516ccbaeb15244c3a4ce7d",
-      "bytes": 8804,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "EPT25015",
       "updated_at": "2026-11-23T04:11:42.406Z"
     },
     "https://everon.com/upload/bst-sac-hoa/lily-mdsm2203/7-600x0.jpg": {
@@ -4392,17 +4150,6 @@
       "role": "cover",
       "sku": "EST23037",
       "updated_at": "2026-11-23T04:11:48.164Z"
-    },
-    "https://everon.com/upload/bst-2023-su-ket-noi/29-estr23051-black-pink/chan-4-mua-ga-chun-tran-540x600.jpg": {
-      "local_path": "assets/img/products/estr23051/cover.webp",
-      "sha256": "0a96bc197dcc25673d15f995ee960aa969e5cafb4c71d8c23f01b009984c2bde",
-      "bytes": 22452,
-      "format": "webp",
-      "width": 540,
-      "height": 600,
-      "role": "cover",
-      "sku": "ESTR23051",
-      "updated_at": "2026-11-23T04:11:48.290Z"
     },
     "https://everon.com/upload/cutie-2027/track-tail-cpm27202/03-track-tail-cpm27202-01-600x0.jpg": {
       "local_path": "assets/img/products/cpm27202/img-4.webp",
@@ -9695,74 +9442,19 @@
       "sku": "EPT25027",
       "updated_at": "2026-11-24T07:33:51.546Z"
     },
-    "https://everon.com/upload/bst-2025/epm25026/57-everon0150-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-4.webp",
-      "sha256": "c432e8397baed3608ab1773f8804dca2363277f211aa91194cc7b4374bb07d52",
-      "bytes": 26818,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:51.655Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/e0465-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-6.webp",
-      "sha256": "c137102dd52a7877c7fcf13cd75d0d6f8a845a652eb11a78cff85fedf84d7954",
-      "bytes": 16284,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:51.788Z"
-    },
     "https://everon.com/upload/bst-2025/epm25026/e0403-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-5.webp",
+      "local_path": "assets/img/products/epm25026/cover.webp",
       "sha256": "e531817ad61731ff4cdc6ec691898bca2c4f5d2348c870babdb6ff495eb8e53f",
       "bytes": 19008,
       "format": "webp",
       "width": 600,
       "height": 600,
-      "role": "gallery",
+      "role": "cover",
       "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:51.790Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/epm-25026-1-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-7.webp",
-      "sha256": "7a5f080418a84d2a62d5dfed593707355e908c9d30f6aa9817e4252ed3bf9ac2",
-      "bytes": 39534,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:51.873Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/epm-25026-2-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-8.webp",
-      "sha256": "1feec4c676e3181dda4b3f5111425999bc20ec4b76b859f5e0d6f5a1bfdfeb4c",
-      "bytes": 59114,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:51.940Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/57-everon0210-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-9.webp",
-      "sha256": "334bb690474edd6bf777ae7355484effbe705b5eca33f06545ed05f805257a2c",
-      "bytes": 35210,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:52.032Z"
+      "updated_at": "2026-12-08T18:44:16.293Z"
     },
     "https://everon.com/upload/bst-2025/epm25026/57-everon0217-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-10.webp",
+      "local_path": "assets/img/products/epm25026/img-4.webp",
       "sha256": "0190ba836c421cd9b7c342768edf8cca04e660f3f31e5aed712c2f59ac4341d2",
       "bytes": 37970,
       "format": "webp",
@@ -9770,109 +9462,21 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:52.180Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/e0439-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-11.webp",
-      "sha256": "c5e2bacdd2773a9f84aad93ba3465c97a56e4684c57a9bccb6a8f092f84f088a",
-      "bytes": 36810,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:52.181Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/26-2-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-12.webp",
-      "sha256": "d8d634660076839002108b862a68267c805d2da527f49ca0e6c46ba49cbe2758",
-      "bytes": 38718,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:52.249Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25026/26-1-600x0.jpg": {
-      "local_path": "assets/img/products/epm25026/img-13.webp",
-      "sha256": "70c7ac69920caf84041a7bce79b73529529ff5b390983cfe274288692a761bc1",
-      "bytes": 22320,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25026",
-      "updated_at": "2026-11-24T07:33:52.303Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/57-everon0311-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-4.webp",
-      "sha256": "b423c68d540576b44f5e8cc7a8b15179a8ee1dea18e3f151d48f90626ce6487f",
-      "bytes": 21114,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.397Z"
+      "updated_at": "2026-12-08T18:44:16.648Z"
     },
     "https://everon.com/upload/bst-2025/epbc25025/e0978-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-5.webp",
+      "local_path": "assets/img/products/epbc25025/cover.webp",
       "sha256": "07c473a20d738c44c3911eec5c62cc439ef4667d24f8ebb4534340f41e0a5c37",
       "bytes": 14930,
       "format": "webp",
       "width": 600,
       "height": 600,
-      "role": "gallery",
+      "role": "cover",
       "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.552Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/e0939-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-6.webp",
-      "sha256": "7bbc475d296e9e1d20ceffd3a8db14326d87b5ec3f6822bd3b89910d0d8b8e02",
-      "bytes": 18072,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.565Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/25025-2-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-7.webp",
-      "sha256": "14c6056cdb5c3ddccbed452ad0b4fd4c7c1e5880965585a87a570afca127f17a",
-      "bytes": 30456,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.641Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/25025-1-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-8.webp",
-      "sha256": "2f805f5800e2dfe4620a29d9efcb1e9f67dfc4bf040707d6da8afbccb42bf745",
-      "bytes": 29940,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.683Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/25-1-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-10.webp",
-      "sha256": "64e32d570eb1530081c6a420aa16c8cf236805bc2db0daca7201bfe785a31a1c",
-      "bytes": 9886,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.916Z"
+      "updated_at": "2026-12-08T18:44:15.381Z"
     },
     "https://everon.com/upload/bst-2025/epbc25025/57-everon0359-1-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-11.webp",
+      "local_path": "assets/img/products/epbc25025/img-3.webp",
       "sha256": "d1431c562512ab731ff7afc90fb0f8a885bae0c7cff56bb6c20cdc40e92e2bf3",
       "bytes": 43866,
       "format": "webp",
@@ -9880,10 +9484,10 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:52.952Z"
+      "updated_at": "2026-12-08T18:44:15.566Z"
     },
     "https://everon.com/upload/bst-2025/epbc25025/57-everon0358-1-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-12.webp",
+      "local_path": "assets/img/products/epbc25025/img-4.webp",
       "sha256": "87e3fd3375deeafe01286bcabceddc3802c796235b89263e89bd5f1b6133e440",
       "bytes": 47904,
       "format": "webp",
@@ -9891,29 +9495,7 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:53.041Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/e0954-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-13.webp",
-      "sha256": "6bd8bba9fa643fe9dfe718d5fbe7225a6e827464c7375e8716276039ad6b0a12",
-      "bytes": 46446,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:53.072Z"
-    },
-    "https://everon.com/upload/bst-2025/epbc25025/25-2-600x0.jpg": {
-      "local_path": "assets/img/products/epbc25025/img-9.webp",
-      "sha256": "47c2ed8bc5abf48615916f45410c819e21e71fbe051628025a2468bc7089b9d7",
-      "bytes": 19196,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPBC25025",
-      "updated_at": "2026-11-24T07:33:53.235Z"
+      "updated_at": "2026-12-08T18:44:15.906Z"
     },
     "https://everon.com/upload/bst-2025/est25024/e0205-600x0.jpg": {
       "local_path": "assets/img/products/est25024/img-4.webp",
@@ -10751,30 +10333,8 @@
       "sku": "EPT25017",
       "updated_at": "2026-11-24T07:33:59.193Z"
     },
-    "https://everon.com/upload/bst-2025/epm25043/37-everon9063-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-4.webp",
-      "sha256": "fb79f736cd119a6b6fb78649ebb2652d600fef969eae7be18c39f2db98e7b528",
-      "bytes": 51388,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.286Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/37-everon0121-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-5.webp",
-      "sha256": "37fbcb0d8420fe2f3a6799f85cf670c8eed334bd0d623f36299c49e6e9bba23e",
-      "bytes": 6836,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.451Z"
-    },
     "https://everon.com/upload/bst-2025/epm25043/37-everon8970-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-6.webp",
+      "local_path": "assets/img/products/epm25043/img-2.webp",
       "sha256": "2598cbb2ced78ea913ab1187df6644a2fcc1445e26ed394bda836abe6622cfc8",
       "bytes": 22572,
       "format": "webp",
@@ -10782,65 +10342,10 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.457Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/epm-25043-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-7.webp",
-      "sha256": "51a12e03b2c96c0d62d28e851905da0bf8fc47a16b94996c31e28b1b480ab160",
-      "bytes": 34404,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.560Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/epm-25043-2-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-8.webp",
-      "sha256": "3f23a3c7c5da8906b53a92125540c6e0555bb643f46aa6c56f0d003c2f63a3e1",
-      "bytes": 46832,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.592Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/43-4-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-9.webp",
-      "sha256": "150447434af9e27b021fd1c65454ad45b46a9be12a4ce5bfb476182fb24b7d08",
-      "bytes": 31016,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.666Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/43-3-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-10.webp",
-      "sha256": "318a232b27e3e56c85e5f0270c9e7d1971fe6f9731ece99ea273f494c1d771a0",
-      "bytes": 17700,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.824Z"
-    },
-    "https://everon.com/upload/bst-2025/epm25043/37-everon9047-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-11.webp",
-      "sha256": "e2d2f04167ddb10dca1ffd7ff6ac76ce1920fa4e7f6d992b36ab1157331794ae",
-      "bytes": 92028,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.868Z"
+      "updated_at": "2026-12-08T18:44:17.420Z"
     },
     "https://everon.com/upload/bst-2025/epm25043/37-everon0217-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-12.webp",
+      "local_path": "assets/img/products/epm25043/img-4.webp",
       "sha256": "b7072c984ddf51f3e6d4a9bfa752d4606b148513a3a6f47d90662fa72503fa2f",
       "bytes": 50622,
       "format": "webp",
@@ -10848,10 +10353,10 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.967Z"
+      "updated_at": "2026-12-08T18:44:17.805Z"
     },
     "https://everon.com/upload/bst-2025/epm25043/37-everon0214-600x0.jpg": {
-      "local_path": "assets/img/products/epm25043/img-13.webp",
+      "local_path": "assets/img/products/epm25043/img-5.webp",
       "sha256": "773063c51f3ed3a7b9cdfbfff304c58d69f0f2d37b87dfd8d10b4885e76a2128",
       "bytes": 46660,
       "format": "webp",
@@ -10859,65 +10364,21 @@
       "height": 600,
       "role": "gallery",
       "sku": "EPM25043",
-      "updated_at": "2026-11-24T07:33:59.969Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/37-everon9203-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-4.webp",
-      "sha256": "62424d5af4f724ea7080875d0e03c9e3439a836102c23cf0e7bcaed8674e3e08",
-      "bytes": 16600,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.048Z"
+      "updated_at": "2026-12-08T18:44:17.672Z"
     },
     "https://everon.com/upload/bst-2025/est25040/37-everon9082-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-5.webp",
+      "local_path": "assets/img/products/est25040/cover.webp",
       "sha256": "a03a8b848f18d541ce1a9903ea9ceb45074b5d3ca61e24ea903e5b38d7b185d9",
       "bytes": 4942,
       "format": "webp",
       "width": 600,
       "height": 600,
-      "role": "gallery",
+      "role": "cover",
       "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.193Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/37-everon9165-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-6.webp",
-      "sha256": "8e5d5d5568b4c0049bd3c8182c57b62c58c15f264f8970c78b882c6747f3b328",
-      "bytes": 9122,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.242Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/est-25040-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-7.webp",
-      "sha256": "f69083baf80c0d656f2d71ca31e6de557f20da794ed111a8b59607d46ea64bcc",
-      "bytes": 25694,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.341Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/est-25040-2-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-8.webp",
-      "sha256": "c48bf67b0605a76cfdf74ff7d8c235d6ae3393c055afc54d9b863521cfadf068",
-      "bytes": 34478,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.371Z"
+      "updated_at": "2026-12-08T18:44:14.214Z"
     },
     "https://everon.com/upload/bst-2025/est25040/e0111-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-9.webp",
+      "local_path": "assets/img/products/est25040/img-3.webp",
       "sha256": "efba04665a615736b2edc0627811cf3b649eff17e119ea9e400e1228e33b157a",
       "bytes": 22312,
       "format": "webp",
@@ -10925,10 +10386,10 @@
       "height": 600,
       "role": "gallery",
       "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.433Z"
+      "updated_at": "2026-12-08T18:44:14.784Z"
     },
     "https://everon.com/upload/bst-2025/est25040/e0076-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-10.webp",
+      "local_path": "assets/img/products/est25040/img-4.webp",
       "sha256": "1aa16deefe5a4e2ee9de885e73ee36b58129a681c38da8cca14b8ca484ae4dc1",
       "bytes": 13468,
       "format": "webp",
@@ -10936,29 +10397,7 @@
       "height": 600,
       "role": "gallery",
       "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.555Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/40-4-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-11.webp",
-      "sha256": "1a10226ba889a242da5431e841303c3970c30539be6a4c8cc5336a9319a30112",
-      "bytes": 10544,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.600Z"
-    },
-    "https://everon.com/upload/bst-2025/est25040/40-3-600x0.jpg": {
-      "local_path": "assets/img/products/est25040/img-12.webp",
-      "sha256": "19083f61419f10dbd4535bd37a56fb154720046a31fdbf2d764fe7812e0976f8",
-      "bytes": 7772,
-      "format": "webp",
-      "width": 600,
-      "height": 600,
-      "role": "gallery",
-      "sku": "EST25040",
-      "updated_at": "2026-11-24T07:34:00.712Z"
+      "updated_at": "2026-12-08T18:44:14.844Z"
     },
     "https://everon.com/upload/bst-2025/epm25039/e0287-600x0.jpg": {
       "local_path": "assets/img/products/epm25039/img-4.webp",
@@ -21167,6 +20606,402 @@
       "role": "cover",
       "sku": "EPT24083",
       "updated_at": "2026-12-05T21:38:57.330Z"
+    },
+    "https://everon.com/upload/ss-col/25015/goi-540x600.jpg": {
+      "local_path": "assets/img/products/ept25015/cover.webp",
+      "sha256": "7b2436251dc2f826ab48418fd83b0bae85f54e3161b5893ed361f2ad9127cc91",
+      "bytes": 4666,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPT25015",
+      "updated_at": "2026-12-08T18:44:13.861Z"
+    },
+    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/3-esm24013-am-thanh-dong-hoa/goi-540x600.jpg": {
+      "local_path": "assets/img/products/esm24013/cover.webp",
+      "sha256": "223554632fca1e4ad2fa6dd6431d04cb1034d7365ef80a187cd1b3197ceb02b6",
+      "bytes": 9782,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "ESM24013",
+      "updated_at": "2026-12-08T18:44:13.862Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/23-ankara-est23031/goi-nam-7-540x600.jpg": {
+      "local_path": "assets/img/products/est23031/cover.webp",
+      "sha256": "9ae262c83b4189fdd9b52aeb1eded67c3b8dcda2a01dc6a8b56c5f5b4f1f8840",
+      "bytes": 6588,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EST23031",
+      "updated_at": "2026-12-08T18:44:14.418Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/2-epc23044-cairo/goi-540x600.jpg": {
+      "local_path": "assets/img/products/epc23044/cover.webp",
+      "sha256": "b9ad0e84b4fb228f4788d4a542ce63ce8e9ea80906013fafe237ed1f4a5b4813",
+      "bytes": 50466,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPC23044",
+      "updated_at": "2026-12-08T18:44:14.482Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9077-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-2.webp",
+      "sha256": "2be89741bd575206d2cca1cc800fce582255865578b78d2f90ff825a887ad458",
+      "bytes": 3898,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:14.565Z"
+    },
+    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/22-epm24068-binh-minh-hong/goi-540x600.jpg": {
+      "local_path": "assets/img/products/epm24068/cover.webp",
+      "sha256": "50397cb189301231be40d01f819357226de0ee6307bf967c4fa089a9caf6b224",
+      "bytes": 21700,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPM24068",
+      "updated_at": "2026-12-08T18:44:14.675Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9096-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-5.webp",
+      "sha256": "6838bb40d56156092c12b7074702459d4bdbcf6f9bd554562d50f889f950bb01",
+      "bytes": 4394,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:14.916Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9083-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-6.webp",
+      "sha256": "b67328068ec529fbe2116a22bc8fc190bad7bf28ecbe17bbd22810ad34fc0d6a",
+      "bytes": 5236,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:15.024Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9070-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-7.webp",
+      "sha256": "a71bfcc21237224ae0abf3b411db4a7150aa49ddeb24541b3dfef0594cffc56a",
+      "bytes": 2530,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:15.135Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9092-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-8.webp",
+      "sha256": "11a5eca5efc0eae39c9157318998e1f293df5bd45fbc757c525f527b62b11965",
+      "bytes": 4724,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:15.195Z"
+    },
+    "https://everon.com/upload/bst-2025/est25040/37-everon9067-600x0.jpg": {
+      "local_path": "assets/img/products/est25040/img-9.webp",
+      "sha256": "a906678ca73d88c23761fe299c0d53c6cc97bb29a3fc93de78e004f459845c15",
+      "bytes": 4534,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EST25040",
+      "updated_at": "2026-12-08T18:44:15.266Z"
+    },
+    "https://everon.com/upload/bst-2025/epbc25025/e0916-600x0.jpg": {
+      "local_path": "assets/img/products/epbc25025/img-2.webp",
+      "sha256": "ff008f1171f38b18ea055ab2eff3a66fa4d14274851219f3f045dd0b56a0b93d",
+      "bytes": 10118,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPBC25025",
+      "updated_at": "2026-12-08T18:44:15.492Z"
+    },
+    "https://everon.com/upload/bst-2025/epbc25025/e0981-600x0.jpg": {
+      "local_path": "assets/img/products/epbc25025/img-5.webp",
+      "sha256": "71d96b012683a5370c857fbb859687e69d08dc2fdfa256a07d7600fd4842997a",
+      "bytes": 16790,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPBC25025",
+      "updated_at": "2026-12-08T18:44:15.738Z"
+    },
+    "https://everon.com/upload/bst-2025/epbc25025/e0976-600x0.jpg": {
+      "local_path": "assets/img/products/epbc25025/img-6.webp",
+      "sha256": "a4b719d9d971acb3dfe7d48c7c6fb522f52cb582c94adf264a8710c8ffd2f7a8",
+      "bytes": 6822,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPBC25025",
+      "updated_at": "2026-12-08T18:44:15.857Z"
+    },
+    "https://everon.com/upload/bst-2025/epbc25025/e0922-600x0.jpg": {
+      "local_path": "assets/img/products/epbc25025/img-7.webp",
+      "sha256": "a6f8d193564b40bc4777a940774d92de41e726e2ca03d61f526ae1998e62e135",
+      "bytes": 10352,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPBC25025",
+      "updated_at": "2026-12-08T18:44:15.930Z"
+    },
+    "https://everon.com/upload/bst-2025/epbc25025/e0973-600x0.jpg": {
+      "local_path": "assets/img/products/epbc25025/img-8.webp",
+      "sha256": "9af716cbf6aa8ff65fc4f0afffcfe5a519554c46f4778252a3bcc5d8d59577c4",
+      "bytes": 14114,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPBC25025",
+      "updated_at": "2026-12-08T18:44:16.096Z"
+    },
+    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/4-esm24014-chan-troi-xanh/goi-540x600.jpg": {
+      "local_path": "assets/img/products/esm24014/cover.webp",
+      "sha256": "186a1f6124f6cd2ab5d5eca254b536506001f7b5cb9a71866ac63b7a8f34f0d9",
+      "bytes": 10660,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "ESM24014",
+      "updated_at": "2026-12-08T18:44:16.216Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/8-epm23061-cherry-red/ex9a8460-540x600.jpg": {
+      "local_path": "assets/img/products/epm23061/cover.webp",
+      "sha256": "d3427887c4ee017ed0e3c389e942dfbd1d9778915117f3b421c23fab5a5b4267",
+      "bytes": 17562,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPM23061",
+      "updated_at": "2026-12-08T18:44:16.265Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0409-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-2.webp",
+      "sha256": "0856ab7b158e530c90941c51349f12f91ac9713da8740e2bc4e2febd04f361b7",
+      "bytes": 4110,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:16.448Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0399-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-3.webp",
+      "sha256": "44812501d625bc55d5ce490a28f118f6549484ebf22ee9b3d6459cc36f948351",
+      "bytes": 10612,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:16.578Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0415-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-5.webp",
+      "sha256": "70ef346419d2b72d060cac6656048afd680680a95530cdae1cd010d39a8d898b",
+      "bytes": 19342,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:16.662Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0430-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-6.webp",
+      "sha256": "06c1297d6263ef34ef75c7d28d75536d239334a871908228643337aae29bb5b3",
+      "bytes": 9382,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:16.802Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0421-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-7.webp",
+      "sha256": "fbc3c485f55f80026ffec2775d9a40f9eb730553a536ec8c60dd73cf69b99edb",
+      "bytes": 12190,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:16.936Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0418-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-8.webp",
+      "sha256": "00c5ae539466db30b4d14c7091bd09e32568146c492396f0138add02184e2cd4",
+      "bytes": 4184,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:17.012Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25026/e0429-600x0.jpg": {
+      "local_path": "assets/img/products/epm25026/img-9.webp",
+      "sha256": "3de6ed07f17854042b79526ad18d73cd5bb611edc2cf41d26d5a59fa7deca0b2",
+      "bytes": 16362,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25026",
+      "updated_at": "2026-12-08T18:44:17.039Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/29-estr23051-black-pink/goi-tua-540x600.jpg": {
+      "local_path": "assets/img/products/estr23051/cover.webp",
+      "sha256": "184a6163f8195523ee1f4add0ad9d3a882e3f558f1bd938e20f767c48990ae89",
+      "bytes": 6348,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "ESTR23051",
+      "updated_at": "2026-12-08T18:44:17.093Z"
+    },
+    "https://everon.com/upload/ss-col/23013/goi-nam-540x600.jpg": {
+      "local_path": "assets/img/products/epm25013/cover.webp",
+      "sha256": "6f2160176445cc4e695b7343696be10a5e17bffd083400074e2763337e92f205",
+      "bytes": 21202,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPM25013",
+      "updated_at": "2026-12-08T18:44:17.157Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/13-epm23066-coventry/goi-nam-540x600.jpg": {
+      "local_path": "assets/img/products/epm23066/cover.webp",
+      "sha256": "c91bf6f3363ea46148070511e8358566bd0a0343155ed17e91c798b693212298",
+      "bytes": 46954,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPM23066",
+      "updated_at": "2026-12-08T18:44:17.302Z"
+    },
+    "https://everon.com/upload/bst-2023-su-ket-noi/19-esm23012-creamy-white-1/goi-6-540x600.jpg": {
+      "local_path": "assets/img/products/esm23012/cover.webp",
+      "sha256": "9d0fdfedc9cb3e23475b55c17537603ea7299aa14df497a58b1c3e425274a9b5",
+      "bytes": 10196,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "ESM23012",
+      "updated_at": "2026-12-08T18:44:17.380Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon8971-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-3.webp",
+      "sha256": "71bef459993fb634c6024923a064820ec5d9990873ffcdaa960651bc3ce16bb4",
+      "bytes": 17064,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:17.453Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon8958-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-6.webp",
+      "sha256": "40c9fa644a9b104af78356bde4ecd8abca95a09b6a781cc84b1d5cdda9776af7",
+      "bytes": 19152,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:17.757Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon9014-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-7.webp",
+      "sha256": "c41ebf5e4f12e449bdc04d33f235b9662162fd12d7432fb289332c5940438676",
+      "bytes": 6766,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:17.795Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon8962-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-8.webp",
+      "sha256": "f0cf6bd41293e9d8d0b3745d5b072dd28c3ba4c6b5bc0e66356eb949503f5d32",
+      "bytes": 9512,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:17.835Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon8975-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-9.webp",
+      "sha256": "3460051a5a92c2155ad15c45dcfc78e900f743e85dbcf3ff8c43bfc876c58eee",
+      "bytes": 14670,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:18.028Z"
+    },
+    "https://everon.com/upload/bst-2025/epm25043/37-everon9010-600x0.jpg": {
+      "local_path": "assets/img/products/epm25043/img-10.webp",
+      "sha256": "3279e491e68817366d51e815437b175128033c9eccb7ab9663b92186fbaf9715",
+      "bytes": 23182,
+      "format": "webp",
+      "width": 600,
+      "height": 600,
+      "role": "gallery",
+      "sku": "EPM25043",
+      "updated_at": "2026-12-08T18:44:18.118Z"
+    },
+    "https://everon.com/upload/bst-2024-binh-minh-rang-ro/19-epm24065-dai-mong-mo/goi-540x600.jpg": {
+      "local_path": "assets/img/products/epm24065/cover.webp",
+      "sha256": "7f586f452f35063836cf53020c9da524756910166795c9495843f1898188482a",
+      "bytes": 32738,
+      "format": "webp",
+      "width": 540,
+      "height": 600,
+      "role": "cover",
+      "sku": "EPM24065",
+      "updated_at": "2026-12-08T18:44:18.156Z"
     }
   }
 }
