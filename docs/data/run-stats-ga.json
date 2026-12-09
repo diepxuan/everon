@@ -1,0 +1,125 @@
+{
+  "crawled_at": "2026-12-09T17:01:01.980Z",
+  "discovery": {
+    "sub_type_by_url": {},
+    "category_count_on_source": 170
+  },
+  "total_urls": 9,
+  "changed_urls": 9,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 9,
+  "skipped": 0,
+  "out_of_stock": 8,
+  "missing_material": [],
+  "missing_colors": [
+    "EVG4565PCM"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 2,
+    "partial": 4,
+    "default_only": 3
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "EPM22067",
+      "name": "EPM22067",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 11,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESB22020",
+      "name": "ESB22020",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EST22034",
+      "name": "EST22034",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối nằm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EVG4565PCM",
+      "name": "Ga gối điều hòa PCM",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2317",
+      "name": "Sandy",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2311",
+      "name": "The Flower",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2313",
+      "name": "The Moon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2310",
+      "name": "The Wind",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2316",
+      "name": "Violet",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    }
+  ]
+}
