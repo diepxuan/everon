@@ -1,0 +1,243 @@
+{
+  "crawled_at": "2026-12-09T04:22:43.594Z",
+  "discovery": {
+    "sub_type_by_url": {},
+    "category_count_on_source": 188
+  },
+  "total_urls": 17,
+  "changed_urls": 17,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 17,
+  "skipped": 0,
+  "out_of_stock": 6,
+  "missing_material": [],
+  "missing_colors": [],
+  "missing_collections": [],
+  "price_table": {
+    "full": 16,
+    "partial": 0,
+    "default_only": 1
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "ESM24013",
+      "name": "Vỏ gối Âm Thanh Đồng Hoa",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPT25015",
+      "name": "Vỏ gối Ánh Dương Lấp Lánh",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EST23031",
+      "name": "Vỏ gối Ankara 2.0",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM24068",
+      "name": "Vỏ Gối Bình Minh Hồng",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESTR23051",
+      "name": "Vỏ gối Black Pink",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EVG80100MB2302BL",
+      "name": "Vỏ gối Blue",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPC23044",
+      "name": "Vỏ gối Cairo",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EST25040",
+      "name": "Vỏ gối Cánh Hoa Vàng",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPBC25025",
+      "name": "Vỏ gối Cánh Rừng Hy Vọng",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESM24014",
+      "name": "Vỏ gối Chân Trời Xanh",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM23061",
+      "name": "Vỏ gối Cherry Red",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM25026",
+      "name": "Vỏ gối Chùm Lá Tinh Tế",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM25013",
+      "name": "Vỏ gối Con Đường Mới",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM23066",
+      "name": "Vỏ gối Coventry",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESM23012",
+      "name": "Vỏ gối Creamy White",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 14,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM25043",
+      "name": "Vỏ gối Dải Màu Mạnh Mẽ",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM24065",
+      "name": "Vỏ Gối Dải Mộng Mơ",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    }
+  ]
+}
