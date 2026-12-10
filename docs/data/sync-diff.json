@@ -1,0 +1,1427 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 437,
+  "new_count": 437,
+  "added_count": 0,
+  "added": [],
+  "removed_count": 0,
+  "removed": [],
+  "price_changes": [
+    {
+      "sku": "EPM24062",
+      "name": "Vỏ gối Dải Sáng Trắng",
+      "old_price": 1818150,
+      "new_price": 296650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST24036",
+      "name": "Vỏ gối Đêm Tinh Tú",
+      "old_price": 4708150,
+      "new_price": 339150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM25028",
+      "name": "Vỏ gối Đích Đến Hạnh Phúc",
+      "old_price": 1614150,
+      "new_price": 254150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPT24084",
+      "name": "Vỏ gối Diên Vĩ Toả Sắc",
+      "old_price": 1775650,
+      "new_price": 169150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM25041",
+      "name": "Vỏ gối Đốm Sáng",
+      "old_price": 1478150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPT24081",
+      "name": "Vỏ Gối Dòng Thời Gian",
+      "old_price": 2030650,
+      "new_price": 211650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM24067",
+      "name": "Vỏ Gối Đường Cân Bằng",
+      "old_price": 1818150,
+      "new_price": 296650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM25038",
+      "name": "Vỏ gối Đường Sọc Ngang",
+      "old_price": 1478150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPC25035",
+      "name": "Vỏ gối Đường Song Song",
+      "old_price": 1478150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPC22042",
+      "name": "Vỏ gối",
+      "old_price": 1034000,
+      "new_price": 165000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC22045",
+      "name": "Vỏ gối",
+      "old_price": 979000,
+      "new_price": 104500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC22047",
+      "name": "Vỏ gối",
+      "old_price": 2348500,
+      "new_price": 165000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC22056",
+      "name": "Vỏ gối",
+      "old_price": 1061500,
+      "new_price": 176000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22061",
+      "name": "Vỏ gối",
+      "old_price": 2777500,
+      "new_price": 176000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22063",
+      "name": "Vỏ gối",
+      "old_price": 3129500,
+      "new_price": 165000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22064",
+      "name": "Vỏ gối",
+      "old_price": 2739000,
+      "new_price": 176000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22066",
+      "name": "Vỏ gối",
+      "old_price": 1413500,
+      "new_price": 181500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM22067",
+      "name": "Vỏ gối",
+      "old_price": 3063500,
+      "new_price": 104500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESB22051",
+      "name": "Vỏ gối",
+      "old_price": 1419000,
+      "new_price": 220000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESB22052",
+      "name": "Vỏ gối",
+      "old_price": 2574000,
+      "new_price": 176000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESB22053",
+      "name": "Vỏ gối",
+      "old_price": 2458500,
+      "new_price": 203500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESB22054",
+      "name": "Vỏ gối",
+      "old_price": 2777500,
+      "new_price": 110000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Vỏ gối",
+      "old_price": 968000,
+      "new_price": 209000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM22014",
+      "name": "Vỏ gối",
+      "old_price": 1281500,
+      "new_price": 220000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM22015",
+      "name": "Vỏ gối",
+      "old_price": 1325500,
+      "new_price": 99000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM22016",
+      "name": "Vỏ gối",
+      "old_price": 995500,
+      "new_price": 187000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM22019",
+      "name": "Vỏ gối",
+      "old_price": 1243000,
+      "new_price": 181500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EST22030",
+      "name": "Vỏ gối",
+      "old_price": 3173500,
+      "new_price": 402769,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EST22031",
+      "name": "Vỏ gối",
+      "old_price": 2953500,
+      "new_price": 225500,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EST22032",
+      "name": "Vỏ gối",
+      "old_price": 1292500,
+      "new_price": 220000,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESTJ24032",
+      "name": "Vỏ gối Giấc Mơ Hoa",
+      "old_price": 1775650,
+      "new_price": 296650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "ESJ24030",
+      "name": "Vỏ gối Giấc Mơ Mây",
+      "old_price": 4538150,
+      "new_price": 381650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM25012",
+      "name": "Vỏ gối Giao Lộ Hy Vọng",
+      "old_price": 2299000,
+      "new_price": 299000,
+      "old_discount": 0,
+      "new_discount": 0
+    },
+    {
+      "sku": "EPT25029",
+      "name": "Vỏ gối Hồ Sâu Sắc",
+      "old_price": 1614150,
+      "new_price": 299000,
+      "old_discount": 15,
+      "new_discount": 0
+    },
+    {
+      "sku": "EPM23067",
+      "name": "Vỏ gối Hoa Ban Trắng",
+      "old_price": 3436950,
+      "new_price": 136950,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPT24082",
+      "name": "Vỏ Gối Hoa Bình Minh",
+      "old_price": 4580650,
+      "new_price": 296650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST24035",
+      "name": "Vỏ gối Cánh Đồng Nắng",
+      "old_price": 2158150,
+      "new_price": 339150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST24034",
+      "name": "Vỏ gối Hoa Cúc Rực Rỡ",
+      "old_price": 5048150,
+      "new_price": 339150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST23036",
+      "name": "Vỏ gối Hoa Đá",
+      "old_price": 3189450,
+      "new_price": 219450,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC23047",
+      "name": "Vỏ gối Hoa Đồng Nội",
+      "old_price": 1346950,
+      "new_price": 191950,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC23045",
+      "name": "Vỏ gối Hoa Hẹn Ước",
+      "old_price": 1346950,
+      "new_price": 109450,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPC23050",
+      "name": "Vỏ gối Hoa Mẫu Đơn",
+      "old_price": 1044450,
+      "new_price": 191950,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESB23022",
+      "name": "Vỏ gối Hoa Mộc Lan",
+      "old_price": 3051950,
+      "new_price": 219450,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "ESM24015",
+      "name": "Vỏ gối Hoa Ngọt Ngào",
+      "old_price": 1818150,
+      "new_price": 381650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST25042",
+      "name": "Vỏ gối Hoa Thêu Xám",
+      "old_price": 1733150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "ESTR23054",
+      "name": "Vỏ gối Honey Yellow",
+      "old_price": 1099450,
+      "new_price": 164450,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPM25032",
+      "name": "Vỏ gối Hương Cây Cỏ",
+      "old_price": 1648150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPC23043",
+      "name": "Vỏ gối Hương hoa",
+      "old_price": 989450,
+      "new_price": 191950,
+      "old_discount": 45,
+      "new_discount": 45
+    },
+    {
+      "sku": "EPT24083",
+      "name": "Vỏ gối Hương Hoàng Lan",
+      "old_price": 1775650,
+      "new_price": 169150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPT25027",
+      "name": "Vỏ gối Khởi Đầu Lạc Quan",
+      "old_price": 1614150,
+      "new_price": 254150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST25022",
+      "name": "Vỏ gối Khóm Hoa Rung Động",
+      "old_price": 2124150,
+      "new_price": 254150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "ESMS24012",
+      "name": "Vỏ gối Khúc Hát Cúc Chi Trắng",
+      "old_price": 6875650,
+      "new_price": 509150,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPTC25037",
+      "name": "Vỏ gối Kỷ Hà Xám",
+      "old_price": 1478150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EPM25031",
+      "name": "Vỏ gối Lá Thạch Thảo",
+      "old_price": 1478150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "EST25034",
+      "name": "Vỏ gối Làn Nước Xanh",
+      "old_price": 1733150,
+      "new_price": 228650,
+      "old_discount": 15,
+      "new_discount": 15
+    },
+    {
+      "sku": "OLE25001",
+      "name": "Vỏ gối Light Pink",
+      "old_price": 1098500,
+      "new_price": 390000,
+      "old_discount": 35,
+      "new_discount": 0
+    },
+    {
+      "sku": "ESMS24011",
+      "name": "Vỏ gối Mẫu Đơn Kintsugi",
+      "old_price": 3093150,
+      "new_price": 509150,
+      "old_discount": 15,
+      "new_discount": 15
+    }
+  ],
+  "status_changes": [
+    {
+      "sku": "ESM24015",
+      "old_status": "out_of_stock",
+      "new_status": "active"
+    }
+  ],
+  "variant_changes": [
+    {
+      "sku": "EPM24062",
+      "name": "Vỏ gối Dải Sáng Trắng",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EST24036",
+      "name": "Vỏ gối Đêm Tinh Tú",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPT24084",
+      "name": "Vỏ gối Diên Vĩ Toả Sắc",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPT24081",
+      "name": "Vỏ Gối Dòng Thời Gian",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPM24067",
+      "name": "Vỏ Gối Đường Cân Bằng",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPC22045",
+      "name": "Vỏ gối",
+      "old_variants": 15,
+      "new_variants": 16
+    },
+    {
+      "sku": "EPM22063",
+      "name": "Vỏ gối",
+      "old_variants": 11,
+      "new_variants": 12
+    },
+    {
+      "sku": "EPM22064",
+      "name": "Vỏ gối",
+      "old_variants": 8,
+      "new_variants": 9
+    },
+    {
+      "sku": "EPM22066",
+      "name": "Vỏ gối",
+      "old_variants": 3,
+      "new_variants": 4
+    },
+    {
+      "sku": "ESM22014",
+      "name": "Vỏ gối",
+      "old_variants": 14,
+      "new_variants": 15
+    },
+    {
+      "sku": "EST22030",
+      "name": "Vỏ gối",
+      "old_variants": 8,
+      "new_variants": 9
+    },
+    {
+      "sku": "EST22031",
+      "name": "Vỏ gối",
+      "old_variants": 9,
+      "new_variants": 10
+    },
+    {
+      "sku": "ESTJ24032",
+      "name": "Vỏ gối Giấc Mơ Hoa",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "ESJ24030",
+      "name": "Vỏ gối Giấc Mơ Mây",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPM23067",
+      "name": "Vỏ gối Hoa Ban Trắng",
+      "old_variants": 23,
+      "new_variants": 24
+    },
+    {
+      "sku": "EPT24082",
+      "name": "Vỏ Gối Hoa Bình Minh",
+      "old_variants": 25,
+      "new_variants": 26
+    },
+    {
+      "sku": "EST24035",
+      "name": "Vỏ gối Cánh Đồng Nắng",
+      "old_variants": 26,
+      "new_variants": 28
+    },
+    {
+      "sku": "EST24034",
+      "name": "Vỏ gối Hoa Cúc Rực Rỡ",
+      "old_variants": 25,
+      "new_variants": 26
+    },
+    {
+      "sku": "EST23036",
+      "name": "Vỏ gối Hoa Đá",
+      "old_variants": 22,
+      "new_variants": 23
+    },
+    {
+      "sku": "EPC23047",
+      "name": "Vỏ gối Hoa Đồng Nội",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPC23050",
+      "name": "Vỏ gối Hoa Mẫu Đơn",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "ESB23022",
+      "name": "Vỏ gối Hoa Mộc Lan",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "ESM24015",
+      "name": "Vỏ gối Hoa Ngọt Ngào",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "ESTR23054",
+      "name": "Vỏ gối Honey Yellow",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPC23043",
+      "name": "Vỏ gối Hương hoa",
+      "old_variants": 26,
+      "new_variants": 28
+    },
+    {
+      "sku": "EPT24083",
+      "name": "Vỏ gối Hương Hoàng Lan",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EST25022",
+      "name": "Vỏ gối Khóm Hoa Rung Động",
+      "old_variants": 16,
+      "new_variants": 17
+    },
+    {
+      "sku": "ESMS24012",
+      "name": "Vỏ gối Khúc Hát Cúc Chi Trắng",
+      "old_variants": 26,
+      "new_variants": 27
+    },
+    {
+      "sku": "EPM25031",
+      "name": "Vỏ gối Lá Thạch Thảo",
+      "old_variants": 18,
+      "new_variants": 19
+    },
+    {
+      "sku": "ESMS24011",
+      "name": "Vỏ gối Mẫu Đơn Kintsugi",
+      "old_variants": 26,
+      "new_variants": 27
+    }
+  ],
+  "variant_price_changes": [
+    {
+      "sku": "EPM25028",
+      "name": "Vỏ gối Đích Đến Hạnh Phúc",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 279650,
+      "new_price": 329000
+    },
+    {
+      "sku": "EPC25035",
+      "name": "Vỏ gối Đường Song Song",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 135150,
+      "new_price": 159000
+    },
+    {
+      "sku": "EPC22056",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 320000,
+      "new_price": 176000
+    },
+    {
+      "sku": "EPC22056",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 190000,
+      "new_price": 104500
+    },
+    {
+      "sku": "EPC22056",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 300000,
+      "new_price": 165000
+    },
+    {
+      "sku": "EPM22061",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 187000,
+      "new_price": 176000
+    },
+    {
+      "sku": "ESB22052",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 320000,
+      "new_price": 176000
+    },
+    {
+      "sku": "ESB22052",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "50x70",
+      "old_price": 459487,
+      "new_price": 252718
+    },
+    {
+      "sku": "ESB22053",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 370000,
+      "new_price": 203500
+    },
+    {
+      "sku": "ESB22054",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 200000,
+      "new_price": 110000
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 380000,
+      "new_price": 209000
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối tựa",
+      "size": "45x45",
+      "old_price": 240000,
+      "new_price": 132000
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 350000,
+      "new_price": 192500
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối ôm",
+      "size": "60x80",
+      "old_price": 280000,
+      "new_price": 154000
+    },
+    {
+      "sku": "EST22031",
+      "name": "Vỏ gối",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 410000,
+      "new_price": 225500
+    },
+    {
+      "sku": "EPT25029",
+      "name": "Vỏ gối Hồ Sâu Sắc",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 254150,
+      "new_price": 299000
+    },
+    {
+      "sku": "ESTR23054",
+      "name": "Vỏ gối Honey Yellow",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 164450,
+      "new_price": 136950
+    },
+    {
+      "sku": "EPC23043",
+      "name": "Vỏ gối Hương hoa",
+      "set_type": "Vỏ gối nằm",
+      "size": "45x65",
+      "old_price": 349000,
+      "new_price": 191950
+    },
+    {
+      "sku": "EPC23043",
+      "name": "Vỏ gối Hương hoa",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 349000,
+      "new_price": 191950
+    },
+    {
+      "sku": "EST25022",
+      "name": "Vỏ gối Khóm Hoa Rung Động",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 279650,
+      "new_price": 329000
+    },
+    {
+      "sku": "OLE25001",
+      "name": "Vỏ gối Light Pink",
+      "set_type": "Vỏ gối nằm",
+      "size": "50x70",
+      "old_price": 253500,
+      "new_price": 390000
+    },
+    {
+      "sku": "OLE25001",
+      "name": "Vỏ gối Light Pink",
+      "set_type": "Vỏ gối ôm",
+      "size": "80x100",
+      "old_price": 195000,
+      "new_price": 300000
+    }
+  ],
+  "media_changes": [
+    {
+      "sku": "EPM24062",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/16-epm24062-dai-sang-trang/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/16-epm24062-dai-sang-trang/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EST24036",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/12-est24036-dem-tinh-tu/goi-nam-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/12-est24036-dem-tinh-tu/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25028",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epm25028/e0212-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0263-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0202-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0206-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0198-1-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epm25028/e0257-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0217-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0231-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/57-everon0238-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/epm-25028-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/epm-25028-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/e0243-copy-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/28-2-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25028/28-1-1-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPT24084",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/25-ept24084-dien-vi-toa-sac-1/goi-4-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/25-ept24084-dien-vi-toa-sac-1/set-goi-ga-chun-chan-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25041",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epm25041/goc-goi-nam-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/goi-tua-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/goi-om-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/goc-goi-tua-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/goc-goi-om-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epm25041/e0881-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/e0771-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/e0787-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/57-everon0009-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/epm25041-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/epm25041-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/41-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25041/41-3-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPT24081",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/23-ept24081-dong-thoi-gian/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/23-ept24081-dong-thoi-gian/set-goi-ga-chun-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM24067",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/21-epm24067-duong-can-bang/dsc00193-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/21-epm24067-duong-can-bang/set-ga-phu-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25038",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epm25038/e8466-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8473-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8488-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8471-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8493-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epm25038/e8540-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8447-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8465-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/37-everon0005-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8507-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/epm-25038-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/epm-25038-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/38-3-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/38-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25038/e8547-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPC25035",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epc25035/e8006-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8018-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8028-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8010-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8030-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epc25035/e8155-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8102-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8113-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e0008-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8178-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/epc-25035-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/epc-25035-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/35-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/35-3-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epc25035/e8201-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPC22042",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22042/1-1630466890-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22042/4-1630466880-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22042/2-1630466881-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22042/6-1630466883-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPC22045",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22045/3-1630468822-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/1-1630468808-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22045/set-ga-chun-chan-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/ga-chun-chan-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/ga-chun-chan-2-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/hoat-tiet-chan-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/goc-ga-cc-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/epc22045-1-1652156403-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/epc22045-3-1652156407-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22045/13-1630468176-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPC22056",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22056/3-1630478209-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22056/7-1630478209-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epc22056/6-1630478032-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPM22061",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/epm22061/chan-4-mua-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22061/ga-cc-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22061/hoa-tiet-chan-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/epm22061/goc-ga-cc-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPM22063",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epm22063/484491db9c1a5144080b-1642499274-600x0.jpg"
+      ],
+      "removed_images": []
+    },
+    {
+      "sku": "ESB22051",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/esb22051/4-1630896061-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/esb22051/1-1630896060-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESB22052",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/esb22052/1-1630899479-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESB22053",
+      "added_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22053/7-1630901583-1-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/epc22053/1-1630901582-1-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "ESM22013",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/esm22013/2-1630470205-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/esm22013/ns-01256-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/esm22013/9-1630470207-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/esm22013/7-1630471547-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESM22019",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/esm22019/5-1630581995-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/esm22019/4-1630581994-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EST22031",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/est22031/1-1630916559-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/est22031/3-1630918541-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/est22031/9-1630918471-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EST22032",
+      "added_images": [],
+      "removed_images": [
+        "https://everon.com/upload/bedding/ac-2022/est22032/2-1630920438-600x0.jpg",
+        "https://everon.com/upload/bedding/ac-2022/est22032/9-1630920424-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESTJ24032",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/8-estj24032-giac-mo-hoa/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/8-estj24032-giac-mo-hoa/set-ga-chun-chan-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "ESJ24030",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/7-esj24030-giac-mo-may/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/7-esj24030-giac-mo-may/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25012",
+      "added_images": [
+        "https://everon.com/upload/ss-col/25012/goi-nam-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/ss-col/25012/set-ga-chun-chan-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPT25029",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/ept25029/e0509-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0583-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0527-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0517-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0521-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/ept25029/e0572-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0488-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0497-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0003-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0564-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/epm-25029-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/epm-25029-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/29-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/29-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0543-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25029/e0540-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPM23067",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/14-epm23067-hoa-ban-trang/goi-tua-2-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/14-epm23067-hoa-ban-trang/bo-ga-phu-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPT24082",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/24-hoa-binh-minh-ept24082/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/24-hoa-binh-minh-ept24082/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EST24035",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/11-est24035-hoa-canh-dong-nang/goi-nam-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/11-est24035-hoa-canh-dong-nang/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EST24034",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/10-est24034-hoa-cuc-ruc-ro/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/10-est24034-hoa-cuc-ruc-ro/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EST23036",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/27-est23036-hoa-da/vo-goi-nam-6-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/27-est23036-hoa-da/bo-ga-phu-2-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPC23047",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/5-epc23047-hoa-dong-noi/goi-nam-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/5-epc23047-hoa-dong-noi/bo-ga-phu-1-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPC23045",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/3-epc23045-hoa-hen-uoc/goi-tua-1-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/3-epc23045-hoa-hen-uoc/epc-23045-cd-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPC23050",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/7-epc23050-hoa-mau-don/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/7-epc23050-hoa-mau-don/chan-he-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "ESB23022",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/22-esb23022-hoa-moc-lan/goi-nam-4-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/22-esb23022-hoa-moc-lan/bo-ga-chun-tran-chan-4-mua-1-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "ESM24015",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/5-esm24015-hoa-ngot-ngao/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/5-esm24015-hoa-ngot-ngao/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EST25042",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/estc25042/e9364-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/estc25042/e9391-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "ESTR23054",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/30-estr23054-honey-yellow/goi-nam-1-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/30-estr23054-honey-yellow/bo-ga-phu-1-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25032",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8718-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8728-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8736-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8709-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8733-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8800-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8703-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8712-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon0249-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8766-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/epm-25032-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/epm-25032-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/32-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/32-3-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8827-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25032/37-everon8811-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPC23043",
+      "added_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/1-epc23043-huong-hoa/ex9a9395-5-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2023-su-ket-noi/1-epc23043-huong-hoa/bo-ga-phu-1-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPT24083",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/26-huong-hoang-lan-ept24083/goi-tua-1-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/26-huong-hoang-lan-ept24083/set-ga-phu-3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPT25027",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/ept25027/e0602-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0586-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0612-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0604-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0618-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/ept25027/e0649-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0626-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0638-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/57-everon0339-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0645-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/ept-25027-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/ept-25027-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/e0662-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/27-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/ept25027/27-1-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EST25022",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/est25022/e0296-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0284-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0334-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0279-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0288-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0330-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/est25022/e0345-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0312-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0324-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/57-everon0071-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/epm-25022-2-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/epm-25022-1-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/e0360-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/22-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25022/22-1-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESMS24012",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/2-esms24012-khuc-hat-cuc-chi-trang/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/2-esms24012-khuc-hat-cuc-chi-trang/set-ga-phu3-540x600.jpg"
+      ]
+    },
+    {
+      "sku": "EPTC25037",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8609-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8624-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8617-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8667-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8706-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8594-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8627-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8640-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/e0379-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8565-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/eptc-25037-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/eptc-25037-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8579-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/eptc25037/37-everon8674-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EPM25031",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/epm25031/e9248-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9271-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9260-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9253-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9255-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/epm25031/e9280-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9229-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9239-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/37-everon0454-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9217-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/epm-25031-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/epm-25031-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/31-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/31-3-600x0.jpg",
+        "https://everon.com/upload/bst-2025/epm25031/e9322-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "EST25034",
+      "added_images": [
+        "https://everon.com/upload/bst-2025/est25034/37-everon8877-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8950-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8957-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8882-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8833-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8883-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2025/est25034/37-everon8945-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8887-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8871-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon0352-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8910-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/est-24034-2-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/est-24034-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/34-4-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/34-3-600x0.jpg",
+        "https://everon.com/upload/bst-2025/est25034/37-everon8927-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "OLE25001",
+      "added_images": [
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/goi-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/goi-om-hong-600x0.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/set-chun-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/ghep-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/set-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/set-hong-cut-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/hoa-tiet-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/goc-chan-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/ga-chun-chan-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/ga-cc-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/ga-chun-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/goc-ga-chun-hong-600x0.jpg",
+        "https://everon.com/upload/bedding/3-bo-ole/ole25001/chan-hong-600x0.jpg"
+      ]
+    },
+    {
+      "sku": "ESMS24011",
+      "added_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/1-esms24011-mau-don-kintsugi/goi-540x600.jpg"
+      ],
+      "removed_images": [
+        "https://everon.com/upload/bst-2024-binh-minh-rang-ro/1-esms24011-mau-don-kintsugi/set-ga-phu-3-540x600.jpg"
+      ]
+    }
+  ]
+}
