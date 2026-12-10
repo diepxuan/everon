@@ -4,7 +4,7 @@
       "id": "bo-chan-ga",
       "name": "Bộ chăn ga",
       "group": "Chăn ga gối",
-      "product_count_on_source": 186,
+      "product_count_on_source": 173,
       "slug": "bo-chan-ga",
       "source_url": "https://everon.com/danh-muc-san-pham/bo-chan-ga"
     },
@@ -12,7 +12,7 @@
       "id": "chan-va-vo-chan",
       "name": "Chăn và vỏ chăn",
       "group": "Chăn ga gối",
-      "product_count_on_source": 66,
+      "product_count_on_source": 54,
       "slug": "chan-va-vo-chan",
       "source_url": "https://everon.com/danh-muc-san-pham/chan-va-vo-chan"
     },
@@ -20,7 +20,7 @@
       "id": "ga",
       "name": "Ga",
       "group": "Chăn ga gối",
-      "product_count_on_source": 139,
+      "product_count_on_source": 154,
       "slug": "ga",
       "source_url": "https://everon.com/danh-muc-san-pham/ga"
     },
@@ -28,7 +28,7 @@
       "id": "vo-goi",
       "name": "Vỏ gối",
       "group": "Chăn ga gối",
-      "product_count_on_source": 65,
+      "product_count_on_source": 67,
       "slug": "vo-goi",
       "source_url": "https://everon.com/danh-muc-san-pham/vo-goi"
     },
@@ -92,7 +92,7 @@
       "id": "phu-kien",
       "name": "Phụ kiện",
       "group": "Phụ kiện",
-      "product_count_on_source": 33,
+      "product_count_on_source": 34,
       "slug": "phu-kien",
       "source_url": "https://everon.com/danh-muc-san-pham/phu-kien"
     }
