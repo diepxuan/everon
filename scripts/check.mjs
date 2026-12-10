@@ -1351,11 +1351,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 186);
-  check("danh mục: render đủ 186 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 186, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 173);
+  check("danh mục: render đủ 173 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 173, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
-  check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 186 / 186", byId["result-count"].textContent.includes("186 / 186"));
+  check("danh mục: 41 nhãn Hết hàng", oos === 41, "đếm được " + oos);
+  check("danh mục: số lượng hiển thị 173 / 173", byId["result-count"].textContent.includes("173 / 173"));
   check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
@@ -1378,7 +1378,7 @@ async function renderAll(byId, sandbox, expect) {
   stock.value = "out";
   stock.dispatch("change");
   await tick(50);
-  check("lọc: hết hàng ra 40 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 40);
+  check("lọc: hết hàng ra 41 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 41);
   stock.value = "";
   stock.dispatch("change");
   const col = byId["filter-collection"];
@@ -1471,7 +1471,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 186", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 186);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 173", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 173);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
