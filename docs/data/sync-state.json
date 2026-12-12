@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-11T19:28:25.715Z",
+  "last_run_at": "2026-12-12T11:17:19.753Z",
   "categories": [
     {
       "id": "vo-goi",
@@ -88,8 +88,8 @@
   },
   "totals": {
     "products": 437,
-    "variants": 4049,
-    "out_of_stock": 112
+    "variants": 3908,
+    "out_of_stock": 121
   },
   "url_lastmod": {
     "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn": "2026-11-01T05:06:20+07:00",
