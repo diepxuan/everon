@@ -754,6 +754,32 @@ check("UX: childCategories lấy cùng group",
   check("build: có --check mode phát hiện docs/ lệch",
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
+/* ---------- Nhịp dọc + typography + a11y (2026-12-12) ----------
+   Tham khảo style diepxuan.com nhưng GIỮ nhận diện Everon (rust/navy/ngà).
+   Mục tiêu: section thoáng hơn, h2 phân cấp được, thẻ có bóng nhẹ. */
+{
+  const cssSrc = String(readFileSync(join(repoRoot, "src/assets/css/style.css"), "utf8"));
+  check("style: body line-height 1.62 (thoáng hơn 1.55)", /\.\.\./.test("") || cssSrc.includes("line-height: 1.62"));
+  check("style: .section padding 44px dọc", cssSrc.includes(".section { padding: 44px 0 10px; }"));
+  check("style: .section h2 = 27px", /\.section h2 \{[^}]*font-size: 27px/.test(cssSrc));
+  check("style: .grid gap 20px", /grid-template-columns: repeat\(auto-fill, minmax\(260px, 1fr\)\);\s*\n\s*gap: 20px/.test(cssSrc));
+  check("style: .card có box-shadow nhẹ", /\.card \{[^}]*box-shadow: 0 1px 2px/.test(cssSrc));
+  check("style: .card:hover nâng nhẹ", cssSrc.includes(".card:hover"));
+  check("a11y: có prefers-reduced-motion cho .card", cssSrc.includes("prefers-reduced-motion"));
+  check("a11y: có :focus-visible", cssSrc.includes(":focus-visible"));
+  check("a11y: có .skip-link + .skip-link:focus", cssSrc.includes(".skip-link {") && cssSrc.includes(".skip-link:focus"));
+  /* Skip link phải nằm TRƯỚC <header> thì Tab lần đầu mới vào — đặt sau
+     header là vô dụng (phải Tab qua hết menu). */
+  const homeHtml = String(readFileSync(join(preRoot, "index.html"), "utf8"));
+  /* Tìm thẻ site-header THẬT (không khớp chuỗi trong comment HTML). */
+  const iSkip = homeHtml.indexOf('class="skip-link"');
+  const iHeader = homeHtml.search(/<header\s+class="/);
+  check("a11y: skip-link đứng TRƯỚC <header> trong DOM", iSkip > 0 && iSkip < iHeader);
+  check("a11y: skip-link trỏ tới #app", homeHtml.includes('href="#app"'));
+  /* Màu thương hiệu Everon KHÔNG được đổi sang bảng màu diepxuan. */
+  check("brand: giữ --rust #a93c11 (không lấy --dx-primary)", cssSrc.includes("--rust: #a93c11") && !cssSrc.includes("--dx-primary"));
+  check("brand: giữ --navy #10233a", cssSrc.includes("--navy: #10233a"));
+}
 /* ---------- Bug gộp nhầm SKU (sửa 2026-12-05) ----------
    coreSku() cũ chỉ lấy phần đuôi .sku -> nhiều SP khác loại về cùng khoá;
    EPM25028 có 4 URL nguồn nhưng data chỉ 2 SKU. Kiểm: splitSku/resolveSku
