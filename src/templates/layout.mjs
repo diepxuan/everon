@@ -246,6 +246,11 @@ export function page({ title, description, canonical, bodyPage, bodyAttrs = "", 
 ${head({ title, description, canonical, extraHead, root: r, ogType, jsonLd })}
 </head>
 <body data-page="${bodyPage}"${bodyAttrs}>
+<!-- Liên kết bỏ qua điều hướng: phải đứng TRƯỚC khối site-header thì Tab
+     lần đầu mới vào đây. Đặt sau thì phải Tab qua toàn bộ menu mới tới — vô
+     dụng đúng với người cần nó (dùng bàn phím / trình đọc màn hình).
+     Ẩn khỏi mắt thường, chỉ hiện khi được focus. -->
+<a class="skip-link" href="#app">Bỏ qua điều hướng, vào nội dung</a>
 ${header({ root: r, hotline })}
 <main id="app">
 ${content}
