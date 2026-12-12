@@ -825,9 +825,32 @@ check("UX: childCategories lấy cùng group",
     const { splitSku, resolveSku, buildSharedPrefixMap } = fn();
     const cases = ["KTTTI80195KMS402", "KBGC1220KMS402"];
     const map = buildSharedPrefixMap(cases);
-    return resolveSku(splitSku("KTTTI80195KMS402"), map) === "KTTTI80195-KMS402"
-      && resolveSku(splitSku("KBGC1220KMS402"), map) === "KMS402";
+    /* knownTypes rỗng = core chưa có sản phẩm nào chiếm -> mọi loại khác
+       prefix đại diện đều được tách khoá. */
+    const known = new Map();
+    /* Luật mới (2026-12-12): bỏ "sản phẩm đại diện", MỌI loại có prefix
+       riêng đều lấy khoá "<PREFIX>-<CORE>". Việc giữ core trần cho sản phẩm
+       ĐANG SỐNG do knownTypes quyết định, không do thứ tự lexicographic. */
+    return resolveSku(splitSku("KTTTI80195KMS402"), map, known) === "KTTTI80195-KMS402"
+      && resolveSku(splitSku("KBGC1220KMS402"), map, known) === "KBGC1220-KMS402";
   })());
+  check("SKU: KHÔNG đổi SKU khi sản phẩm đang sống CÙNG loại", (() => {
+    /* Đây là quy tắc an toàn thêm 2026-12-12: trước đó tách thô làm 224/437
+       SP đổi mã -> toàn bộ URL /san-pham/<sku>/ đã index thành 404. */
+    const i = scrapeSrc.indexOf("const TYPE_PREFIX_RE");
+    const j = scrapeSrc.indexOf("const slugify");
+    const fn = new Function(scrapeSrc.slice(i, j) +
+      "; return { splitSku, resolveSku, buildSharedPrefixMap };");
+    const { splitSku, resolveSku, buildSharedPrefixMap } = fn();
+    const map = buildSharedPrefixMap(["EBGC1620EPM25028", "ECBM2022EPM25028"]);
+    /* EPM25028 đang là Bộ ga (EBGC1620) -> cào lại chính nó phải giữ core. */
+    const known = new Map([["EPM25028", "EBGC1620"]]);
+    return resolveSku(splitSku("EBGC1620EPM25028"), map, known) === "EPM25028";
+  })());
+  check("SKU: có buildPrefixMapFromUrls (map từ slug, cứu ca chưa cào lần nào)",
+    scrapeSrc.includes("function buildPrefixMapFromUrls") && scrapeSrc.includes("splitSlugType"));
+  check("SKU: slug không tiền tố loại vẫn tính là một loại (_BARE)",
+    scrapeSrc.includes('type = \'_BARE\''));
   check("SKU: có script chẩn đoán verify-sku.js",
     existsSync(join(repoRoot, "scripts/sync/verify-sku.js")));
   const _prods = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
