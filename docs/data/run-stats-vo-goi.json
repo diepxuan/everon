@@ -1,0 +1,132 @@
+{
+  "crawled_at": "2026-12-12T17:13:58.987Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/vo-goi-tua-vu-dieu-hoa-epm2509": "vo-goi-tua",
+      "https://everon.com/san-pham/vo-goi-tua-vuon-tuoi-tot-eptc25036": "vo-goi-tua",
+      "https://everon.com/san-pham/vo-goi-tua-yeu-nong-nhiet-esm25019": "vo-goi-tua"
+    },
+    "category_count_on_source": 188
+  },
+  "total_urls": 11,
+  "changed_urls": 11,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 8,
+  "skipped": 1,
+  "out_of_stock": 5,
+  "missing_material": [],
+  "missing_colors": [],
+  "missing_collections": [],
+  "price_table": {
+    "full": 3,
+    "partial": 3,
+    "default_only": 2
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [
+    {
+      "url": "https://everon.com/san-pham/vo-goi-tua-vu-dieu-hoa-epm2509",
+      "sku": "EPM25009",
+      "reason": "thieu gia"
+    }
+  ],
+  "coverage": [
+    {
+      "sku": "EPTC25036",
+      "name": "Vỏ gối tựa Vườn Tươi Tốt",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM25019",
+      "name": "Vỏ gối tựa Yêu Nồng Nhiệt",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "OL2307",
+      "name": "Vỏ gối Tulip",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESC23001",
+      "name": "Vỏ gối Uyên Ương",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "OLE25003",
+      "name": "Vỏ gối Vivid Sky Blue",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM25009",
+      "name": "Vỏ gối Vũ Điệu Hoa",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESM24016",
+      "name": "Vỏ gối Vũ Điệu Xuân",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối tựa: tim thay o size nho",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "EPM24064",
+      "name": "Vỏ gối Xuân Thì",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 15,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "vo goi Vỏ gối nằm: tim thay o size nho",
+        "vo goi Vỏ gối tựa: tim thay o size nho"
+      ]
+    }
+  ]
+}

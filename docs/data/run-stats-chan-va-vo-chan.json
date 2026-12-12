@@ -1,0 +1,1527 @@
+{
+  "crawled_at": "2026-12-12T18:15:08.452Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/chan-5s-1": "chan",
+      "https://everon.com/san-pham/chan-cotton-muslin": "chan",
+      "https://everon.com/san-pham/chan-dong-chan-bong-k-bedding-nv": "chan",
+      "https://everon.com/san-pham/chan-du-lich-80140cm": "chan",
+      "https://everon.com/san-pham/chan-dual-comfort": "chan",
+      "https://everon.com/san-pham/chan-mat-everon-cool-summer-collection": "chan",
+      "https://everon.com/san-pham/chan-mat-mua-he-2026": "chan",
+      "https://everon.com/san-pham/chan-ni": "chan",
+      "https://everon.com/san-pham/chan-olivegreen": "chan",
+      "https://everon.com/san-pham/chan-yarndyed": "chan"
+    },
+    "category_count_on_source": 154
+  },
+  "total_urls": 114,
+  "changed_urls": 114,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 114,
+  "skipped": 0,
+  "out_of_stock": 51,
+  "missing_material": [
+    "EC5S2022",
+    "OL2307",
+    "ECH130170CM",
+    "KCDCB2022HO",
+    "80140CM",
+    "ECH1820CL",
+    "ECH2022COOLGS",
+    "EPNS27312",
+    "ECNI1820FE",
+    "ECNI2022PBLUE",
+    "ECH127172PL",
+    "ECH130180PY"
+  ],
+  "missing_colors": [
+    "EC5S2022",
+    "OL2307",
+    "ECH130170CM",
+    "KCDCB2022HO",
+    "80140CM",
+    "ECH1820CL",
+    "ECH2022COOLGS",
+    "EPNS27312",
+    "ECNI1820FE",
+    "ECNI2022PBLUE",
+    "ECH127172PL",
+    "ECH130180PY"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 81,
+    "partial": 11,
+    "default_only": 22
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "EC5S2022",
+      "name": "Chăn 5S",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ESM24013",
+      "name": "Chăn Âm Thanh Đồng Hoa",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM24013 -> EVC2022ESM24013 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPT25015",
+      "name": "Chăn Ánh Dương Lấp Lánh",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT25015 -> ECBM2022EPT25015 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24068",
+      "name": "Chăn Bình Minh Hồng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24068 -> ECH1822EPM24068 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESTR23051",
+      "name": "Chăn Black Pink",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESTR23051 -> EVC1820ESTR23051 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "OL2307",
+      "name": "Chăn bốn mùa Tulip",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EPC23044",
+      "name": "Chăn Cairo",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23044 -> ECBM2022EPC23044 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST25040",
+      "name": "Chăn Cánh Hoa Vàng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPBC25025",
+      "name": "Chăn Cánh Rừng Hy Vọng",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 5,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM24014",
+      "name": "Chăn Chân Trời Xanh",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM24014 -> ECH1822ESM24014 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM23061",
+      "name": "Chăn Cherry Red",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23061 -> EVC2022EPM23061 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25026",
+      "name": "Chăn Chùm Lá Tinh Tế",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25013",
+      "name": "Chăn Con Đường Mới",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM25013 -> ECBM2022EPM25013 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECH130170CM",
+      "name": "Chăn Cotton Muslin",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EPM23066",
+      "name": "Chăn Coventry",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23066 -> ECBM2022EPM23066 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM23012",
+      "name": "Chăn Creamy White",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM23012 -> ECBM2022ESM23012 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25043",
+      "name": "Chăn Dải Màu Mạnh Mẽ",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24065",
+      "name": "Chăn Dải Mộng Mơ",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24065 -> ECBM2022EPM24065 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24062",
+      "name": "Chăn Dải Sáng Trắng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24062 -> ECBM2022EPM24062 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST24036",
+      "name": "Chăn Đêm Tinh Tú",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST24036 -> ECH2022EST24036 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25028",
+      "name": "Chăn Đích Đến Hạnh Phúc",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPT24084",
+      "name": "Chăn Diên Vĩ Tỏa Sắc",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT24084 -> EVC2022EPT24084 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECBM2022-EPM25041",
+      "name": "Chăn Đốm Sáng",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "KCDCB2022HO",
+      "name": "Chăn đông chần bông_K-Bedding",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EPT24081",
+      "name": "Chăn Dòng Thời Gian",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT24081 -> EVC1620EPT24081 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "80140CM",
+      "name": "Chăn du lịch 80*140cm",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ECH1820CL",
+      "name": "Chăn Làm Mát Dual Comfort",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EPM24067",
+      "name": "Chăn Đường Cân Bằng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24067 -> ECH2022EPM24067 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25038",
+      "name": "Chăn Đường Sọc Ngang",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 8,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPC25035",
+      "name": "Chăn Đường Song Song",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC22047",
+      "name": "Chăn",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM22060",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM22060 -> ECBM2022EPM22060 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "EPM22065",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM22065 -> ECBM2022EPM22065 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "ESB22053",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM22004",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM22004 -> ECBM2022ESM22004 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "ESM22012",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM22013",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM22013 -> ECBM2022ESM22013 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "ESM22016",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM22019",
+      "name": "Chăn",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM22019 -> ECBM2022ESM22019 (ma gia EC-)",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST22027",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EST22030",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EST22031",
+      "name": "Chăn",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST22031 -> ECBM2022EST22031 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "EST22032",
+      "name": "Chăn",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST22032 -> ECH1822EST22032 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "ESTJ24032",
+      "name": "Chăn Giấc Mơ Hoa",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESTJ24032 -> ECBM2022ESTJ24032 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESJ24030",
+      "name": "Chăn Giấc Mơ Mây",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESJ24030 -> ECBM2022ESJ24030 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25012",
+      "name": "Chăn Giao Lộ Hy Vọng",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM25012 -> ECBM2022EPM25012 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "MD2203",
+      "name": "Chăn hè Cotton Asa",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPT25029",
+      "name": "Chăn Hồ Sâu Sắc",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM23067",
+      "name": "Chăn Hoa Ban Trắng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23067 -> ECBM2022EPM23067 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPT24082",
+      "name": "Chăn Hoa Bình Minh",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT24082 -> EVC1620EPT24082 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST24035",
+      "name": "Chăn Cánh Đồng Nắng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST24035 -> ECBM2022EST24035 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST24034",
+      "name": "Chăn Hoa Cúc Rực Rỡ",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST24034 -> EVC1620EST24034 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST23036",
+      "name": "Chăn Hoa Đá",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23036 -> EVC2022EST23036 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC23047",
+      "name": "Chăn Hoa Đồng Nội",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23047 -> ECBM2022EPC23047 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC23045",
+      "name": "Chăn Hoa Hẹn Ước",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23045 -> EVC1620EPC23045 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC23050",
+      "name": "Chăn Hoa Mẫu Đơn",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23050 -> ECH2022EPC23050 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESB23022",
+      "name": "Chăn Hoa Mộc Lan",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESB23022 -> EVC1620ESB23022 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM24015",
+      "name": "Chăn Hoa Ngọt Ngào",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM24015 -> ECH2022ESM24015 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST25042",
+      "name": "Chăn Hoa Thêu Xám",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESTR23054",
+      "name": "Chăn Honey Yellow",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESTR23054 -> ECH2022ESTR23054 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25032",
+      "name": "Chăn Hương Cây Cỏ",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM25032 -> ECBM2022EPM25032 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC23043",
+      "name": "Chăn Hương hoa",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23043 -> ECBM2022EPC23043 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPT24083",
+      "name": "Chăn Hương Hoàng Lan",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT24083 -> EVC1620EPT24083 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25039",
+      "name": "Chăn Kẻ Giao Thoa",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECBM2022-EPT25027",
+      "name": "Chăn Khởi Đầu Lạc Quan",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECBM2022-EST25022",
+      "name": "Chăn Khóm Hoa Rung Động",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESMS24012",
+      "name": "Chăn Khúc Hát Cúc Chi Trắng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESMS24012 -> ECBM2022ESMS24012 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPTC25037",
+      "name": "Chăn Kỷ Hà Xám",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25031",
+      "name": "Chăn Lá Thạch Thảo",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM25031 -> ECBM2022EPM25031 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST25034",
+      "name": "Chăn Làn Nước Xanh",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECH2022COOLGS",
+      "name": "Chăn mát Everon Cool",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPNS27312",
+      "name": "Chăn thun lạnh Everon Cool",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 13,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn hè: tim thay o size thu",
+        "vo goi Vỏ gối ôm: tim thay o size nho"
+      ]
+    },
+    {
+      "sku": "ESMS24011",
+      "name": "Chăn Mẫu Đơn Kintsugi",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESMS24011 -> ECH1822ESMS24011 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST24033",
+      "name": "Chăn Miền Sa Mạc",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST24033 -> ECBM2022EST24033 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPT25017",
+      "name": "Chăn Mơ Êm",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM23062",
+      "name": "Chăn Monstera",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23062 -> ECBM2022EPM23062 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "OLE25002",
+      "name": "Chăn Mustard Yellow",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPT25018",
+      "name": "Chăn Nét Chân Thành",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPBC25014",
+      "name": "Chăn Nét Đương Thời",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPBC25014 -> ECBM2022EPBC25014 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25010",
+      "name": "Chăn Nét Hứng Khởi",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM25023",
+      "name": "Chăn Nét Khiêm Tốn",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST25024",
+      "name": "Chăn Nét Kiên Định",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24061",
+      "name": "Chăn Nét Yên Bình",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24061 -> ECBM2022EPM24061 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECNI1820FE",
+      "name": "Chăn Nỉ",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ECNI2022PBLUE",
+      "name": "Chăn nỉ Popcorn",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ESB23021",
+      "name": "Chăn Ocean Blue",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESB23021 -> ECBM2022ESB23021 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECH127172PL",
+      "name": "Chăn Olive Green",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM23011",
+      "name": "Chăn Pearl White",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM23011 -> ECBM2022ESM23011 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST23032",
+      "name": "Chăn Rừng Hoa",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23032 -> EVC2022EST23032 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST23035",
+      "name": "Chăn Sắc Đông",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23035 -> ECBM2022EST23035 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESC23002",
+      "name": "Chăn Sắc Hạ",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESC23002 -> ECBM2022ESC23002 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPC23046",
+      "name": "Chăn Sắc Hồng",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPC23046 -> ECBM2022EPC23046 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST23034",
+      "name": "Chăn Sắc Mai",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23034 -> EVC1620EST23034 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24060",
+      "name": "Chăn Sắc Nhã Nhặn",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24060 -> ECBM2022EPM24060 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM23013",
+      "name": "Chăn Sắc Thu",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM23013 -> ECBM2022ESM23013 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EST23037",
+      "name": "Chăn Sắc Xuân",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23037 -> ECBM2022EST23037 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESTR23056",
+      "name": "Chăn Sapphire Blue",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESTR23056 -> ECBM2022ESTR23056 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM23064",
+      "name": "Chăn Soho",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 10,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23064 -> ECBM2022EPM23064 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM23065",
+      "name": "Chăn Stone Grey",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM23065 -> EVC1620EPM23065 (ma gia EC-)",
+        "chan Chăn bốn mùa: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25021",
+      "name": "Chăn Thung Lũng Thấu Hiểu",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM25016",
+      "name": "Chăn Tiếng Vỗ Về",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPT25016 -> ECBM2022EPM25016 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24063",
+      "name": "Chăn Trà My Khoe Hương",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24063 -> ECBM2022EPM24063 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESC23001",
+      "name": "Chăn Uyên Ương",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESC23001 -> ECBM2022ESC23001 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "OL2316",
+      "name": "Chăn Violet",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-OL2316 -> ECBM2022OL2316 (ma gia EC-)"
+      ]
+    },
+    {
+      "sku": "OLE25003",
+      "name": "Chăn Vivid Sky Blue",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EPM25009",
+      "name": "Chăn Vũ Điệu Hoa",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 7,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Vỏ chăn: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM24016",
+      "name": "Chăn Vũ Điệu Xuân",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-ESM24016 -> ECBM2022ESM24016 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPTC25036",
+      "name": "Chăn Vườn Tươi Tốt",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPTC25036 -> ECBM2022EPTC25036 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "EPM24064",
+      "name": "Chăn Xuân Thì",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EPM24064 -> ECBM2022EPM24064 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECH130180PY",
+      "name": "Chăn Yarndyed",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ESM25019",
+      "name": "Chăn Yêu Nồng Nhiệt",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chan Chăn bốn mùa: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ESM22011",
+      "name": "Chăn",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EST23031",
+      "name": "Chăn Ankara 2.0",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 12,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "sku mac dinh EC-EST23031 -> ECBM2022EST23031 (ma gia EC-)",
+        "chan Vỏ chăn: tim thay o size thu",
+        "chan Chăn hè: tim thay o size thu"
+      ]
+    },
+    {
+      "sku": "ECBM2022MB2304GR",
+      "name": "Chăn Grey",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    }
+  ]
+}

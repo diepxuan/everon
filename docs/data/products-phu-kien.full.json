@@ -1,0 +1,3882 @@
+{
+  "schema_version": 1,
+  "partial": true,
+  "category": {
+    "id": "phu-kien",
+    "name": "Phụ kiện",
+    "product_count_on_source": 38,
+    "source_url": "https://everon.com/danh-muc-san-pham/phu-kien"
+  },
+  "source": {
+    "site": "everon.com",
+    "category_url": "https://everon.com/danh-muc-san-pham/phu-kien",
+    "category_urls": [
+      "https://everon.com/danh-muc-san-pham/phu-kien-dem",
+      "https://everon.com/danh-muc-san-pham/phu-kien-khac",
+      "https://everon.com/danh-muc-san-pham/phu-kien-trang-tri",
+      "https://everon.com/danh-muc-san-pham/tam-trai",
+      "https://everon.com/danh-muc-san-pham/topper-tam-trai",
+      "https://everon.com/danh-muc-san-pham/bao-ve-dem-chong-tham"
+    ],
+    "sitemap_url": "https://everon.com/sitemap.xml",
+    "crawled_at": "2026-12-12T18:30:40.684Z"
+  },
+  "synced_at": "2026-12-12T18:30:40.684Z",
+  "count": 32,
+  "products": [
+    {
+      "id": "ebinhgiunhiet500green",
+      "sku": "EBINHGIUNHIET500GREEN",
+      "slug": "binhcoc-giu-nhiet-everon",
+      "name": "Bình/cốc giữ nhiệt Everon",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EBINHGIUNHIET",
+          "size": "Bình - 500ml",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 430000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 430000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBINHGIUNHIET450GREEN",
+          "size": "Cốc - 450ml",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 430000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 430000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 591
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebinhgiunhiet500green/cover.webp",
+          "source_url": "https://everon.com/upload/bep/binh-giu-nhiet/bottle-1-540x600.jpg",
+          "alt": "Phụ kiện Bình/cốc giữ nhiệt Everon - EBINHGIUNHIET500GREEN",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 430000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 430000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/binhcoc-giu-nhiet-everon",
+        "raw_sku": "EBINHGIUNHIET500GREEN",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:21:37.367Z",
+      "status": "active"
+    },
+    {
+      "id": "elbttti80195newhelm257a",
+      "sku": "ELBTTTI80195NEWHELM257A",
+      "slug": "bo-trai-tien-ich-everon",
+      "name": "Bộ trải tiện ích Everon",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "BTTI",
+          "size": "80x195",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1299000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1299000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/elbttti80195newhelm257a/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bo-trai-tien-ich/3-540x600.jpg",
+          "alt": "Phụ kiện Bộ trải tiện ích Everon - ELBTTTI80195NEWHELM257A",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1299000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1299000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/bo-trai-tien-ich-everon",
+        "raw_sku": "ELBTTTI80195NEWHELM257A",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:21:44.085Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "eddn1519nsqt",
+      "sku": "EDDN1519NSQT",
+      "slug": "dem-da-nang",
+      "name": "Đệm đa năng (Giao màu ngẫu nhiên)",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "topper"
+      },
+      "variants": [
+        {
+          "sku": "NSQT",
+          "size": "150x190",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1690000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1690000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDDN1620NSQT",
+          "size": "160x200",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1890000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1890000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDDN1820NSQT",
+          "size": "180x200",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1990000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1990000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDDN2022NSQT",
+          "size": "200x220",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 2390000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2390000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EDDN1219NSQT",
+          "size": "120x190",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1350000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1350000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/eddn1519nsqt/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/dem-da-nang/ghep-tam-trai-da-nang-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/dem-da-nang/z3808479818240-cedbf26ee419b8a8802d4e2ae9cf27de-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-3.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-4-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-4.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-5-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-5.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-6-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-6.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-8-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-7.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-7-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-8.webp",
+          "source_url": "https://everon.com/upload/dem-da-nang/group-1-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-9.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/dem-da-nang/tamtrai1-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eddn1519nsqt/img-10.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/dem-da-nang/tamtrai2-600x0.jpg",
+          "alt": "Phụ kiện Đệm đa năng (Giao màu ngẫu nhiên) - EDDN1519NSQT",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 1690000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1690000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-da-nang",
+        "raw_sku": "EDDN1519NSQT",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:06.551Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "kmtp308",
+      "sku": "KMTP308",
+      "slug": "dem-da-nang-k-bedding-1-nv",
+      "name": "Đệm đa năng KMTP308 K-Bedding",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": "1. Đệm đa năng K-Bedding MicroTencel Đệm đa năng K-Bedding có vỏ Đệm được làm từ vải MicroTencel, lớp bông ép được làm từ chất liệu bông microfiber cao cấp, thoáng khí tốt và giữ được form dáng sau thời gian dài sử dụng. 2. Ưu điểm của Đệm đa năng K-Bedding – Lớp vải bọc có khóa kéo có thể tháo rời để giặt – Chất liệu nhập khẩu từ Hàn Quốc – Mặt trên vải 100% MicroTencel cao cấp – Mặt dưới tích hợp vải chống trượt – Thoáng khí, khả năng hút ẩm cao. – Không bị nhăn hay co rút, nhàu nát. – Độ bền màu cao, giá thành phù hợp. – Kháng bụi bẩn và nấm mốc hoàn hảo. – Không gây kích ứng da, thân thiện với sức khoẻ người dùng. 3. Cách dùng – Dùng trải trực tiếp lên sàn nhà – Gọn nhẹ, dễ dàng gập gọn – Dùng trải lên đệm, tăng tiện ích – Lớp vỏ bọc có khóa kéo để tháo rời khi cần vệ sinh – Dễ dàng giặt sạch K-Bedding là thương hiệu Chăn ga Hàn Quốc do Tổng công ty Everpia phát triển – Công ty điều hành thương hiệu Everon. Đánh giá ( 0 ) Chính sách giao hàng Đệm đa năng KMTP308 K-Bedding - NV KDDN120200KMTP308 Thương hiệu: 0 đánh giá 1.939.000đ 1.939.000đ 0 Màu sắc: Xanh dương Kích thước sản phẩm: 120x200 Sản phẩm Đệm đa năng KMTP308 K-Bedding - NV đã hết hàng Nhận tư vấn sản phẩm Thông tin sản phẩm 1. Đệm đa năng K-Bedding MicroTencel Đệm đa năng K-Bedding có vỏ Đệm được làm từ vải MicroTencel, lớp bông ép được làm từ chất liệu bông microfiber cao cấp, thoáng khí tốt và giữ được form dáng sau thời gian dài sử dụng. 2. Ưu điểm của Đệm đa năng K-Bedding – Lớp vải bọc có khóa kéo có thể tháo rời để giặt – Chất liệu nhập khẩu từ Hàn Quốc – Mặt trên vải 100% MicroTencel cao cấp – Mặt dưới tích hợp vải chống trượt – Thoáng khí, khả năng hút ẩm cao. – Không bị nhăn hay co rút, nhàu nát. – Độ bền màu cao, giá thành phù hợp. – Kháng bụi bẩn và nấm mốc hoàn hảo. – Không gây kích ứng da, thân thiện với sức khoẻ người dùng. 3. Cách dùng – Dùng trải trực tiếp lên sàn nhà – Gọn nhẹ, dễ dàng gập gọn – Dùng trải lên đệm, tăng tiện ích – Lớp vỏ bọc có khóa kéo để tháo rời khi cần vệ sinh – Dễ dàng giặt sạch K-Bedding là thương hiệu Chăn ga Hàn Quốc do Tổng công ty Everpia phát triển – Công ty điều hành thương hiệu Everon. Đánh giá ( 0 ) Chính sách giao hàng Nhận tư vấn sản phẩm Họ và tên * Email * Số điện thoại * Lời nhắn Gửi Đã thêm vào giỏ hàng! Cửa hàng còn hàng Tìm vị trí gần nhất Tỉnh/Thành phố Quận/Huyện Đánh giá Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Đánh giá",
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "topper"
+      },
+      "variants": [
+        {
+          "sku": "KDDN120200KMTP308",
+          "size": "120x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1600000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1600000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/kmtp308/cover.webp",
+          "source_url": "https://everon.com/upload/k-bedding/nem-da-nang/anh-bia-shopee-30-540x600.jpg",
+          "alt": "Phụ kiện Đệm đa năng KMTP308 K-Bedding - KMTP308",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1600000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1600000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-da-nang-k-bedding-1-nv",
+        "raw_sku": "KDDN120200KMTP308",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:12.864Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "kmtp556",
+      "sku": "KMTP556",
+      "slug": "dem-da-nang-k-bedding-copy-nv",
+      "name": "Đệm đa năng K-Bedding",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "topper"
+      },
+      "variants": [
+        {
+          "sku": "KMTP556",
+          "size": "120x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1600000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1600000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "KDDN160200KMTP556",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2439000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2439000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "KDDN180200KMTP556",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2649000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2649000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/kmtp556/cover.webp",
+          "source_url": "https://everon.com/upload/k-bedding/nem-da-nang/anh-bia-nem-da-nang-01-min-scaled-540x600.jpg",
+          "alt": "Phụ kiện Đệm đa năng K-Bedding - KMTP556",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1600000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1600000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-da-nang-k-bedding-copy-nv",
+        "raw_sku": "KDDN120200KMTP556",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:25.614Z",
+      "status": "active"
+    },
+    {
+      "id": "epad150180carbon",
+      "sku": "EPAD150180CARBON",
+      "slug": "dem-suoi-cacbon",
+      "name": "Đệm sưởi Carbon",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EPAD150180CARBON",
+          "size": "Một cỡ",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2659000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2659000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/epad150180carbon/cover.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/dem-suoi-carbon/accessories-heated-pad-01-540x600.jpg",
+          "alt": "Phụ kiện Đệm sưởi Carbon - EPAD150180CARBON",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 2659000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 2659000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/dem-suoi-cacbon",
+        "raw_sku": "EPAD150180CARBON",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:32.362Z",
+      "status": "active"
+    },
+    {
+      "id": "khancottoncaocaphoatiethoabe",
+      "sku": "KHANCOTTONCAOCAPHOATIETHOABE",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-hoa-be",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "KHANCOTTONCAOCAPHOATIETHOABE",
+          "size": "40x80",
+          "set_type": "Hoa be",
+          "price": {
+            "amount": 129000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 129000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatiethoabe/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/everon0092-1-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETHOABE",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 129000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 129000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-hoa-be",
+        "raw_sku": "EKMAT4080CJ",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:44.834Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "khancottoncaocaphoatiethoaxanh",
+      "sku": "KHANCOTTONCAOCAPHOATIETHOAXANH",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-hoa-xanh",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "KHANCOTTONCAOCAPHOATIETHOAXANH",
+          "size": "70x140",
+          "set_type": "Hoa xanh",
+          "price": {
+            "amount": 379000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 379000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatiethoaxanh/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/everon0021-2-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETHOAXANH",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 379000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 379000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-hoa-xanh",
+        "raw_sku": null,
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:22:54.191Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "khancottoncaocaphoatietsocden",
+      "sku": "KHANCOTTONCAOCAPHOATIETSOCDEN",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-soc-den",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKTAM70140DS",
+          "size": "40x80",
+          "set_type": "Sọc đen",
+          "price": {
+            "amount": 179000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 179000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 121
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatietsocden/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/everon0058-2-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETSOCDEN",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 179000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 179000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-soc-den",
+        "raw_sku": "EKMAT4080DS",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:23:06.839Z",
+      "status": "active"
+    },
+    {
+      "id": "khancottoncaocaphoatietsocnau",
+      "sku": "KHANCOTTONCAOCAPHOATIETSOCNAU",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-soc-nau",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKMAT4080BS",
+          "size": "70x140",
+          "set_type": "Sọc nâu",
+          "price": {
+            "amount": 339000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 339000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 143
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatietsocnau/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/everon0097-1-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETSOCNAU",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 339000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 339000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-soc-nau",
+        "raw_sku": "EKTAM70140BS",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:23:19.408Z",
+      "status": "active"
+    },
+    {
+      "id": "khancottoncaocaphoatietxam",
+      "sku": "KHANCOTTONCAOCAPHOATIETXAM",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-xam",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKMAT4080GR",
+          "size": "70x140",
+          "set_type": "Xám",
+          "price": {
+            "amount": 339000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 339000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatietxam/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/everon0104-1-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETXAM",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 339000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 339000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-xam",
+        "raw_sku": "EKTAM70140GR",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:23:31.771Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "khancottoncaocaphoatietxanhduong",
+      "sku": "KHANCOTTONCAOCAPHOATIETXANHDUONG",
+      "slug": "khan-cotton-cao-cap-hoa-tiet-xanh-duong",
+      "name": "Khăn Cotton cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKMAT4080DN",
+          "size": "40x80",
+          "set_type": "Xanh dương",
+          "price": {
+            "amount": 159000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 159000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khancottoncaocaphoatietxanhduong/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-cotton/khan-min-540x600.jpg",
+          "alt": "Phụ kiện Khăn Cotton cao cấp - KHANCOTTONCAOCAPHOATIETXANHDUONG",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 159000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 159000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-cotton-cao-cap-hoa-tiet-xanh-duong",
+        "raw_sku": "EKMAT4080DN",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:23:41.038Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "ekdnangstk4040-s2",
+      "sku": "EKDNANGSTK4040_S2",
+      "slug": "khan-lau-everon",
+      "name": "Khăn lau Everon",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKDNANGSTK4040_S2",
+          "size": "40x40",
+          "set_type": "Khăn lau đa năng",
+          "price": {
+            "amount": 30000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 38000,
+            "currency": "VND"
+          },
+          "discount_percent": 21,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ekdnangstk4040-s2/cover.webp",
+          "source_url": "https://everon.com/upload/bep/khan-lau/mg-1768-540x600.jpg",
+          "alt": "Phụ kiện Khăn lau Everon - EKDNANGSTK4040_S2",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 30000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 38000,
+        "currency": "VND"
+      },
+      "discount_percent": 21,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-lau-everon",
+        "raw_sku": "EKDNANGSTK4040_S2",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:24:13.532Z",
+      "status": "active"
+    },
+    {
+      "id": "khanmodalcaocap",
+      "sku": "KHANMODALCAOCAP",
+      "slug": "khan-modal-cao-cap",
+      "name": "Khăn Modal cao cấp",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "EKMAT-MODAL",
+          "size": "30x50",
+          "set_type": "Khăn mặt",
+          "price": {
+            "amount": 60000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 60000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EKMAT4080MODALXANHD",
+          "size": "40x80",
+          "set_type": "Khăn mặt",
+          "price": {
+            "amount": 120000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 120000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khanmodalcaocap/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-modal/group-5-540x600.jpg",
+          "alt": "Phụ kiện Khăn Modal cao cấp - KHANMODALCAOCAP",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 60000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 60000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-modal-cao-cap",
+        "raw_sku": "EKMAT3050MODALXANHD",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:24:31.953Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "khansoitre",
+      "sku": "KHANSOITRE",
+      "slug": "khan-soi-tre",
+      "name": "Khăn Sợi Tre",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "KHANSOITRE",
+          "size": "40x80",
+          "set_type": "Khăn mặt",
+          "price": {
+            "amount": 119000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 119000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 1
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/khansoitre/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-soi-tre/everon0083-1-600x0.jpg",
+          "alt": "Phụ kiện Khăn Sợi Tre - KHANSOITRE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/khansoitre/img-2.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-soi-tre/everon-khan1918-600x0.jpg",
+          "alt": "Phụ kiện Khăn Sợi Tre - KHANSOITRE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/khansoitre/img-3.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-soi-tre/everon-khan1908-600x0.jpg",
+          "alt": "Phụ kiện Khăn Sợi Tre - KHANSOITRE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/khansoitre/img-4.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/khan-soi-tre/everon-khan1895-600x0.jpg",
+          "alt": "Phụ kiện Khăn Sợi Tre - KHANSOITRE",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 119000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 119000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/khan-soi-tre",
+        "raw_sku": "EKMAT4080PK",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:24:46.600Z",
+      "status": "active"
+    },
+    {
+      "id": "bcor1902700021",
+      "sku": "BCOR1902700021",
+      "slug": "rem-vai-can-nang-100",
+      "name": "Rèm vải cản nắng 100%",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "BCOR1902700021",
+          "size": "190x270",
+          "set_type": "MVREM-002-1",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "BCOR19027000222",
+          "size": "190x270",
+          "set_type": "MVREM-002-22",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR1902700023",
+          "size": "190x270",
+          "set_type": "MVREM-002-3",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027000226",
+          "size": "190x270",
+          "set_type": "MVREM-002-26",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR1902700028",
+          "size": "190x270",
+          "set_type": "MVREM-002-8",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR1902700025",
+          "size": "190x270",
+          "set_type": "MVREM-002-5",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027000216",
+          "size": "190x270",
+          "set_type": "MVREM-002-16",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027000220",
+          "size": "190x270",
+          "set_type": "MVREM-2038-20",
+          "price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1156582,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/bcor1902700021/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700021/1-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700021/2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700021/3-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700021/4-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-5.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor19027000222/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-6.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor19027000226/artboard-1-copy-3-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-7.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700028/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-8.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor1902700025/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-9.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor19027000216/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor1902700021/img-10.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-100/bcor19027000220/artboard-3-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 100% - BCOR1902700021",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 1156582,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1156582,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/rem-vai-can-nang-100",
+        "raw_sku": "BCOR1902700021",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:25:17.469Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "bcor190270203820",
+      "sku": "BCOR190270203820",
+      "slug": "rem-vai-can-nang-80-100",
+      "name": "Rèm vải cản nắng 80%",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "BCOR190270203820",
+          "size": "190x270",
+          "set_type": "MVREM-2038-20",
+          "price": {
+            "amount": 858109,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 858109,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "BCOR190270203813",
+          "size": "190x270",
+          "set_type": "MVREM-2038-13",
+          "price": {
+            "amount": 858109,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 858109,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR190270PN31142",
+          "size": "190x270",
+          "set_type": "MVREM-PN3114-2",
+          "price": {
+            "amount": 895418,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 895418,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027020325",
+          "size": "190x270",
+          "set_type": "MVREM-2032-5",
+          "price": {
+            "amount": 988691,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 988691,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027020329",
+          "size": "190x270",
+          "set_type": "MVREM-2032-9",
+          "price": {
+            "amount": 988691,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 988691,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/bcor190270203820/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-80100/bcor190270203820/1-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 80% - BCOR190270203820",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270203820/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-80100/bcor190270203820/2-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 80% - BCOR190270203820",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270203820/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-80100/bcor190270203820/3-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 80% - BCOR190270203820",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270203820/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-vai-can-nang-80100/bcor190270203820/4-600x0.jpg",
+          "alt": "Phụ kiện Rèm vải cản nắng 80% - BCOR190270203820",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 858109,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 858109,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/rem-vai-can-nang-80-100",
+        "raw_sku": "BCOR190270203820",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:25:42.794Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "bcor190270bolijiivory",
+      "sku": "BCOR190270BOLIJIIVORY",
+      "slug": "rem-voan-trang-tri",
+      "name": "Rèm voan trang trí",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "BCOR190270BOLIJIIVORY",
+          "size": "Một cỡ",
+          "set_type": "MVREM-BOLIJI IVORY",
+          "price": {
+            "amount": 746182,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 746182,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "BCOR190270CHIFFONBO",
+          "size": "Một cỡ",
+          "set_type": "MVREM-CHIFFON B/O",
+          "price": {
+            "amount": 1343127,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1343127,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027000134",
+          "size": "Một cỡ",
+          "set_type": "MVREM-001-34",
+          "price": {
+            "amount": 634255,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 634255,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "BCOR19027000138",
+          "size": "Một cỡ",
+          "set_type": "MVREM-001-38",
+          "price": {
+            "amount": 634255,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 634255,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/bcor190270bolijiivory/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/mvrem-boliji-ivory/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/mvrem-boliji-ivory/artboard-3-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/mvrem-boliji-ivory/artboard-4-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/mvrem-boliji-ivory/artboard-1-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-5.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/bcor19027000138/artboard-1-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-6.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/bcor19027000134/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/bcor190270bolijiivory/img-7.webp",
+          "source_url": "https://everon.com/upload/phu-kien/rem/rem-voan-trang-tri/bcor19027000138/artboard-2-600x0.jpg",
+          "alt": "Phụ kiện Rèm voan trang trí - BCOR190270BOLIJIIVORY",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 746182,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 746182,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/rem-voan-trang-tri",
+        "raw_sku": "BCOR190270BOLIJIIVORY",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:25:58.385Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "ebvd1620white",
+      "sku": "EBVD1620WHITE",
+      "slug": "tam-bao-ve-dem",
+      "name": "Tấm bảo vệ đệm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EBVD1620WHITE",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 460000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 460000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBVD1820WHITE",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 510000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 510000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD2022WHITE",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 560000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 560000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 2
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebvd1620white/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bao-ve-dem/topper-bao-ve-dem-co-icon-tam-bao-ve-dem-540x600.jpg",
+          "alt": "Phụ kiện Tấm bảo vệ đệm - EBVD1620WHITE",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 460000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 460000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-bao-ve-dem",
+        "raw_sku": "EBVD1620WHITE",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:26:10.877Z",
+      "status": "active"
+    },
+    {
+      "id": "ebvdct1219wf",
+      "sku": "EBVDCT1219WF",
+      "slug": "tam-bao-ve-dem-chong-tham",
+      "name": "Tấm Bảo Vệ Đệm Chống Thấm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EBVDCT1219WF",
+          "size": "120x190",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 829000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 829000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBVDCT1620WF",
+          "size": "160x200",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1009000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1009000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDCT1820WF",
+          "size": "180x200",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1089000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1089000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDCT2022WF",
+          "size": "200x220",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1259000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1259000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDCT1519WF",
+          "size": "150x190",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 909000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 909000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebvdct1219wf/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bao-ve-dem-chong-tham/topper-bao-ve-dem-co-icon-tam-bao-ve-dem-chong-tham-540x600.jpg",
+          "alt": "Phụ kiện Tấm Bảo Vệ Đệm Chống Thấm - EBVDCT1219WF",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 829000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 829000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-bao-ve-dem-chong-tham",
+        "raw_sku": "EBVDCT1219WF",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:26:35.623Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "ebvd1620wc",
+      "sku": "EBVD1620WC",
+      "slug": "tam-bao-ve-dem-cotton-chong-tham",
+      "name": "Tấm Bảo Vệ Đệm Cotton Chống Thấm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EBVD1620WC",
+          "size": "160x200",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBVD1820WC",
+          "size": "180x200",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1389000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1389000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD2022WC",
+          "size": "200x220",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1629000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1629000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1219WC",
+          "size": "120x190",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1039000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1039000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1220WC",
+          "size": "120x200",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1039000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1039000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1519WC",
+          "size": "150x190",
+          "set_type": "2 cm",
+          "price": {
+            "amount": 1199000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1199000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebvd1620wc/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bvd-cotton-chong-tham/topper-bao-ve-dem-co-icon-tam-bao-ve-dem-cotton-chong-tham-540x600.jpg",
+          "alt": "Phụ kiện Tấm Bảo Vệ Đệm Cotton Chống Thấm - EBVD1620WC",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1269000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1269000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-bao-ve-dem-cotton-chong-tham",
+        "raw_sku": "EBVD1620WC",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:27:00.389Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "ebvd1219cl",
+      "sku": "EBVD1219CL",
+      "slug": "tam-bao-ve-dem-lam-mat",
+      "name": "Tấm Bảo Vệ Đệm Làm Mát",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EBVD1219CL",
+          "size": "120x190",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 719000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 719000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBVD1620CL",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 889000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 889000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1820CL",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 989000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 989000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD2022CL",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1179000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1179000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1220CL",
+          "size": "120x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 719000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 719000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVD1519CL",
+          "size": "150x190",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 839000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 839000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 7
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebvd1219cl/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bvd-lam-mat/topper-bao-ve-dem-co-icon-tam-bao-ve-dem-lam-mat-540x600.jpg",
+          "alt": "Phụ kiện Tấm Bảo Vệ Đệm Làm Mát - EBVD1219CL",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 719000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 719000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-bao-ve-dem-lam-mat",
+        "raw_sku": "EBVD1219CL",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:27:22.595Z",
+      "status": "active"
+    },
+    {
+      "id": "ebvdlmct1219cf",
+      "sku": "EBVDLMCT1219CF",
+      "slug": "tam-bao-ve-dem-lam-mat-chong-tham",
+      "name": "Tấm Bảo Vệ Đệm Làm Mát Chống Thấm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "EBVDLMCT1219CF",
+          "size": "120x190",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 789000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 789000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EBVDLMCT1620CF",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1069000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1069000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDLMCT1820CF",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1179000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1179000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDLMCT2022CF",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1379000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1379000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "EBVDLMCT1519CF",
+          "size": "150x190",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1009000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1009000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ebvdlmct1219cf/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/bvd-lam-mat-chong-tham/topper-bao-ve-dem-co-icon-tam-bao-ve-dem-lam-mat-chong-tham-540x600.jpg",
+          "alt": "Phụ kiện Tấm Bảo Vệ Đệm Làm Mát Chống Thấm - EBVDLMCT1219CF",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 789000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 789000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-bao-ve-dem-lam-mat-chong-tham",
+        "raw_sku": "EBVDLMCT1219CF",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:27:44.345Z",
+      "status": "active"
+    },
+    {
+      "id": "ettn1802007plgrey",
+      "sku": "ETTN1802007PLGREY",
+      "slug": "tam-tang-tien-nghi",
+      "name": "Topper tăng tiện nghi",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "PLGREY",
+          "size": "180x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 801000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 890000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETTN1602007PLGREY",
+          "size": "160x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 720000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 800000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETTN2002207PLGREY",
+          "size": "200x220",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 945000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1050000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 19
+        },
+        {
+          "sku": "ETTN18020010PLGREY",
+          "size": "180x200",
+          "set_type": "10 cm",
+          "price": {
+            "amount": 936000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1040000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETTN1201907PLGREY",
+          "size": "120x190",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 585000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 650000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETTN1202007PLGREY",
+          "size": "120x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 585000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 650000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETTN1402007PLGREY",
+          "size": "140x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 756000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 840000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ettn1802007plgrey/cover.webp",
+          "source_url": "https://everon.com/upload/dem/topper-tien-nghi/ghep-nen-540x600.jpg",
+          "alt": "Phụ kiện Topper tăng tiện nghi - ETTN1802007PLGREY",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 801000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 890000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tam-tang-tien-nghi",
+        "raw_sku": "ETTN1802007PLGREY",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:28:17.898Z",
+      "status": "active"
+    },
+    {
+      "id": "etham4565bs",
+      "sku": "ETHAM4565BS",
+      "slug": "tham-phong-tam",
+      "name": "Thảm phòng tắm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-khac"
+      },
+      "variants": [
+        {
+          "sku": "ETHAM4565BS",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 199000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 199000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/etham4565bs/cover.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/tham-phong-tam/everon0107-1-600x0.jpg",
+          "alt": "Phụ kiện Thảm phòng tắm - ETHAM4565BS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etham4565bs/img-2.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/tham-phong-tam/everon-khan2023-600x0.jpg",
+          "alt": "Phụ kiện Thảm phòng tắm - ETHAM4565BS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etham4565bs/img-3.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/tham-phong-tam/everon-khan2030-600x0.jpg",
+          "alt": "Phụ kiện Thảm phòng tắm - ETHAM4565BS",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etham4565bs/img-4.webp",
+          "source_url": "https://everon.com/upload/phong-tam/khan/tham-phong-tam/everon-khan2028-600x0.jpg",
+          "alt": "Phụ kiện Thảm phòng tắm - ETHAM4565BS",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 199000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 199000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/tham-phong-tam",
+        "raw_sku": "ETHAM4565BS",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:28:24.111Z",
+      "status": "active"
+    },
+    {
+      "id": "etp16207aviv",
+      "sku": "ETP16207AVIV",
+      "slug": "topper-aviv",
+      "name": "Topper AVIV",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "ETPAVIV",
+          "size": "160x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 1872000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2080000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 8
+        },
+        {
+          "sku": "ETP18207AVIV",
+          "size": "180x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 2077200,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2308000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 9
+        },
+        {
+          "sku": "ETP20227AVIV",
+          "size": "200x220",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 2480400,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2756000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 5
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/etp16207aviv/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/aviv/topper-bao-ve-dem-co-icon-topper-aviv-540x600.jpg",
+          "alt": "Phụ kiện Topper AVIV - ETP16207AVIV",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1872000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 2080000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/topper-aviv",
+        "raw_sku": "ETP16207AVIV",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:28:39.427Z",
+      "status": "active"
+    },
+    {
+      "id": "downfeel",
+      "sku": "DOWNFEEL",
+      "slug": "topper-downfeel",
+      "name": "Topper Downfeel",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "DW",
+          "size": "120x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 1079100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1199000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETP16207DW_CREAM",
+          "size": "160x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 1349100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1499000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETP18207DW_CREAM",
+          "size": "180x200",
+          "set_type": "7 cm",
+          "price": {
+            "amount": 1529100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1699000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/downfeel/cover.webp",
+          "source_url": "https://everon.com/upload/topper-df/3-1-11zon-540x600.jpg",
+          "alt": "Phụ kiện Topper Downfeel - DOWNFEEL",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1079100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1199000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/topper-downfeel",
+        "raw_sku": "ETP12207DW_CREAM",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:28:57.989Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "etp1620extracomfort",
+      "sku": "ETP1620EXTRACOMFORT",
+      "slug": "topper-extra-comfort",
+      "name": "Topper Extra Comfort",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "ETP1620EXTRACOMFORT",
+          "size": "160x200",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1512000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1680000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ETP1820EXTRACOMFORT",
+          "size": "180x200",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1665000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1850000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 1
+        },
+        {
+          "sku": "ETP2022EXTRACOMFORT",
+          "size": "200x220",
+          "set_type": "3 cm",
+          "price": {
+            "amount": 1971000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2190000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 17
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/etp1620extracomfort/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/extracomfort/topper-bao-ve-dem-co-icon-topper-extra-comfort-540x600.jpg",
+          "alt": "Phụ kiện Topper Extra Comfort - ETP1620EXTRACOMFORT",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1512000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1680000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/topper-extra-comfort",
+        "raw_sku": "ETP1620EXTRACOMFORT",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:29:13.989Z",
+      "status": "active"
+    },
+    {
+      "id": "etp16205zonesp",
+      "sku": "ETP16205ZONESP",
+      "slug": "topper-phan-vung",
+      "name": "Topper Memory Foam phân vùng",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "ETPZONE",
+          "size": "160x200",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 3399000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3399000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 4
+        },
+        {
+          "sku": "ETP18205ZONESP",
+          "size": "180x200",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 3559000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3559000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 10
+        },
+        {
+          "sku": "ETP20225ZONESP",
+          "size": "200x220",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 1999000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1999000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/etp16205zonesp/cover.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/topper-memory-foam-phan-vung/accessories-seasonal-blanket-bluegrey-06-540x600.jpg",
+          "alt": "Phụ kiện Topper Memory Foam phân vùng - ETP16205ZONESP",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 3399000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 3399000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/topper-phan-vung",
+        "raw_sku": "ETP16205ZONESP",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:29:30.035Z",
+      "status": "active"
+    },
+    {
+      "id": "etp1620sb",
+      "sku": "ETP1620SB",
+      "slug": "topper-xo-dau-nanh-chong-tham",
+      "name": "Topper Xơ Đậu Nành Chống Thấm",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-dem"
+      },
+      "variants": [
+        {
+          "sku": "ETP1620SB",
+          "size": "160x200",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 2449000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2449000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ETP1820SB",
+          "size": "180x200",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 2659000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2659000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETP2022SB",
+          "size": "200x220",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 3109000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 3109000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETP1219SB",
+          "size": "120x190",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 1959000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1959000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        },
+        {
+          "sku": "ETP1220SB",
+          "size": "120x200",
+          "set_type": "5 cm",
+          "price": {
+            "amount": 2009000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2009000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/etp1620sb/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/topper-xo-dau-nanh-chong-tham/topper-bao-ve-dem-co-icon-topper-xo-dau-nanh-chong-tham-600x0.jpg",
+          "alt": "Phụ kiện Topper Xơ Đậu Nành Chống Thấm - ETP1620SB",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etp1620sb/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/topper-xo-dau-nanh-chong-tham/e354-600x0.jpg",
+          "alt": "Phụ kiện Topper Xơ Đậu Nành Chống Thấm - ETP1620SB",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etp1620sb/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/topper-xo-dau-nanh-chong-tham/e350-600x0.jpg",
+          "alt": "Phụ kiện Topper Xơ Đậu Nành Chống Thấm - ETP1620SB",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etp1620sb/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/topper-xo-dau-nanh-chong-tham/e345-600x0.jpg",
+          "alt": "Phụ kiện Topper Xơ Đậu Nành Chống Thấm - ETP1620SB",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/etp1620sb/img-5.webp",
+          "source_url": "https://everon.com/upload/phu-kien/tam-trai-topper/topper-xo-dau-nanh-chong-tham/e335-600x0.jpg",
+          "alt": "Phụ kiện Topper Xơ Đậu Nành Chống Thấm - ETP1620SB",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 2449000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 2449000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/topper-xo-dau-nanh-chong-tham",
+        "raw_sku": "ETP1620SB",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:29:52.469Z",
+      "status": "active"
+    },
+    {
+      "id": "evg4545bj",
+      "sku": "EVG4545BJ",
+      "slug": "vo-goi-trang-tri",
+      "name": "Vỏ gối trang trí",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": "Polyester Thông tin sản phẩm Vỏ gối trang trí là sự lựa chọn hoàn hảo để nâng tầm không gian sống của bạn",
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-trang-tri"
+      },
+      "variants": [
+        {
+          "sku": "EVG4545BJ",
+          "size": "45x45",
+          "set_type": "BJ",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EVG4545WH",
+          "size": "45x45",
+          "set_type": "WH",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 41
+        },
+        {
+          "sku": "EVG4545G2",
+          "size": "45x45",
+          "set_type": "G2",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 33
+        },
+        {
+          "sku": "EVG4545G1",
+          "size": "45x45",
+          "set_type": "G1",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 34
+        },
+        {
+          "sku": "EVG4545DS",
+          "size": "45x45",
+          "set_type": "DS",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 81
+        },
+        {
+          "sku": "EVG4545BW",
+          "size": "45x45",
+          "set_type": "BW",
+          "price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 28
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/evg4545bj/cover.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/e1267-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-2.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/e1271-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-3.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/e1265-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-4.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/e1276-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-5.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/e1259-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-6.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bw/everon0006-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-7.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/gn/everon0063-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-8.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bb/everon0070-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-9.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/wh/everon0041-1-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-10.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/ds/everon0022-1-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-11.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/bw/everon0010-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-12.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/g2/everon0051-copy-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-13.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/gn/everon0061-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-14.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/g2/everon0030-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/evg4545bj/img-15.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/gn/everon0059-600x0.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí - EVG4545BJ",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 269000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 269000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/vo-goi-trang-tri",
+        "raw_sku": "EVG4545BJ",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:30:24.412Z",
+      "status": "active"
+    },
+    {
+      "id": "evgtt4545s1",
+      "sku": "EVGTT4545S1",
+      "slug": "vo-goi-trang-tri-modal",
+      "name": "Vỏ gối trang trí Modal",
+      "category_ids": [
+        "phu-kien"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": "Modal Thông tin sản phẩm Vỏ gối trang trí Modal là sự lựa chọn hoàn hảo để nâng tầm không gian sống của bạn",
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "phu-kien-trang-tri"
+      },
+      "variants": [
+        {
+          "sku": "EVGTT4545S1",
+          "size": "45x45",
+          "set_type": "S1",
+          "price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "EVGTT4545S3",
+          "size": "45x45",
+          "set_type": "S3",
+          "price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 17
+        },
+        {
+          "sku": "EVGTT4545S2",
+          "size": "45x45",
+          "set_type": "S2",
+          "price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 299000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 8
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/evgtt4545s1/cover.webp",
+          "source_url": "https://everon.com/upload/phong-khach/phu-kien-trang-tri/vo-goi-trang-tri/s1/everon0025-540x600.jpg",
+          "alt": "Phụ kiện Vỏ gối trang trí Modal - EVGTT4545S1",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 299000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 299000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/vo-goi-trang-tri-modal",
+        "raw_sku": "EVGTT4545S1",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:30:40.680Z",
+      "status": "active"
+    }
+  ]
+}
