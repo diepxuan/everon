@@ -501,13 +501,24 @@ function splitSku(code) {
      "<prefix>-<core>" cho MỌI sản phẩm trong nhóm, trừ một sản phẩm
      "đại diện" giữ core trần (deterministic: prefix nhỏ nhất theo
      lexicographic) để URL cũ vẫn sống. */
-function resolveSku({ prefix, core }, sharedPrefixes) {
+/* knownTypes: Map core -> loại (prefix) của sản phẩm ĐANG chiếm core đó
+   trong products.json hiện tại. */
+function resolveSku({ prefix, core }, sharedPrefixes, knownTypes) {
   if (!core) return null;
   const list = sharedPrefixes && sharedPrefixes.get(core);
   if (!list || list.length <= 1 || !prefix) return core;
-  const sorted = list.slice().sort();
-  const keepBare = sorted[0] === prefix;
-  return keepBare ? core : prefix + "-" + core;
+  /* QUY TẮC AN TOÀN (quan trọng): chỉ tách khi loại của sản phẩm đang cào
+     KHÁC loại của sản phẩm đang chiếm core. Nếu CÙNG loại thì giữ core
+     trần — đây chính là sản phẩm đó, tách ra sẽ đổi SKU của 200+ URL đã
+     được Google index (đo 2026-12-12: nếu tách thô thì 224/437 SP đổi mã,
+     toàn bộ /san-pham/<sku>/ cũ thành 404).
+     Nhờ vậy: sản phẩm CHƯA TỪNG có (khác loại) được cứu khỏi bị ghi đè,
+     còn sản phẩm đang sống thì giữ nguyên mã. */
+  const currentType = knownTypes && knownTypes.get(core);
+  if (currentType && currentType === prefix) return core;
+  /* Slug không tiền tố ("epm22064") là bản trần — giữ core. */
+  if (prefix === "_BARE") return core;
+  return prefix + "-" + core;
 }
 
 /* Gom tất cả .sku thô -> map core => danh sách prefix KHÁC NHAU.
@@ -516,6 +527,94 @@ function buildSharedPrefixMap(rawSkus) {
   const coreToPrefixes = new Map();
   for (const code of rawSkus) {
     const { prefix, core } = splitSku(code);
+    if (!core || !prefix) continue;
+    const set = coreToPrefixes.get(core) || new Set();
+    set.add(prefix);
+    coreToPrefixes.set(core, set);
+  }
+  const out = new Map();
+  for (const [core, set] of coreToPrefixes) {
+    if (set.size > 1) out.set(core, [...set]);
+  }
+  return out;
+}
+
+/* Tiền tố LOẠI SẢN PHẨM nằm trong slug nguồn, dài nhất trước để không ăn
+   nhầm ("vo-goi-tua-..." phải khớp trước "vo-goi-...").
+   Vì sao cần: buildSharedPrefixMap() chỉ đọc source.raw_sku của lần cào
+   TRƯỚC. Với URL CHƯA TỪNG cào (vd vo-goi-epm22064), raw_sku không có
+   prefix nên map không thấy nhóm trùng -> resolveSku trả core trần ->
+   GHI ĐÈ sản phẩm cùng mã gốc khác loại (đúng ca EPM22064: Bộ ga bị Vỏ
+   gối đè mất). Đọc thêm queue URL để biết ngay từ lần cào đầu. */
+const SLUG_TYPE_PREFIXES = [
+  'vo-goi-tua-', 'vo-goi-', 'chan-', 'bo-chan-ga-', 'ga-', 'ruot-goi-',
+  'ruot-chan-', 'goi-', 'dem-', 'phu-kien-', 'khan-',
+];
+
+/* Trả về {prefix, core} suy từ URL slug; core lấy từ đuôi slug (giống
+   coreSku áp lên slug). Dùng để bổ sung map khi chưa có raw_sku. */
+function splitSlugType(url) {
+  const slug = String(url || '').split('/san-pham/').pop() || '';
+  const low = slug.toLowerCase();
+  let type = '';
+  for (const t of SLUG_TYPE_PREFIXES) {
+    if (low.startsWith(t)) { type = t.slice(0, -1); break; }
+  }
+  /* Không có tiền tố loại (vd "epm22064") VẪN là một loại riêng — nếu bỏ
+     qua thì map chỉ còn 1 prefix và nhóm không được tách (đúng ca
+     EPM22064: "epm22064" + "vo-goi-epm22064" -> phải là 2 loại).
+     Dùng "_BARE" để phân biệt với prefix thật. */
+  if (!type) type = '_BARE';
+  /* Core phải là MÃ SẢN PHẨM thật ở đuôi slug: chữ + số (epm25028, est24033).
+     Không nhận đuôi chỉ có chữ ("collection", "maison", "dream") — đó là
+     tên bộ sưu tập, không phải mã; nhận vào sẽ tạo khoá rác. */
+  const tail = String(slug).split('-').pop() || '';
+  if (!/^[a-z]{2,6}\d{3,5}$/i.test(tail)) return { prefix: '', core: null };
+  const core = coreSku(tail.toUpperCase());
+  if (!core) return { prefix: '', core: null };
+  /* Slug dạng "ga-va-vo-goi-..." / "bo-chan-ga-..." là trang GỘP nhiều loại,
+     không phải một sản phẩm cụ thể — bỏ qua để không tách sai. */
+  if (/^(ga-va-vo-goi|bo-chan-ga|bo-ga|set-)/.test(low)) return { prefix: '', core: null };
+  return { prefix: type.toUpperCase(), core };
+}
+
+/* Gộp map từ raw_sku (đã biết) + URL (chưa cào lần nào). */
+function mergePrefixMap(...maps) {
+  const merged = new Map();
+  for (const m of maps) {
+    if (!m) continue;
+    for (const [core, list] of m) {
+      const set = new Set(merged.get(core) || []);
+      for (const p of list) set.add(p);
+      merged.set(core, [...set]);
+    }
+  }
+  const out = new Map();
+  for (const [core, list] of merged) {
+    if (list.length > 1) out.set(core, list);
+  }
+  return out;
+}
+
+/* Dựng map core -> loại của sản phẩm ĐANG chiếm core đó (từ products.json
+   hiện tại). Loại suy từ slug của chính sản phẩm — ổn định hơn raw_sku vì
+   raw_sku chỉ có ở 189/437 SP. */
+function buildCoreTypeMap(products) {
+  const out = new Map();
+  for (const p of products || []) {
+    const url = p && p.source && p.source.url;
+    if (!url) continue;
+    const { prefix, core } = splitSlugType(url);
+    if (core && prefix && !out.has(core)) out.set(core, prefix);
+  }
+  return out;
+}
+
+/* Dựng map core -> [prefix loại] từ danh sách URL (queue + discovery). */
+function buildPrefixMapFromUrls(urls) {
+  const coreToPrefixes = new Map();
+  for (const u of urls) {
+    const { prefix, core } = splitSlugType(u);
     if (!core || !prefix) continue;
     const set = coreToPrefixes.get(core) || new Set();
     set.add(prefix);
@@ -1560,6 +1659,18 @@ async function main() {
   if (Number.isFinite(LIMIT)) urls = urls.slice(0, LIMIT);
   console.log(`[full] Se chay ${urls.length} san pham`);
 
+  /* Gộp HAI nguồn: (a) raw_sku của lần cào trước, (b) slug URL của toàn bộ
+     discovery + queue lần này. (b) sửa lỗ "URL chưa từng cào" — xem chú
+     thích SLUG_TYPE_PREFIXES. */
+  const sharedPrefixMap = mergePrefixMap(
+    buildSharedPrefixMap(rawSkuCandidates),
+    buildPrefixMapFromUrls(urls),
+  );
+  /* Loại hiện tại của từng core (từ products.json) — dùng để KHÔNG đổi SKU
+     của sản phẩm đang sống. */
+  const knownCoreTypes = buildCoreTypeMap(prevProducts);
+  console.log(`[sku-map] nhóm mã gốc dùng chung: ${sharedPrefixMap.size} | core đã có loại: ${knownCoreTypes.size}`);
+
   // --- Tang dan THAT SU theo sitemap lastmod (sua 23/11/2026) ---
   // Truoc day workflow ghi "quet tang dan theo lastmod" nhung code khong
   // he so sanh lastmod: che do --resume chi nap lai state.json roi bo qua
@@ -1594,7 +1705,6 @@ async function main() {
      / Chăn / Vỏ gối cùng ra "EPM25028"). Nhóm chưa có raw_sku thì bỏ qua,
      giữ nguyên hành vi cũ (không phá 400+ SKU đang chạy). */
   const rawSkuCandidates = prevProducts.map((p) => p?.source?.raw_sku).filter(Boolean);
-  const sharedPrefixMap = buildSharedPrefixMap(rawSkuCandidates);
   let prevLastmod = {};
   try {
     prevLastmod = JSON.parse(readFileSync(`${ROOT}/data/sync-state.json`, 'utf8')).url_lastmod ?? {};
@@ -1702,7 +1812,7 @@ async function main() {
       const rawSkuCandidate = (base.skuOnPage && String(base.skuOnPage).trim())
         || (d?.sku && /^[A-Z0-9]{3,}$/.test(String(d.sku).trim()) ? String(d.sku).trim() : "");
       const split = splitSku(rawSkuCandidate);
-      const resolvedByType = resolveSku(split, sharedPrefixMap);
+      const resolvedByType = resolveSku(split, sharedPrefixMap, knownCoreTypes);
       const sku = CAT.mode === 'mattress'
         ? slugToCode(base.slug || slugGuess)
         : pinnedSku ?? resolvedByType ?? base.sku ?? coreSku(d?.sku) ?? coreSku(base.skuOnPage)
