@@ -34,7 +34,7 @@ Phạm vi là **giới thiệu**, không bán trực tiếp. CTA: **Zalo** (`091
 | Trang trong `docs/` | **460** (1 chủ + 12 danh mục + 437 chi tiết + 8 policy + 404 + san-pham.html) |
 | Ảnh WebP tự lưu | **1.907** (~46 MB), 437/437 SP đủ ảnh local, 0 fallback |
 | `docs/` tổng | ~56 MB |
-| Verification gate | **2553 assertion** — 2553 PASS / 0 FAIL (số này do gate tự kiểm) |
+| Verification gate | **2566 assertion** — 2566 PASS / 0 FAIL (số này do gate tự kiểm) |
 | Sync pipeline | 2.769 dòng JS (6 script) |
 | **Sync vận hành** | ✅ đã sửa 30/11 — 16 path `data/` → `src/data/`. Đang chờ run xác nhận (§9.1) |
 | CI | `check.yml` (mọi PR) + `sync.yml` (cron) |
@@ -305,7 +305,7 @@ local (/assets/img/products/...) → source_url (everon.com) → ẩn ảnh
 
 ## 6. Verification gate (`scripts/check.mjs`)
 
-**2553 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
+**2566 assertion**, chạy trên `docs/` (output thật). Con số này **tự kiểm**: gate có 1 assertion cuối đối chiếu số ghi trong README với số thực tế, nên tài liệu lệch là gate đỏ ngay.
 
 | Nhóm | Nội dung |
 |---|---|

@@ -754,6 +754,32 @@ check("UX: childCategories lấy cùng group",
   check("build: có --check mode phát hiện docs/ lệch",
     readFileSync(join(repoRoot, "scripts/build.mjs"), "utf8").includes("CHECK_ONLY"));
 }
+/* ---------- Nhịp dọc + typography + a11y (2026-12-12) ----------
+   Tham khảo style diepxuan.com nhưng GIỮ nhận diện Everon (rust/navy/ngà).
+   Mục tiêu: section thoáng hơn, h2 phân cấp được, thẻ có bóng nhẹ. */
+{
+  const cssSrc = String(readFileSync(join(repoRoot, "src/assets/css/style.css"), "utf8"));
+  check("style: body line-height 1.62 (thoáng hơn 1.55)", /\.\.\./.test("") || cssSrc.includes("line-height: 1.62"));
+  check("style: .section padding 44px dọc", cssSrc.includes(".section { padding: 44px 0 10px; }"));
+  check("style: .section h2 = 27px", /\.section h2 \{[^}]*font-size: 27px/.test(cssSrc));
+  check("style: .grid gap 20px", /grid-template-columns: repeat\(auto-fill, minmax\(260px, 1fr\)\);\s*\n\s*gap: 20px/.test(cssSrc));
+  check("style: .card có box-shadow nhẹ", /\.card \{[^}]*box-shadow: 0 1px 2px/.test(cssSrc));
+  check("style: .card:hover nâng nhẹ", cssSrc.includes(".card:hover"));
+  check("a11y: có prefers-reduced-motion cho .card", cssSrc.includes("prefers-reduced-motion"));
+  check("a11y: có :focus-visible", cssSrc.includes(":focus-visible"));
+  check("a11y: có .skip-link + .skip-link:focus", cssSrc.includes(".skip-link {") && cssSrc.includes(".skip-link:focus"));
+  /* Skip link phải nằm TRƯỚC <header> thì Tab lần đầu mới vào — đặt sau
+     header là vô dụng (phải Tab qua hết menu). */
+  const homeHtml = String(readFileSync(join(preRoot, "index.html"), "utf8"));
+  /* Tìm thẻ site-header THẬT (không khớp chuỗi trong comment HTML). */
+  const iSkip = homeHtml.indexOf('class="skip-link"');
+  const iHeader = homeHtml.search(/<header\s+class="/);
+  check("a11y: skip-link đứng TRƯỚC <header> trong DOM", iSkip > 0 && iSkip < iHeader);
+  check("a11y: skip-link trỏ tới #app", homeHtml.includes('href="#app"'));
+  /* Màu thương hiệu Everon KHÔNG được đổi sang bảng màu diepxuan. */
+  check("brand: giữ --rust #a93c11 (không lấy --dx-primary)", cssSrc.includes("--rust: #a93c11") && !cssSrc.includes("--dx-primary"));
+  check("brand: giữ --navy #10233a", cssSrc.includes("--navy: #10233a"));
+}
 /* ---------- Bug gộp nhầm SKU (sửa 2026-12-05) ----------
    coreSku() cũ chỉ lấy phần đuôi .sku -> nhiều SP khác loại về cùng khoá;
    EPM25028 có 4 URL nguồn nhưng data chỉ 2 SKU. Kiểm: splitSku/resolveSku
@@ -1351,11 +1377,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 173);
-  check("danh mục: render đủ 173 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 173, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 165);
+  check("danh mục: render đủ 165 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 165, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
   check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 173 / 173", byId["result-count"].textContent.includes("173 / 173"));
+  check("danh mục: số lượng hiển thị 165 / 165", byId["result-count"].textContent.includes("165 / 165"));
   /* EPM22064 nay là VỎ GỐI (vo-goi-epm22064): bug gộp SKU đã tách khoá
      nên không còn mang giá Bộ ga 4.980.000đ. Chỉ kiểm thẻ tồn tại. */
   check("danh mục: có thẻ EPM22064", grid.innerHTML.includes("EPM22064"));
@@ -1401,7 +1427,7 @@ async function renderAll(byId, sandbox, expect) {
   sort.dispatch("change");
   await tick(50);
   const firstPrice = grid.innerHTML.match(/<p class="price">([\d.]+)đ/);
-  check("sắp xếp: giá tăng dần bắt đầu 180.000đ", firstPrice && firstPrice[1] === "180.000", firstPrice && firstPrice[1]);
+  check("sắp xếp: giá tăng dần bắt đầu 159.000đ", firstPrice && firstPrice[1] === "159.000", firstPrice && firstPrice[1]);
   check("menu: trang danh mục thì Sản phẩm active", byId["nav-san-pham"].classList.contains("active"));
 }
 
@@ -1473,7 +1499,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 173", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 173);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 165", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 165);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */

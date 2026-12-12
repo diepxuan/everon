@@ -29,9 +29,43 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
-  line-height: 1.55;
+  /* 1.62 (trước 1.55): đoạn văn mô tả sản phẩm và chính sách dài, 1.55 làm
+     chữ dày khó đọc. 1.62 vẫn gọn hơn 1.65 của diepxuan.com nhưng đủ thoáng. */
+  line-height: 1.62;
 }
 img { max-width: 100%; }
+
+/* ---------- Accessibility ---------- */
+/* Skip link: ẩn hẳn khỏi màn hình, chỉ hiện khi Tab vào. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 var(--radius) 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid var(--rust-light);
+  outline-offset: 2px;
+}
+/* Vòng focus rõ ràng cho mọi phần tử nhận focus bằng bàn phím. Chỉ dùng
+   :focus-visible để không hiện vòng khi bấm chuột (gây nhiễu thị giác). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 /* Ảnh lỗi cả bản tự lưu lẫn bản nguồn: JS ẩn đi (kèm style inline),
    class này là lớp dự phòng để không bao giờ hiện icon ảnh vỡ. */
 img.img-broken { display: none; }
@@ -285,7 +319,9 @@ a { color: var(--brand); }
 
 /* ---------- Sections ---------- */
 main { padding: 8px 0 40px; }
-.section { padding: 26px 0 6px; }
+/* 44px (trước 26px): 26px quá chật, các khối dính vào nhau, mắt không có
+   chỗ nghỉ giữa "Mua hàng tại Điệp Xuân", "Sản phẩm nổi bật", showroom. */
+.section { padding: 44px 0 10px; }
 /* Tải bất tận: sentinel cuối lưới. Không chiếm chỗ khi đã hết. */
 .load-more {
   margin: 22px 0 6px;
@@ -313,7 +349,8 @@ main:has(> .hero) { padding-top: 0; }
 /* Hero đã có padding-bottom 40px; section đầu tiên sau hero giảm còn 14px để
    tổng khoảng trống không thành 66px. */
 .hero + .wrap > .section:first-child { padding-top: 14px; }
-.section h2 { margin: 0 0 4px; font-size: 23px; }
+/* 27px (trước 23px): h2 chỉ hơn h3 (18px) 5px nên không phân cấp được. */
+.section h2 { margin: 0 0 6px; font-size: 27px; line-height: 1.25; }
 .section .lead { margin: 0 0 16px; color: var(--muted); }
 .section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .section-head .more { margin-left: auto; font-weight: 700; font-size: 14.5px; color: var(--rust); }
@@ -378,7 +415,7 @@ main:has(> .hero) { padding-top: 0; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 .card {
   background: var(--card);
@@ -388,6 +425,20 @@ main:has(> .hero) { padding-top: 0; }
   position: relative;
   display: flex;
   flex-direction: column;
+  /* Bóng rất nhẹ để thẻ tách khỏi nền --bg (ngà), nhất là khi ảnh sản phẩm
+     cũng sáng. Không dùng bóng đậm: 183 thẻ trên một trang sẽ thành nặng. */
+  box-shadow: 0 1px 2px rgba(28, 36, 48, .06);
+  transition: box-shadow .16s ease, transform .16s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 14px rgba(28, 36, 48, .10);
+  transform: translateY(-2px);
+}
+/* Người dùng bật "giảm chuyển động" trong hệ điều hành: bỏ hiệu ứng nhấc
+   thẻ, giữ nguyên bóng tĩnh. */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
 }
 .card > a {
   display: block;
