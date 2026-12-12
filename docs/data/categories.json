@@ -4,7 +4,7 @@
       "id": "bo-chan-ga",
       "name": "Bộ chăn ga",
       "group": "Chăn ga gối",
-      "product_count_on_source": 173,
+      "product_count_on_source": 165,
       "slug": "bo-chan-ga",
       "source_url": "https://everon.com/danh-muc-san-pham/bo-chan-ga"
     },
@@ -20,7 +20,7 @@
       "id": "ga",
       "name": "Ga",
       "group": "Chăn ga gối",
-      "product_count_on_source": 154,
+      "product_count_on_source": 146,
       "slug": "ga",
       "source_url": "https://everon.com/danh-muc-san-pham/ga"
     },
@@ -28,7 +28,7 @@
       "id": "vo-goi",
       "name": "Vỏ gối",
       "group": "Chăn ga gối",
-      "product_count_on_source": 124,
+      "product_count_on_source": 155,
       "slug": "vo-goi",
       "source_url": "https://everon.com/danh-muc-san-pham/vo-goi"
     },
