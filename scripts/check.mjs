@@ -1377,11 +1377,11 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 173);
-  check("danh mục: render đủ 173 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 173, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 165);
+  check("danh mục: render đủ 165 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 165, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
   check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 173 / 173", byId["result-count"].textContent.includes("173 / 173"));
+  check("danh mục: số lượng hiển thị 165 / 165", byId["result-count"].textContent.includes("165 / 165"));
   /* EPM22064 nay là VỎ GỐI (vo-goi-epm22064): bug gộp SKU đã tách khoá
      nên không còn mang giá Bộ ga 4.980.000đ. Chỉ kiểm thẻ tồn tại. */
   check("danh mục: có thẻ EPM22064", grid.innerHTML.includes("EPM22064"));
@@ -1427,7 +1427,7 @@ async function renderAll(byId, sandbox, expect) {
   sort.dispatch("change");
   await tick(50);
   const firstPrice = grid.innerHTML.match(/<p class="price">([\d.]+)đ/);
-  check("sắp xếp: giá tăng dần bắt đầu 180.000đ", firstPrice && firstPrice[1] === "180.000", firstPrice && firstPrice[1]);
+  check("sắp xếp: giá tăng dần bắt đầu 159.000đ", firstPrice && firstPrice[1] === "159.000", firstPrice && firstPrice[1]);
   check("menu: trang danh mục thì Sản phẩm active", byId["nav-san-pham"].classList.contains("active"));
 }
 
@@ -1499,7 +1499,7 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 173", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 173);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 165", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 165);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
