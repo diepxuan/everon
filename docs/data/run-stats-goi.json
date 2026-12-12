@@ -1,0 +1,219 @@
+{
+  "crawled_at": "2026-12-12T18:21:27.006Z",
+  "discovery": {
+    "sub_type_by_url": {},
+    "category_count_on_source": 14
+  },
+  "total_urls": 14,
+  "changed_urls": 14,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 14,
+  "skipped": 0,
+  "out_of_stock": 6,
+  "missing_material": [
+    "ERG5S4565MINT",
+    "ERG4060BAIRLATEX",
+    "EGCTN606017FOAM",
+    "EGO7550JS",
+    "EG5S87168CORALPINK",
+    "EGO3363CE",
+    "EGO6638CD",
+    "EGDH60329GREY",
+    "EGO4060LM",
+    "EGO3860LP",
+    "EG80100CLBLUE",
+    "EGT4545KM1",
+    "EGTTG8558PN310511",
+    "ERG4565SF"
+  ],
+  "missing_colors": [
+    "ERG5S4565MINT",
+    "ERG4060BAIRLATEX",
+    "EGCTN606017FOAM",
+    "EGO7550JS",
+    "EG5S87168CORALPINK",
+    "EGO3363CE",
+    "EGO6638CD",
+    "EGDH60329GREY",
+    "EGO4060LM",
+    "EGO3860LP",
+    "EG80100CLBLUE",
+    "EGT4545KM1",
+    "EGTTG8558PN310511",
+    "ERG4565SF"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 0,
+    "partial": 6,
+    "default_only": 8
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "ERG5S4565MINT",
+      "name": "Gối 5S",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4060BAIRLATEX",
+      "name": "Gối cao su Air",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGCTN606017FOAM",
+      "name": "Gối chống trào ngược Everon",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EGO7550JS",
+      "name": "Gối Chữ J",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EG5S87168CORALPINK",
+      "name": "Gối chữ U 5s",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGO3363CE",
+      "name": "Gối Đa Tầng",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGO6638CD",
+      "name": "Gối Đám Mây",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGDH60329GREY",
+      "name": "Gối định hình",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGO4060LM",
+      "name": "Gối Latex Contour Massage",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGO3860LP",
+      "name": "Gối Latex Peanut",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EG80100CLBLUE",
+      "name": "Gối ôm mềm Everon",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 7,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EGT4545KM1",
+      "name": "Gối tựa Everon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EGTTG8558PN310511",
+      "name": "Gối tựa tam giác Everon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565SF",
+      "name": "Gối/Ruột Gối Shredded Memory Foam",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    }
+  ]
+}
