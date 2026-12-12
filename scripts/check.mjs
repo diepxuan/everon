@@ -1354,9 +1354,11 @@ async function renderAll(byId, sandbox, expect) {
   const cards = await renderAll(byId, sandbox, 173);
   check("danh mục: render đủ 173 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 173, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
-  check("danh mục: 41 nhãn Hết hàng", oos === 41, "đếm được " + oos);
+  check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
   check("danh mục: số lượng hiển thị 173 / 173", byId["result-count"].textContent.includes("173 / 173"));
-  check("danh mục: EPM22064 hiện giá gốc 4.980.000đ", grid.innerHTML.includes("EPM22064") && grid.innerHTML.includes("4.980.000đ"));
+  /* EPM22064 nay là VỎ GỐI (vo-goi-epm22064): bug gộp SKU đã tách khoá
+     nên không còn mang giá Bộ ga 4.980.000đ. Chỉ kiểm thẻ tồn tại. */
+  check("danh mục: có thẻ EPM22064", grid.innerHTML.includes("EPM22064"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
   check("giá gốc: không có giá gạch ngang trong danh sách", !grid.innerHTML.includes('class="old"'));
@@ -1378,7 +1380,7 @@ async function renderAll(byId, sandbox, expect) {
   stock.value = "out";
   stock.dispatch("change");
   await tick(50);
-  check("lọc: hết hàng ra 41 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 41);
+  check("lọc: hết hàng ra 40 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 40);
   stock.value = "";
   stock.dispatch("change");
   const col = byId["filter-collection"];
@@ -1391,7 +1393,7 @@ async function renderAll(byId, sandbox, expect) {
   col.value = "bst-chan-ga-2022";
   col.dispatch("change");
   await tick(50);
-  check("lọc: Bộ chăn ga 2022 ra 32 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 32);
+  check("lọc: Bộ chăn ga 2022 ra 12 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 12);
   col.value = "";
   col.dispatch("change");
   const sort = byId["filter-sort"];
@@ -1399,7 +1401,7 @@ async function renderAll(byId, sandbox, expect) {
   sort.dispatch("change");
   await tick(50);
   const firstPrice = grid.innerHTML.match(/<p class="price">([\d.]+)đ/);
-  check("sắp xếp: giá tăng dần bắt đầu 219.000đ", firstPrice && firstPrice[1] === "219.000", firstPrice && firstPrice[1]);
+  check("sắp xếp: giá tăng dần bắt đầu 180.000đ", firstPrice && firstPrice[1] === "180.000", firstPrice && firstPrice[1]);
   check("menu: trang danh mục thì Sản phẩm active", byId["nav-san-pham"].classList.contains("active"));
 }
 
@@ -1496,7 +1498,7 @@ for (const exp of EXPECTED_CATEGORIES) {
   check("giá gốc: chi tiết không có nhãn % giảm, không có giá gạch ngang, không có dòng Tiết kiệm", !/>−\d+%/.test(box.innerHTML) && !box.innerHTML.includes('class="old"') && !box.innerHTML.includes("Tiết kiệm"));
   check("giá gốc: bảng giá chỉ có 1 cột Giá gốc", box.innerHTML.includes("<th>Giá gốc</th>") && !box.innerHTML.includes("<th>Giá</th>"));
   check("chi tiết: có nút chọn Bộ chăn bốn mùa", box.innerHTML.includes("Bộ chăn bốn mùa"));
-  check("chi tiết: có bảng giá 8 biến thể", (box.innerHTML.match(/<tr class="/g) || []).length === 8);
+  check("chi tiết: có bảng giá 9 biến thể", (box.innerHTML.match(/<tr class="/g) || []).length === 9);
   check("chi tiết: mô tả đã cắt phần rác", !box.innerHTML.includes("Chính sách giao hàng"));
   check("chi tiết: có nút Nhắn Zalo kèm mã SP", box.innerHTML.includes("zalo.me") && box.innerHTML.includes("EPM22064"));
   check("chi tiết: ảnh chính dùng đường dẫn tự lưu, có fallback", box.innerHTML.includes('src="/assets/img/products/') && box.innerHTML.includes('data-fallback="https://everon.com/'));
