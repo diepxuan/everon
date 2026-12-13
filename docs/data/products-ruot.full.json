@@ -1,0 +1,2243 @@
+{
+  "schema_version": 1,
+  "partial": true,
+  "category": {
+    "id": "ruot",
+    "name": "Ruột gối / Ruột chăn",
+    "product_count_on_source": 23,
+    "source_url": "https://everon.com/danh-muc-san-pham/ruot"
+  },
+  "source": {
+    "site": "everon.com",
+    "category_url": "https://everon.com/danh-muc-san-pham/ruot",
+    "category_urls": [
+      "https://everon.com/danh-muc-san-pham/ruot-goi",
+      "https://everon.com/danh-muc-san-pham/ruot-chan-2"
+    ],
+    "sitemap_url": "https://everon.com/sitemap.xml",
+    "crawled_at": "2026-12-12T18:18:56.146Z"
+  },
+  "synced_at": "2026-12-12T18:18:56.146Z",
+  "count": 22,
+  "products": [
+    {
+      "id": "eclv1820krgd",
+      "sku": "ECLV1820KRGD",
+      "slug": "chan-long-vu",
+      "name": "Chăn Lông Vũ",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ELCV",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 6899000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 6899000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/eclv1820krgd/cover.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/chan-long-vu/accessories-blanket-insert-mauve-01-600x0.jpg",
+          "alt": "Ruột Chăn Lông Vũ - ECLV1820KRGD",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eclv1820krgd/img-2.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/chan-long-vu/accessories-blanket-insert-mauve-04-600x0.jpg",
+          "alt": "Ruột Chăn Lông Vũ - ECLV1820KRGD",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eclv1820krgd/img-3.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/chan-long-vu/accessories-blanket-insert-mauve-02-600x0.jpg",
+          "alt": "Ruột Chăn Lông Vũ - ECLV1820KRGD",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eclv1820krgd/img-4.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/chan-long-vu/accessories-blanket-insert-mauve-05-600x0.jpg",
+          "alt": "Ruột Chăn Lông Vũ - ECLV1820KRGD",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/eclv1820krgd/img-5.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/chan-long-vu/accessories-blanket-insert-mauve-03-600x0.jpg",
+          "alt": "Ruột Chăn Lông Vũ - ECLV1820KRGD",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 6899000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 6899000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/chan-long-vu",
+        "raw_sku": "ECLV1820KRGD",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:15:18.744Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "erc2022evemic",
+      "sku": "ERC2022EVEMIC",
+      "slug": "ruot-chan-everon-micro",
+      "name": "Ruột chăn Everon Micro",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERCEVEMIC",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1656000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1840000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERC1620EVEMIC",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1287000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1430000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 22
+        },
+        {
+          "sku": "ERC1820EVEMIC",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1413000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1570000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 31
+        },
+        {
+          "sku": "ERC220240EVEMIC",
+          "size": "220x240",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2384640,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2649600,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 9
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erc2022evemic/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-evemic/ruot-chan-co-icon-chan-micro-540x600.jpg",
+          "alt": "Ruột Ruột chăn Everon Micro - ERC2022EVEMIC",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1656000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1840000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-everon-micro",
+        "raw_sku": "ERC2022EVEMIC",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:15:34.595Z",
+      "status": "active"
+    },
+    {
+      "id": "erclc1820auwo",
+      "sku": "ERCLC1820AUWO",
+      "slug": "ruot-chan-long-cuu",
+      "name": "Ruột chăn lông cừu",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERCLC1820AUWO",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2599000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2599000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERCLC2022AUWO",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 2899000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 2899000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 66
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erclc1820auwo/cover.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-01-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erclc1820auwo/img-2.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-05-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erclc1820auwo/img-3.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-06-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erclc1820auwo/img-4.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-04-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erclc1820auwo/img-5.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-03-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erclc1820auwo/img-6.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-cuu/accessories-blanket-insert-wool-fiber-02-600x0.jpg",
+          "alt": "Ruột Ruột chăn lông cừu - ERCLC1820AUWO",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 2599000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 2599000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-long-cuu",
+        "raw_sku": "ERCLC1820AUWO",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:15:43.812Z",
+      "status": "active"
+    },
+    {
+      "id": "erc2022dw",
+      "sku": "ERC2022DW",
+      "slug": "ruot-chan-long-vu",
+      "name": "Ruột Chăn Lông Vũ",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERC2022DW",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 5999000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 5999000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERC1820DW",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 5499000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 5499000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erc2022dw/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-long-vu/e0220-600x0.jpg",
+          "alt": "Ruột Ruột Chăn Lông Vũ - ERC2022DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erc2022dw/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-long-vu/e0218-600x0.jpg",
+          "alt": "Ruột Ruột Chăn Lông Vũ - ERC2022DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erc2022dw/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-long-vu/e0215-600x0.jpg",
+          "alt": "Ruột Ruột Chăn Lông Vũ - ERC2022DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erc2022dw/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-long-vu/e0212-600x0.jpg",
+          "alt": "Ruột Ruột Chăn Lông Vũ - ERC2022DW",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 5999000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 5999000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-long-vu",
+        "raw_sku": "ERC2022DW",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:15:53.053Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "erclv1820hugds",
+      "sku": "ERCLV1820HUGDS",
+      "slug": "ruot-chan-long-vu-hungary",
+      "name": "Ruột Chăn Lông Ngỗng HortoBa&#039;gy",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERCLV1820HUGDS",
+          "size": "180x200",
+          "set_type": "Ruột chăn lông vũ mùa hè",
+          "price": {
+            "amount": 6699000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 6699000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERCLV2022HUGDS",
+          "size": "200x220",
+          "set_type": "Ruột chăn lông vũ mùa hè",
+          "price": {
+            "amount": 7899000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 7899000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 257
+        },
+        {
+          "sku": "ERCLV1820HUGD4",
+          "size": "180x200",
+          "set_type": "Ruột chăn lông vũ bốn mùa",
+          "price": {
+            "amount": 14599000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 14599000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 0
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erclv1820hugds/cover.webp",
+          "source_url": "https://everon.com/upload/new-pd-2027/ruot-chan-long-vu/accessories-blanket-insert-white-01-540x600.JPG",
+          "alt": "Ruột Ruột Chăn Lông Ngỗng HortoBa&#039;gy - ERCLV1820HUGDS",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 6699000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 6699000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-long-vu-hungary",
+        "raw_sku": "ERCLV1820HUGDS",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:16:08.778Z",
+      "status": "active"
+    },
+    {
+      "id": "erc2022oh",
+      "sku": "ERC2022OH",
+      "slug": "ruot-chan-original-high",
+      "name": "Ruột Chăn Original High",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERCOH",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 792000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 880000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERC1620OH",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 657000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 730000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 20
+        },
+        {
+          "sku": "ERC1820OH",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 711000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 790000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 27
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erc2022oh/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-standard/ruot-chan-co-icon-chan-high-540x600.jpg",
+          "alt": "Ruột Ruột Chăn Original High - ERC2022OH",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 792000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 880000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-original-high",
+        "raw_sku": "ERC2022OH",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:16:20.987Z",
+      "status": "active"
+    },
+    {
+      "id": "erc2022ol",
+      "sku": "ERC2022OL",
+      "slug": "ruot-chan-original-low",
+      "name": "Ruột Chăn Original Low",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERC",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 747000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 830000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERC1620OL",
+          "size": "160x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 621000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 690000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 31
+        },
+        {
+          "sku": "ERC1820OL",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 675000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 750000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 27
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erc2022ol/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-classic/ruot-chan-co-icon-chan-low-540x600.jpg",
+          "alt": "Ruột Ruột Chăn Original Low - ERC2022OL",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 747000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 830000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-original-low",
+        "raw_sku": "ERC2022OL",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:16:32.948Z",
+      "status": "active"
+    },
+    {
+      "id": "erc1820sb",
+      "sku": "ERC1820SB",
+      "slug": "ruot-chan-xo-dau-nanh",
+      "name": "Ruột Chăn Xơ Đậu Nành",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-chan"
+      },
+      "variants": [
+        {
+          "sku": "ERC1820SB",
+          "size": "180x200",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1124100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1249000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERC2022SB",
+          "size": "200x220",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1214100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1349000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 35
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erc1820sb/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-chan-so-dau-nanh/ruot-chan-co-icon-chan-xo-dau-nanh-540x600.jpg",
+          "alt": "Ruột Ruột Chăn Xơ Đậu Nành - ERC1820SB",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 1124100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1249000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-chan-xo-dau-nanh",
+        "raw_sku": "ERC1820SB",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:16:42.617Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565flexible",
+      "sku": "ERG4565FLEXIBLE",
+      "slug": "ruot-goi-dieu-chinh-do-cao",
+      "name": "Ruột gối điều chỉnh độ cao",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 261000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 290000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG5070FLEXIBLE",
+          "size": "50x70",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 292500,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 325000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 266
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565flexible/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/dieu-chinh-do-cao/goi-co-icon-ruot-goi-dieu-chinh-do-cao-540x600.jpg",
+          "alt": "Ruột Ruột gối điều chỉnh độ cao - ERG4565FLEXIBLE",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 261000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 290000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-dieu-chinh-do-cao",
+        "raw_sku": "ERG4565FLEXIBLE",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:16:51.894Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565evemic",
+      "sku": "ERG4565EVEMIC",
+      "slug": "ruot-goi-everon-micro",
+      "name": "Ruột gối Everon Micro",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "EVEMIC",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 333000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 370000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG5070EVEMIC",
+          "size": "50x70",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 378000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 420000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 46
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565evemic/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/evemic/goi-co-icon-ruot-goi-micro-1-540x600.jpg",
+          "alt": "Ruột Ruột gối Everon Micro - ERG4565EVEMIC",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 333000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 370000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-everon-micro",
+        "raw_sku": "ERG4565EVEMIC",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:01.257Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4060lr",
+      "sku": "ERG4060LR",
+      "slug": "ruot-goi-latex",
+      "name": "Ruột Gối Latex",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4060LR",
+          "size": "40x60",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 539100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 599000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4060lr/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-latex/e1105-540x600.jpg",
+          "alt": "Ruột Ruột Gối Latex - ERG4060LR",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 539100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 599000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-latex",
+        "raw_sku": "ERG4060LR",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:07.706Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4065lx",
+      "sku": "ERG4065LX",
+      "slug": "ruot-goi-lo-xo",
+      "name": "RUỘT GỐI LÒ XO",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": "Đánh giá ( 0 ) Chính sách giao hàng RUỘT GỐI LÒ XO ERG4065LX Thương hiệu: 0 đánh giá 1.599.000đ 1.439.100đ -10% Kích thước gối: 40x65 Thêm vào giỏ Mua ngay 1.439.100đ Tìm cửa hàng còn hàng gần nhất Thông tin sản phẩm Đánh giá ( 0 ) Chính sách giao hàng Nhận tư vấn sản phẩm Họ và tên * Email * Số điện thoại * Lời nhắn Gửi Đã thêm vào giỏ hàng! Cửa hàng còn hàng Tìm vị trí gần nhất Tỉnh/Thành phố Quận/Huyện Đánh giá Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Đánh giá",
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4065LX",
+          "size": "40x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1439100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1599000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4065lx/cover.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-2.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-1-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-3.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-2-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-4.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-7-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-5.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-6-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-6.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-5-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-7.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-4-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4065lx/img-8.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-lo-xo/spring-pillow-insert-3-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI LÒ XO - ERG4065LX",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 1439100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1599000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-lo-xo",
+        "raw_sku": "ERG4065LX",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:14.113Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565dw",
+      "sku": "ERG4565DW",
+      "slug": "ruot-goi-long-vu",
+      "name": "Ruột Gối Lông Vũ",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4565DW",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 1699000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1699000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565dw/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-goi-long-vu/goi-co-icon-ruot-goi-long-vu-600x0.jpg",
+          "alt": "Ruột Ruột Gối Lông Vũ - ERG4565DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4565dw/img-2.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-goi-long-vu/e2343-600x0.jpg",
+          "alt": "Ruột Ruột Gối Lông Vũ - ERG4565DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4565dw/img-3.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-goi-long-vu/e2351-600x0.jpg",
+          "alt": "Ruột Ruột Gối Lông Vũ - ERG4565DW",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4565dw/img-4.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/ruot-goi-long-vu/e2338-600x0.jpg",
+          "alt": "Ruột Ruột Gối Lông Vũ - ERG4565DW",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 1699000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1699000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-long-vu",
+        "raw_sku": "ERG4565DW",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:20.423Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "erg6080e",
+      "sku": "ERG6080E",
+      "slug": "ruot-goi-om-everon",
+      "name": "Ruột gối ôm Everon",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG6080E",
+          "size": "60x80",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 220000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 220000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG80100E",
+          "size": "80x100",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 330000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 330000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 1350
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg6080e/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-om/goi-co-icon-ruot-goi-om-540x600.jpg",
+          "alt": "Ruột Ruột gối ôm Everon - ERG6080E",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 220000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 220000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-om-everon",
+        "raw_sku": "ERG6080E",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:29.996Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565oc",
+      "sku": "ERG4565OC",
+      "slug": "ruot-goi-original-care",
+      "name": "Ruột Gối Original Care",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4565OC",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 404100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 449000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565oc/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-original-care/goi-co-icon-ruot-goi-care-540x600.jpg",
+          "alt": "Ruột Ruột Gối Original Care - ERG4565OC",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 404100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 449000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-original-care",
+        "raw_sku": "ERG4565OC",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:36.299Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4060oh",
+      "sku": "ERG4060OH",
+      "slug": "ruot-goi-original-high",
+      "name": "Ruột Gối Original High",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG5070OH",
+          "size": "40x60",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 170100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 189000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG4565OH",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 179100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 199000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 1145
+        },
+        {
+          "sku": "ERG5070OH",
+          "size": "50x70",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 257170,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 285744,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 412
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4060oh/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-original-high/goi-co-icon-ruot-goi-high-540x600.jpg",
+          "alt": "Ruột Ruột Gối Original High - ERG4060OH",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 170100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 189000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-original-high",
+        "raw_sku": "ERG4060OH",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:17:48.614Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565ol",
+      "sku": "ERG4565OL",
+      "slug": "ruot-goi-original-low",
+      "name": "Ruột Gối Original Low",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4565OL",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 170100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 189000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG5070OL",
+          "size": "50x70",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 244246,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 271385,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 295
+        },
+        {
+          "sku": "ERG4060OL",
+          "size": "40x60",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 161100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 179000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 315
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565ol/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-original-low/goi-co-icon-ruot-goi-low-540x600.jpg",
+          "alt": "Ruột Ruột Gối Original Low - ERG4565OL",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 170100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 189000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-original-low",
+        "raw_sku": "ERG4565OL",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:01.249Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4565on",
+      "sku": "ERG4565ON",
+      "slug": "ruot-goi-original-new",
+      "name": "Ruột Gối Original New",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4565ON",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 449100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 499000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4565on/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-original-new/goi-co-icon-ruot-goi-new-540x600.jpg",
+          "alt": "Ruột Ruột Gối Original New - ERG4565ON",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 449100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 499000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-original-new",
+        "raw_sku": "ERG4565ON",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:14.021Z",
+      "status": "out_of_stock"
+    },
+    {
+      "id": "erg4060slnest",
+      "sku": "ERG4060SLNEST",
+      "slug": "ruot-goi-sleep-nest",
+      "name": "Ruột gối Sleep Nest",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4060SLNEST",
+          "size": "40x60",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 449100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 499000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4060slnest/cover.webp",
+          "source_url": "https://everon.com/upload/goi-sleep-nest/1-540x600.jpg",
+          "alt": "Ruột Ruột gối Sleep Nest - ERG4060SLNEST",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 449100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 499000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-sleep-nest",
+        "raw_sku": "ERG4060SLNEST",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:20.411Z",
+      "status": "active"
+    },
+    {
+      "id": "erg3550micrelax",
+      "sku": "ERG3550MICRELAX",
+      "slug": "ruot-goi-thu-gian-co",
+      "name": "Ruột gối Thư giãn cổ",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG3550MICRELAX",
+          "size": "35x50",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 188100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 209000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERG4565MICRELAX",
+          "size": "45x65",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 242100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 269000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 2089
+        },
+        {
+          "sku": "ERG5070MICRELAX",
+          "size": "50x70",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 278100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 309000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": 143
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg3550micrelax/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/micrelax/goi-co-icon-ruot-goi-thu-gian-co-540x600.jpg",
+          "alt": "Ruột Ruột gối Thư giãn cổ - ERG3550MICRELAX",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 188100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 209000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-thu-gian-co",
+        "raw_sku": "ERG3550MICRELAX",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:33.067Z",
+      "status": "active"
+    },
+    {
+      "id": "erg4060tpe",
+      "sku": "ERG4060TPE",
+      "slug": "ruot-goi-tpe",
+      "name": "RUỘT GỐI TPE",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": "Đánh giá ( 0 ) Chính sách giao hàng RUỘT GỐI TPE ERG4060TPE Thương hiệu: 0 đánh giá 1.099.000đ 989.100đ -10% Màu sắc: Trắng Kích thước gối: 40x60 Thêm vào giỏ Mua ngay 989.100đ Tìm cửa hàng còn hàng gần nhất Thông tin sản phẩm Đánh giá ( 0 ) Chính sách giao hàng Nhận tư vấn sản phẩm Họ và tên * Email * Số điện thoại * Lời nhắn Gửi Đã thêm vào giỏ hàng! Cửa hàng còn hàng Tìm vị trí gần nhất Tỉnh/Thành phố Quận/Huyện Đánh giá Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Chính sách giao hàng Chính sách bảo hành CH&Iacute;NH S&Aacute;CH GIAO H&Agrave;NG I. Quy định phạm vi giao h&agrave;ng - Với c&aacute;c sản phẩm chăn ga gối, m&agrave;nh r&egrave;m, trang tr&iacute;,...: Everon sử dụng dịch vụ giao h&agrave;ng của C&ocirc;ng ty đối t&aacute;c, phục vụ giao h&agrave;ng cho Kh&aacute;ch h&agrave;ng tr&ecirc;n phạm vi to&agrave;n quốc. - Ri&ecirc;ng với c&aacute;c sản phẩm đệm (trừ đệm tiện &iacute;ch, đệm đa năng, tấm trải): Everon &aacute;p dụng giao h&agrave;ng miễn ph&iacute; (đơn h&agrave;ng tr&ecirc;n 2 triệu đồng) trong khu vực nội th&agrave;nh H&agrave; Nội. Với c&aacute;c tỉnh ngo&agrave;i H&agrave; Nội, ph&iacute; giao h&agrave;ng (nếu ph&aacute;t sinh) sẽ được th&ocirc;ng b&aacute;o đến kh&aacute;ch h&agrave;ng sau khi Everon nhận được đơn đặt h&agrave;ng của qu&yacute; kh&aacute;ch. II. Quy định thời gian giao h&agrave;ng Everon giao h&agrave;ng tất cả c&aacute;c ng&agrave;y từ T2-T7 (trong giờ h&agrave;nh ch&iacute;nh) (trừ ng&agrave;y Lễ, Tết). Thời gian giao h&agrave;ng đối với từng khu vực (&aacute;p dụng với h&agrave;ng Chăn, ga gối c&oacute; sẵn): - Khu vực Hưng Y&ecirc;n & H&agrave; Nội: Sau 2-3 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Bắc kh&aacute;c (từ H&agrave; Tĩnh trở ra): Sau 3-5 ng&agrave;y kể từ ng&agrave;y xuất kho - C&aacute;c tỉnh miền Nam: Sau 5-7 ng&agrave;y kể từ ng&agrave;y xuất kho ** Lưu &yacute;: Thời gian giao h&agrave;ng c&oacute; thể thay đổi t&ugrave;y thuộc v&agrave;o c&aacute;c điều kiện bất khả kh&aacute;ng như dịch bệnh, gi&atilde;n c&aacute;ch, phong tỏa,... III. Quy định ph&iacute; giao h&agrave;ng 1. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n trước bằng h&igrave;nh thức chuyển khoản hoặc thanh to&aacute;n thẻ ATM/VISA/MASTERCARD/V&iacute; điện tử , Everon miễn ph&iacute; vận chuyển với đơn h&agrave;ng từ 2.000.000Đ Với c&aacute;c đơn h&agrave;ng dưới 2.000.000Đ (theo mục I) , kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 55.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021) 2. Đối với c&aacute;c đơn h&agrave;ng thanh to&aacute;n tiền mặt khi nhận h&agrave;ng (COD) : Chỉ &aacute;p dụng với c&aacute;c đơn h&agrave;ng c&oacute; gi&aacute; trị dưới 2.000.000Đ tại khu vực nội th&agrave;nh H&agrave; Nội Kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển l&agrave; 65.000 VNĐ (theo biểu ph&iacute; mới của Everon, được &aacute;p dụng từ ng&agrave;y 10/09/2021). Trong trường hợp giao h&agrave;ng nhưng kh&aacute;ch h&agrave;ng từ chối nhận h&agrave;ng, kh&aacute;ch h&agrave;ng vui l&ograve;ng thanh to&aacute;n ph&iacute; vận chuyển cho nh&acirc;n vi&ecirc;n giao h&agrave;ng. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! CH&Iacute;NH S&Aacute;CH BẢO H&Agrave;NH SẢN PHẨM (&Aacute;p dụng đối với c&aacute;c sản phẩm Đệm B&ocirc;ng &eacute;p, Đệm l&ograve; xo) 1. Điều kiện bảo h&agrave;nh Điều kiện bảo h&agrave;nh sản phẩm l&agrave;: Khắc phục lỗi hỏng h&oacute;c, sự cố xảy ra do lỗi của nh&agrave; sản xuất. 1.1. Sản phẩm được bảo h&agrave;nh miễn ph&iacute; nếu đảm bảo tất cả c&aacute;c điều kiện sau: - Sản phẩm thuộc danh mục được bảo h&agrave;nh. - Sản phẩm bị lỗi kỹ thuật do Nh&agrave; sản xuất (Độ d&agrave;y cứng của c&aacute;c tấm đệm kh&ocirc;ng bằng nhau, mặt cắt kh&ocirc;ng phẳng, bề mặt sản phẩm bị lồi l&otilde;m&hellip;). - Sản phẩm đ&atilde; được đăng k&yacute; k&iacute;ch hoạt bảo h&agrave;nh điện tử th&agrave;nh c&ocirc;ng ngay tại thời điểm mua. - Thời hạn bảo h&agrave;nh tr&ecirc;n phiếu bảo h&agrave;nh, hoặc hệ thống bảo h&agrave;nh điện tử vẫn c&ograve;n hiệu lực. - Phiếu bảo h&agrave;nh (nếu c&oacute;) c&ograve;n nguy&ecirc;n vẹn, kh&ocirc;ng chắp v&aacute;, kh&ocirc;ng bị gạch x&oacute;a hay sửa chữa, b&ocirc;i bẩn. - Phiếu bảo h&agrave;nh đầy đủ th&ocirc;ng tin: m&atilde; sản phẩm, t&ecirc;n kh&aacute;ch h&agrave;ng sử dụng, địa chỉ, ng&agrave;y mua h&agrave;ng - Sản phẩm được sử dụng đ&uacute;ng theo Hướng dẫn sử dụng v&agrave; Th&ocirc;ng tin cảnh b&aacute;o từ nh&agrave; sản xuất. Hướng dẫn sử dụng được đ&iacute;nh k&egrave;m sản phẩm. B&ecirc;n cạnh đ&oacute;, Qu&yacute; kh&aacute;ch h&agrave;ng c&oacute; thể xem Hướng dẫn sử dụng theo c&aacute;c d&ograve;ng sản phẩm: + HDSD Đệm b&ocirc;ng &eacute;p Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo Everon: Xem tại đ&acirc;y + HDSD Đệm l&ograve; xo King Koil: Xem tại đ&acirc;y 1.2. Sản phẩm kh&ocirc;ng được bảo h&agrave;nh hoặc sẽ ph&aacute;t sinh ph&iacute; bảo h&agrave;nh nếu rơi v&agrave;o một trong c&aacute;c trường hợp sau: - Sản phẩm kh&ocirc;ng thuộc danh mục được bảo h&agrave;nh. - Sản phẩm kh&ocirc;ng thỏa m&atilde;n một trong những điều kiện bảo h&agrave;nh ở mục 1.1. - Sản phẩm bị hư hỏng do lỗi người sử dụng, v&agrave; lỗi hư hỏng kh&ocirc;ng nằm trong phạm vi bảo h&agrave;nh của Nh&agrave; sản xuất. - Sản phẩm bị sử dụng sai mục đ&iacute;ch hoặc sử dụng v&agrave; bảo quản kh&ocirc;ng đ&uacute;ng với hướng dẫn sử dụng. - Sản phẩm chưa được đăng k&yacute; bảo h&agrave;nh điện tử. 1.3. Thời hạn bảo h&agrave;nh Thời gian bảo h&agrave;nh của mỗi sản phẩm được ghi r&otilde; trong th&ocirc;ng tin từng sản phẩm. Thời hạn bảo h&agrave;nh được t&iacute;nh kể từ ng&agrave;y mua 2. Phương thức &aacute;p dụng bảo h&agrave;nh 2.1. Địa điểm bảo h&agrave;nh Qu&yacute; kh&aacute;ch vui l&ograve;ng li&ecirc;n hệ với cửa h&agrave;ng đ&atilde; mua h&agrave;ng v&agrave; bộ phận hỗ trợ chăm s&oacute;c kh&aacute;ch h&agrave;ng Everon qua số hotline 18001215 để được hỗ trợ v&agrave; hướng dẫn, hoặc Qu&yacute; kh&aacute;ch c&oacute; thể để lại th&ocirc;ng tin qua Email: cskh@everon.com 2.2. Thời gian xử l&yacute; bảo h&agrave;nh Trong mọi trường hợp, thời gian xử l&yacute; bảo h&agrave;nh sản phẩm phụ thuộc v&agrave;o ch&iacute;nh s&aacute;ch v&agrave;/hoặc mức độ sẵn c&oacute; của sản phẩm v&agrave; vật tư thay thế của Nh&agrave; sản xuất v&agrave; sẽ được th&ocirc;ng b&aacute;o cụ thể cho Qu&yacute; kh&aacute;ch v&agrave;o thời điểm Nh&agrave; sản xuất nhận sản phẩm. Ch&acirc;n th&agrave;nh cảm ơn Qu&yacute; kh&aacute;ch h&agrave;ng đ&atilde; quan t&acirc;m v&agrave; tin d&ugrave;ng sản phẩm Everon! Đánh giá",
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERG4060TPE",
+          "size": "40x60",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 989100,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 1099000,
+            "currency": "VND"
+          },
+          "discount_percent": 10,
+          "status": "active",
+          "stock": null
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/erg4060tpe/cover.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-4-1-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-2.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-7-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-3.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-4.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-6-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-5.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-5-11zon-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-6.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-3-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-7.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-2-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        },
+        {
+          "type": "image",
+          "role": "gallery",
+          "src": "assets/img/products/erg4060tpe/img-8.webp",
+          "source_url": "https://everon.com/upload/goi/ruot-goi-tpe/tpe-pillow-insert-1-600x0.jpg",
+          "alt": "Ruột RUỘT GỐI TPE - ERG4060TPE",
+          "width": 600,
+          "height": null
+        }
+      ],
+      "price": {
+        "amount": 989100,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 1099000,
+        "currency": "VND"
+      },
+      "discount_percent": 10,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-tpe",
+        "raw_sku": "ERG4060TPE",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:39.724Z",
+      "status": "active"
+    },
+    {
+      "id": "ergt4545e",
+      "sku": "ERGT4545E",
+      "slug": "ruot-goi-tua",
+      "name": "Ruột gối tựa",
+      "category_ids": [
+        "ruot"
+      ],
+      "collection_ids": [
+        "bst-nhung-manh-em",
+        "bst-cutie-everon"
+      ],
+      "description": null,
+      "attributes": {
+        "material": null,
+        "colors": [],
+        "pattern": null,
+        "pattern_type": null,
+        "origin": null,
+        "set_types": [
+          "Bộ ga chun chần",
+          "Bộ ga chun"
+        ],
+        "sub_type": "ruot-goi"
+      },
+      "variants": [
+        {
+          "sku": "ERGT4545E",
+          "size": "45x45",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 119000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 119000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": null
+        },
+        {
+          "sku": "ERGT5050E",
+          "size": "50x50",
+          "set_type": "Sản phẩm",
+          "price": {
+            "amount": 139000,
+            "currency": "VND"
+          },
+          "compare_at_price": {
+            "amount": 139000,
+            "currency": "VND"
+          },
+          "discount_percent": 0,
+          "status": "active",
+          "stock": 26
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "role": "cover",
+          "src": "assets/img/products/ergt4545e/cover.webp",
+          "source_url": "https://everon.com/upload/phu-kien/ruot-goi-va-chan/goi-tua/goi-co-icon-ruot-goi-tua-540x600.jpg",
+          "alt": "Ruột Ruột gối tựa - ERGT4545E",
+          "width": 540,
+          "height": 600
+        }
+      ],
+      "price": {
+        "amount": 119000,
+        "currency": "VND"
+      },
+      "compare_at_price": {
+        "amount": 119000,
+        "currency": "VND"
+      },
+      "discount_percent": 0,
+      "local_override": null,
+      "source": {
+        "site": "everon.com",
+        "url": "https://everon.com/san-pham/ruot-goi-tua",
+        "raw_sku": "ERGT4545E",
+        "updated_at": "2026-12-12"
+      },
+      "synced_at": "2026-12-12T18:18:56.143Z",
+      "status": "active"
+    }
+  ]
+}

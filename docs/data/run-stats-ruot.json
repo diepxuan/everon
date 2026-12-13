@@ -1,0 +1,358 @@
+{
+  "crawled_at": "2026-12-12T18:18:56.147Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/chan-long-vu": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-everon-micro": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-long-cuu": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-long-vu": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-long-vu-hungary": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-original-high": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-original-low": "ruot-chan",
+      "https://everon.com/san-pham/ruot-chan-xo-dau-nanh": "ruot-chan",
+      "https://everon.com/san-pham/ruot-goi-dieu-chinh-do-cao": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-everon-micro": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-latex": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-lo-xo": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-long-vu": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-om-everon": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-original-care": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-original-high": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-original-low": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-original-new": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-sleep-nest": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-thu-gian-co": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-tpe": "ruot-goi",
+      "https://everon.com/san-pham/ruot-goi-tua": "ruot-goi"
+    },
+    "category_count_on_source": 23
+  },
+  "total_urls": 22,
+  "changed_urls": 22,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 22,
+  "skipped": 0,
+  "out_of_stock": 4,
+  "missing_material": [
+    "ECLV1820KRGD",
+    "ERC2022EVEMIC",
+    "ERCLC1820AUWO",
+    "ERC2022DW",
+    "ERCLV1820HUGDS",
+    "ERC2022OH",
+    "ERC2022OL",
+    "ERC1820SB",
+    "ERG4565FLEXIBLE",
+    "ERG4565EVEMIC",
+    "ERG4060LR",
+    "ERG4065LX",
+    "ERG4565DW",
+    "ERG6080E",
+    "ERG4565OC",
+    "ERG4060OH",
+    "ERG4565OL",
+    "ERG4565ON",
+    "ERG4060SLNEST",
+    "ERG3550MICRELAX",
+    "ERG4060TPE",
+    "ERGT4545E"
+  ],
+  "missing_colors": [
+    "ECLV1820KRGD",
+    "ERC2022EVEMIC",
+    "ERCLC1820AUWO",
+    "ERC2022DW",
+    "ERCLV1820HUGDS",
+    "ERC2022OH",
+    "ERC2022OL",
+    "ERC1820SB",
+    "ERG4565FLEXIBLE",
+    "ERG4565EVEMIC",
+    "ERG4060LR",
+    "ERG4065LX",
+    "ERG4565DW",
+    "ERG6080E",
+    "ERG4565OC",
+    "ERG4060OH",
+    "ERG4565OL",
+    "ERG4565ON",
+    "ERG4060SLNEST",
+    "ERG3550MICRELAX",
+    "ERG4060TPE",
+    "ERGT4545E"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 1,
+    "partial": 13,
+    "default_only": 8
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "ECLV1820KRGD",
+      "name": "Chăn Lông Vũ",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERC2022EVEMIC",
+      "name": "Ruột chăn Everon Micro",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERCLC1820AUWO",
+      "name": "Ruột chăn lông cừu",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERC2022DW",
+      "name": "Ruột Chăn Lông Vũ",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERCLV1820HUGDS",
+      "name": "Ruột Chăn Lông Ngỗng HortoBa&#039;gy",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ERC2022OH",
+      "name": "Ruột Chăn Original High",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERC2022OL",
+      "name": "Ruột Chăn Original Low",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERC1820SB",
+      "name": "Ruột Chăn Xơ Đậu Nành",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565FLEXIBLE",
+      "name": "Ruột gối điều chỉnh độ cao",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565EVEMIC",
+      "name": "Ruột gối Everon Micro",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4060LR",
+      "name": "Ruột Gối Latex",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4065LX",
+      "name": "RUỘT GỐI LÒ XO",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565DW",
+      "name": "Ruột Gối Lông Vũ",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG6080E",
+      "name": "Ruột gối ôm Everon",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565OC",
+      "name": "Ruột Gối Original Care",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4060OH",
+      "name": "Ruột Gối Original High",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565OL",
+      "name": "Ruột Gối Original Low",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4565ON",
+      "name": "Ruột Gối Original New",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4060SLNEST",
+      "name": "Ruột gối Sleep Nest",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG3550MICRELAX",
+      "name": "Ruột gối Thư giãn cổ",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERG4060TPE",
+      "name": "RUỘT GỐI TPE",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ERGT4545E",
+      "name": "Ruột gối tựa",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    }
+  ]
+}

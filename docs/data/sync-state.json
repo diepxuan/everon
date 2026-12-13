@@ -1,11 +1,31 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-12T11:17:19.753Z",
+  "last_run_at": "2026-12-12T18:30:40.806Z",
   "categories": [
     {
       "id": "vo-goi",
       "name": "Vỏ gối",
       "product_count_on_source": 188
+    },
+    {
+      "id": "chan-va-vo-chan",
+      "name": "Chăn và vỏ chăn",
+      "product_count_on_source": 154
+    },
+    {
+      "id": "ruot",
+      "name": "Ruột gối / Ruột chăn",
+      "product_count_on_source": 23
+    },
+    {
+      "id": "goi",
+      "name": "Gối",
+      "product_count_on_source": 14
+    },
+    {
+      "id": "phu-kien",
+      "name": "Phụ kiện",
+      "product_count_on_source": 38
     },
     {
       "id": "bo-chan-ga",
@@ -41,26 +61,6 @@
       "id": "dem-k-bedding",
       "name": "Đệm K-Bedding",
       "product_count_on_source": 4
-    },
-    {
-      "id": "chan-va-vo-chan",
-      "name": "Chăn và vỏ chăn",
-      "product_count_on_source": 114
-    },
-    {
-      "id": "ruot",
-      "name": "Ruột gối / Ruột chăn",
-      "product_count_on_source": 22
-    },
-    {
-      "id": "goi",
-      "name": "Gối",
-      "product_count_on_source": 14
-    },
-    {
-      "id": "phu-kien",
-      "name": "Phụ kiện",
-      "product_count_on_source": 32
     }
   ],
   "category": {
@@ -72,24 +72,24 @@
     "site": "everon.com",
     "category_urls": [
       "vo-goi",
+      "chan-va-vo-chan",
+      "ruot",
+      "goi",
+      "phu-kien",
       "bo-chan-ga",
       "ga",
       "tre-em",
       "bo-chan-ga-artemis",
       "k-bedding",
       "dem",
-      "dem-k-bedding",
-      "chan-va-vo-chan",
-      "ruot",
-      "goi",
-      "phu-kien"
+      "dem-k-bedding"
     ],
     "sitemap_url": "https://everon.com/sitemap.xml"
   },
   "totals": {
-    "products": 437,
-    "variants": 3908,
-    "out_of_stock": 121
+    "products": 440,
+    "variants": 2980,
+    "out_of_stock": 138
   },
   "url_lastmod": {
     "https://everon.com/san-pham/bo-ga-tam-trai-lam-mat-frost-yarn": "2026-11-01T05:06:20+07:00",

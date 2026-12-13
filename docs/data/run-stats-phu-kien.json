@@ -1,0 +1,449 @@
+{
+  "crawled_at": "2026-12-12T18:30:40.685Z",
+  "discovery": {
+    "sub_type_by_url": {
+      "https://everon.com/san-pham/bo-trai-tien-ich-everon": "phu-kien-dem",
+      "https://everon.com/san-pham/dem-da-nang": "topper",
+      "https://everon.com/san-pham/dem-da-nang-k-bedding-1-nv": "topper",
+      "https://everon.com/san-pham/dem-da-nang-k-bedding-copy-nv": "topper",
+      "https://everon.com/san-pham/dem-suoi-cacbon": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-bao-ve-dem": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-bao-ve-dem-chong-tham": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-bao-ve-dem-cotton-chong-tham": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-bao-ve-dem-lam-mat": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-bao-ve-dem-lam-mat-chong-tham": "phu-kien-dem",
+      "https://everon.com/san-pham/tam-tang-tien-nghi": "phu-kien-dem",
+      "https://everon.com/san-pham/tham-phong-tam": "phu-kien-khac",
+      "https://everon.com/san-pham/topper-aviv": "phu-kien-dem",
+      "https://everon.com/san-pham/topper-downfeel": "phu-kien-dem",
+      "https://everon.com/san-pham/topper-extra-comfort": "phu-kien-dem",
+      "https://everon.com/san-pham/topper-phan-vung": "phu-kien-dem",
+      "https://everon.com/san-pham/topper-xo-dau-nanh-chong-tham": "phu-kien-dem",
+      "https://everon.com/san-pham/vo-goi-trang-tri": "phu-kien-trang-tri",
+      "https://everon.com/san-pham/vo-goi-trang-tri-modal": "phu-kien-trang-tri"
+    },
+    "category_count_on_source": 38
+  },
+  "total_urls": 32,
+  "changed_urls": 32,
+  "reused_unchanged": 0,
+  "full_scan": true,
+  "kept_restored": [],
+  "success": 32,
+  "skipped": 0,
+  "out_of_stock": 14,
+  "missing_material": [
+    "EBINHGIUNHIET500GREEN",
+    "ELBTTTI80195NEWHELM257A",
+    "EDDN1519NSQT",
+    "KMTP308",
+    "KMTP556",
+    "EPAD150180CARBON",
+    "KHANCOTTONCAOCAPHOATIETHOABE",
+    "KHANCOTTONCAOCAPHOATIETHOAXANH",
+    "KHANCOTTONCAOCAPHOATIETSOCDEN",
+    "KHANCOTTONCAOCAPHOATIETSOCNAU",
+    "KHANCOTTONCAOCAPHOATIETXAM",
+    "KHANCOTTONCAOCAPHOATIETXANHDUONG",
+    "EKDNANGSTK4040_S2",
+    "KHANMODALCAOCAP",
+    "KHANSOITRE",
+    "BCOR1902700021",
+    "BCOR190270203820",
+    "BCOR190270BOLIJIIVORY",
+    "EBVD1620WHITE",
+    "EBVDCT1219WF",
+    "EBVD1620WC",
+    "EBVD1219CL",
+    "EBVDLMCT1219CF",
+    "ETTN1802007PLGREY",
+    "ETHAM4565BS",
+    "ETP16207AVIV",
+    "DOWNFEEL",
+    "ETP1620EXTRACOMFORT",
+    "ETP16205ZONESP",
+    "ETP1620SB"
+  ],
+  "missing_colors": [
+    "EBINHGIUNHIET500GREEN",
+    "ELBTTTI80195NEWHELM257A",
+    "EDDN1519NSQT",
+    "KMTP308",
+    "KMTP556",
+    "EPAD150180CARBON",
+    "KHANCOTTONCAOCAPHOATIETHOABE",
+    "KHANCOTTONCAOCAPHOATIETHOAXANH",
+    "KHANCOTTONCAOCAPHOATIETSOCDEN",
+    "KHANCOTTONCAOCAPHOATIETSOCNAU",
+    "KHANCOTTONCAOCAPHOATIETXAM",
+    "KHANCOTTONCAOCAPHOATIETXANHDUONG",
+    "EKDNANGSTK4040_S2",
+    "KHANMODALCAOCAP",
+    "KHANSOITRE",
+    "BCOR1902700021",
+    "BCOR190270203820",
+    "BCOR190270BOLIJIIVORY",
+    "EBVD1620WHITE",
+    "EBVDCT1219WF",
+    "EBVD1620WC",
+    "EBVD1219CL",
+    "EBVDLMCT1219CF",
+    "ETTN1802007PLGREY",
+    "ETHAM4565BS",
+    "ETP16207AVIV",
+    "DOWNFEEL",
+    "ETP1620EXTRACOMFORT",
+    "ETP16205ZONESP",
+    "ETP1620SB",
+    "EVG4545BJ",
+    "EVGTT4545S1"
+  ],
+  "missing_collections": [],
+  "price_table": {
+    "full": 11,
+    "partial": 9,
+    "default_only": 12
+  },
+  "price_changes_vs_trial": [],
+  "skipped_list": [],
+  "coverage": [
+    {
+      "sku": "EBINHGIUNHIET500GREEN",
+      "name": "Bình/cốc giữ nhiệt Everon",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ELBTTTI80195NEWHELM257A",
+      "name": "Bộ trải tiện ích Everon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EDDN1519NSQT",
+      "name": "Đệm đa năng (Giao màu ngẫu nhiên)",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 5,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KMTP308",
+      "name": "Đệm đa năng KMTP308 K-Bedding",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KMTP556",
+      "name": "Đệm đa năng K-Bedding",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EPAD150180CARBON",
+      "name": "Đệm sưởi Carbon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETHOABE",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETHOAXANH",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETSOCDEN",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETSOCNAU",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETXAM",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANCOTTONCAOCAPHOATIETXANHDUONG",
+      "name": "Khăn Cotton cao cấp",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 1,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EKDNANGSTK4040_S2",
+      "name": "Khăn lau Everon",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 9,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANMODALCAOCAP",
+      "name": "Khăn Modal cao cấp",
+      "variants": 2,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "KHANSOITRE",
+      "name": "Khăn Sợi Tre",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "BCOR1902700021",
+      "name": "Rèm vải cản nắng 100%",
+      "variants": 8,
+      "price_table_status": "full",
+      "variation_calls": 8,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "BCOR190270203820",
+      "name": "Rèm vải cản nắng 80%",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "BCOR190270BOLIJIIVORY",
+      "name": "Rèm voan trang trí",
+      "variants": 4,
+      "price_table_status": "full",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EBVD1620WHITE",
+      "name": "Tấm bảo vệ đệm",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 2,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EBVDCT1219WF",
+      "name": "Tấm Bảo Vệ Đệm Chống Thấm",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EBVD1620WC",
+      "name": "Tấm Bảo Vệ Đệm Cotton Chống Thấm",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 6,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EBVD1219CL",
+      "name": "Tấm Bảo Vệ Đệm Làm Mát",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 5,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "EBVDLMCT1219CF",
+      "name": "Tấm Bảo Vệ Đệm Làm Mát Chống Thấm",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 5,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ETTN1802007PLGREY",
+      "name": "Topper tăng tiện nghi",
+      "variants": 7,
+      "price_table_status": "full",
+      "variation_calls": 9,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ETHAM4565BS",
+      "name": "Thảm phòng tắm",
+      "variants": 1,
+      "price_table_status": "default_only",
+      "variation_calls": 0,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": [
+        "chi co nhom kich thuoc — quet size, nhan loai bo tu trang"
+      ]
+    },
+    {
+      "sku": "ETP16207AVIV",
+      "name": "Topper AVIV",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "DOWNFEEL",
+      "name": "Topper Downfeel",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 4,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ETP1620EXTRACOMFORT",
+      "name": "Topper Extra Comfort",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ETP16205ZONESP",
+      "name": "Topper Memory Foam phân vùng",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "ETP1620SB",
+      "name": "Topper Xơ Đậu Nành Chống Thấm",
+      "variants": 5,
+      "price_table_status": "full",
+      "variation_calls": 5,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EVG4545BJ",
+      "name": "Vỏ gối trang trí",
+      "variants": 6,
+      "price_table_status": "full",
+      "variation_calls": 8,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    },
+    {
+      "sku": "EVGTT4545S1",
+      "name": "Vỏ gối trang trí Modal",
+      "variants": 3,
+      "price_table_status": "partial",
+      "variation_calls": 3,
+      "tried_combos": null,
+      "possible_combos": null,
+      "notes": []
+    }
+  ]
+}
