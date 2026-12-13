@@ -146,8 +146,18 @@ for (const p of merged) {
     const k = `${v.set_type}|${v.size}`;
     if (!haveKeys.has(k)) { haveKeys.add(k); prev.variants.push(v); unionStats.variantsAdded += 1; }
   }
-  for (const c of (p.category_ids ?? [])) {
-    if (!(prev.category_ids ?? []).includes(c)) { prev.category_ids.push(c); unionStats.catsAdded += 1; }
+  /* CHỈ union category_ids khi HAI BẢN CÙNG LOẠI sản phẩm.
+     Lý do (sửa 2026-12-13): trước đây union vô điều kiện, nên khi một mã gốc
+     sinh nhiều sản phẩm khác loại (bug gộp SKU — vd "vo-goi-tua-vuon-tuoi-tot-
+     eptc25036" là Vỏ gối, bản cũ trùng khoá là Bộ ga) thì Vỏ gối "thừa kế"
+     category_ids của Bộ ga: đo được 30/106 SP trong bo-chan-ga thực ra là
+     Vỏ gối. Loại suy từ slug: cùng tiền tố -> cùng loại -> union an toàn. */
+  const typeOf = (x) => String((x.source && x.source.url) || '').split('/san-pham/').pop()
+    .toLowerCase().replace(/^((?:vo-goi-tua|vo-goi|chan|bo-chan-ga|ga|ruot-goi|ruot-chan|goi|dem|phu-kien|khan))-.*/, '$1');
+  if (typeOf(p) === typeOf(prev)) {
+    for (const c of (p.category_ids ?? [])) {
+      if (!(prev.category_ids ?? []).includes(c)) { prev.category_ids.push(c); unionStats.catsAdded += 1; }
+    }
   }
   const sts = [...new Set((prev.variants ?? []).map((v) => v.set_type))];
   if (prev.attributes) prev.attributes.set_types = sts;

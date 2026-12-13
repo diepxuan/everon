@@ -5,10 +5,7 @@
     "slug": "vo-goi-tua-vuon-tuoi-tot-eptc25036",
     "name": "Vỏ gối tựa Vườn Tươi Tốt",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -423,10 +420,7 @@
     "slug": "vo-goi-tua-yeu-nong-nhiet-esm25019",
     "name": "Vỏ gối tựa Yêu Nồng Nhiệt",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -791,8 +785,7 @@
     "slug": "vo-goi-tulip-ol2307",
     "name": "Vỏ gối Tulip",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -926,10 +919,7 @@
     "slug": "vo-goi-uyen-uong-esc23001",
     "name": "Vỏ gối Uyên Ương",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -1465,10 +1455,7 @@
     "slug": "vo-goi-vivid-sky-blue-ole25003",
     "name": "Vỏ gối Vivid Sky Blue",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -1651,10 +1638,7 @@
     "slug": "vo-goi-vu-dieu-hoa-epm2509",
     "name": "Vỏ gối Vũ Điệu Hoa",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -1959,10 +1943,7 @@
     "slug": "vo-goi-vu-dieu-xuan-esm24016",
     "name": "Vỏ gối Vũ Điệu Xuân",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -2498,10 +2479,7 @@
     "slug": "vo-goi-xuan-thi-epm24064",
     "name": "Vỏ gối Xuân Thì",
     "category_ids": [
-      "vo-goi",
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -7542,8 +7520,7 @@
     "slug": "chan-epm22060",
     "name": "Chăn",
     "category_ids": [
-      "chan-va-vo-chan",
-      "bo-chan-ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -7808,9 +7785,7 @@
     "slug": "chan-epm22065",
     "name": "Chăn",
     "category_ids": [
-      "chan-va-vo-chan",
-      "bo-chan-ga",
-      "ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -8148,8 +8123,7 @@
     "slug": "chan-esm22004",
     "name": "Chăn",
     "category_ids": [
-      "chan-va-vo-chan",
-      "bo-chan-ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -8313,8 +8287,7 @@
     "slug": "chan-esm22012",
     "name": "Chăn",
     "category_ids": [
-      "chan-va-vo-chan",
-      "bo-chan-ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -8703,8 +8676,7 @@
     "slug": "chan-est22027",
     "name": "Chăn",
     "category_ids": [
-      "chan-va-vo-chan",
-      "bo-chan-ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -18177,8 +18149,7 @@
     "slug": "chan-violet-ol2316",
     "name": "Chăn Violet",
     "category_ids": [
-      "chan-va-vo-chan",
-      "ga"
+      "chan-va-vo-chan"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -26065,9 +26036,7 @@
     "slug": "vo-goi-om-eslp002",
     "name": "Vỏ gối ôm ESLP002",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -26353,8 +26322,7 @@
     "slug": "vo-goi-sandy-ol2317",
     "name": "Vỏ gối Sandy",
     "category_ids": [
-      "vo-goi",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -26553,9 +26521,7 @@
     "slug": "vo-goi-sky-blue-estr23055",
     "name": "Vỏ gối Sky Blue",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -27042,8 +27008,7 @@
     "slug": "vo-goi-the-moon-ol2313",
     "name": "Vỏ gối The Moon",
     "category_ids": [
-      "vo-goi",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -27523,9 +27488,7 @@
     "slug": "vo-goi-dom-sang-epm25041",
     "name": "Vỏ gối Đốm Sáng",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -27903,9 +27866,7 @@
     "slug": "vo-goi-epc22042",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -28162,9 +28123,7 @@
     "slug": "vo-goi-epc22045",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -28504,9 +28463,7 @@
     "slug": "vo-goi-epc22056",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -28807,8 +28764,7 @@
     "slug": "vo-goi-epm22061",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -28967,9 +28923,7 @@
     "slug": "vo-goi-epm22063",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -29258,9 +29212,7 @@
     "slug": "vo-goi-epm22064",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -29501,9 +29453,7 @@
     "slug": "vo-goi-epm22066",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -29672,8 +29622,7 @@
     "slug": "vo-goi-epm22067",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -29898,9 +29847,7 @@
     "slug": "vo-goi-esb22051",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -30148,9 +30095,7 @@
     "slug": "vo-goi-esb22052",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -30406,9 +30351,7 @@
     "slug": "vo-goi-esb22054",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -30598,9 +30541,7 @@
     "slug": "vo-goi-esm22014",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -30933,9 +30874,7 @@
     "slug": "vo-goi-esm22015",
     "name": "Vỏ gối",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -31359,9 +31298,7 @@
     "slug": "vo-goi-khoi-dau-lac-quan-ept25027",
     "name": "Vỏ gối Khởi Đầu Lạc Quan",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -31760,9 +31697,7 @@
     "slug": "vo-goi-khom-hoa-rung-dong-est25022",
     "name": "Vỏ gối Khóm Hoa Rung Động",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga",
-      "ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -32170,8 +32105,7 @@
     "slug": "vo-goi-light-pink-ole25001",
     "name": "Vỏ gối Light Pink",
     "category_ids": [
-      "vo-goi",
-      "bo-chan-ga"
+      "vo-goi"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",
@@ -65369,8 +65303,7 @@
     "slug": "chan-he-vo-goi-ice-soft-knss-k-bedding",
     "name": "Chăn  và vỏ gối Ice Soft KNSS _K-Bedding",
     "category_ids": [
-      "k-bedding",
-      "vo-goi"
+      "k-bedding"
     ],
     "collection_ids": [
       "bst-nhung-manh-em",

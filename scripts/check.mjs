@@ -426,7 +426,7 @@ if (existsSync(preRoot)) {
   const preProducts = JSON.parse(readFileSync(join(root, "data/products.json"), "utf8"));
   const details = [...new Set(preProducts.map((p) => p.sku))];
   const missing = details.filter((sku) => !existsSync(join(preRoot, "san-pham", sku, "index.html")));
-  check("P3: prerender đủ 437 trang chi tiết", details.length === 437 && missing.length === 0,
+  check("P3: prerender đủ 440 trang chi tiết", details.length === 440 && missing.length === 0,
     missing.length ? "thiếu: " + missing.slice(0, 3).join(", ") : "");
   /* CNAME phải nằm trong docs/ — Pages source là /docs nên CNAME ở root repo
    không được đọc, dẫn tới mất custom domain everon.site (sự cố 29/11/2026). */
@@ -847,6 +847,15 @@ check("UX: childCategories lấy cùng group",
     const known = new Map([["EPM25028", "EBGC1620"]]);
     return resolveSku(splitSku("EBGC1620EPM25028"), map, known) === "EPM25028";
   })());
+  check("SKU: sharedPrefixMap khai báo SAU rawSkuCandidates (chặn TDZ)", (() => {
+    /* Chế độ HÀNG ĐỢI (--urls-file) đi nhánh khác với --full. Bản trước đặt
+       khối map TRÊN khai báo rawSkuCandidates nên ném "Cannot access
+       'rawSkuCandidates' before initialization" -> sync sập sau 44s
+       (run 49061330084). */
+    const iRaw = scrapeSrc.indexOf("const rawSkuCandidates");
+    const iMap = scrapeSrc.indexOf("const sharedPrefixMap = mergePrefixMap");
+    return iRaw > 0 && iMap > iRaw;
+  })());
   check("SKU: có buildPrefixMapFromUrls (map từ slug, cứu ca chưa cào lần nào)",
     scrapeSrc.includes("function buildPrefixMapFromUrls") && scrapeSrc.includes("splitSlugType"));
   check("SKU: slug không tiền tố loại vẫn tính là một loại (_BARE)",
@@ -969,7 +978,7 @@ check("P3: có sitemap.xml", existsSync(join(preRoot, "sitemap.xml")));
   if (existsSync(join(preRoot, "sitemap.xml"))) {
     const sm = readFileSync(join(preRoot, "sitemap.xml"), "utf8");
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    check("P3: sitemap có 459 URL (1 chủ + 1 hub + 12 + 437 + 8)", locs.length === 459, "có " + locs.length);
+    check("P3: sitemap có 462 URL (1 chủ + 1 hub + 12 + 440 + 8)", locs.length === 462, "có " + locs.length);
     check("P3: sitemap có URL sản phẩm dạng sạch", locs.some((u) => /\/san-pham\/[^/]+\/$/.test(u)));
     check("P3: sitemap chứa đủ 12 danh mục", CAT_SLUGS.every((s) => locs.includes("https://everon.site/" + s + "/")));
   }
@@ -1400,14 +1409,16 @@ async function renderAll(byId, sandbox, expect) {
   await tick(300);
   const grid = byId["product-grid"];
   /* Tải bất tận: mỗi đợt 48 card — cuộn hết rồi mới đếm. */
-  const cards = await renderAll(byId, sandbox, 165);
-  check("danh mục: render đủ 165 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 165, "đếm được " + cards);
+  const cards = await renderAll(byId, sandbox, 76);
+  check("danh mục: render đủ 76 sản phẩm Bộ chăn ga (tải bất tận 48/lần)", cards === 76, "đếm được " + cards);
   const oos = (grid.innerHTML.match(/Hết hàng/g) || []).length;
-  check("danh mục: 40 nhãn Hết hàng", oos === 40, "đếm được " + oos);
-  check("danh mục: số lượng hiển thị 165 / 165", byId["result-count"].textContent.includes("165 / 165"));
+  check("danh mục: 13 nhãn Hết hàng", oos === 13, "đếm được " + oos);
+  check("danh mục: số lượng hiển thị 76 / 76", byId["result-count"].textContent.includes("76 / 76"));
   /* EPM22064 nay là VỎ GỐI (vo-goi-epm22064): bug gộp SKU đã tách khoá
      nên không còn mang giá Bộ ga 4.980.000đ. Chỉ kiểm thẻ tồn tại. */
-  check("danh mục: có thẻ EPM22064", grid.innerHTML.includes("EPM22064"));
+  /* EPM22064 nay là VỎ GỐI (vo-goi-epm22064) — không còn trong Bộ chăn ga
+     sau khi sửa gộp nhầm SKU (2026-12-13). */
+  check("danh mục: có thẻ EPTC27033", grid.innerHTML.includes("EPTC27033"));
   check("danh mục: không hiện giá sale 2.739.000đ", !grid.innerHTML.includes("2.739.000đ"));
   check("giá gốc: không có nhãn % giảm trong danh sách", !/>−\d+%/.test(grid.innerHTML));
   check("giá gốc: không có giá gạch ngang trong danh sách", !grid.innerHTML.includes('class="old"'));
@@ -1419,17 +1430,17 @@ async function renderAll(byId, sandbox, expect) {
   check("menu: categoryUrl('dem') trả ../dem/ (trang danh mục)", sandbox.window.EveronUI.categoryUrl("dem") === "../dem/");
   check("danh mục: Bộ chăn ga không có ô lọc loại (không có mattress_type/sub_type lọc được)", byId["filter-type"].children.length === 0 && byId["filter-type-wrap"].style.display !== "");
   const q = byId["filter-q"];
-  q.value = "EPM22064";
+  q.value = "EPTC27033";
   q.dispatch("input");
   await tick(50);
-  check("lọc: tìm EPM22064 ra 1 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 1);
+  check("lọc: tìm EPTC27033 ra 1 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 1);
   q.value = "";
   q.dispatch("input");
   const stock = byId["filter-stock"];
   stock.value = "out";
   stock.dispatch("change");
   await tick(50);
-  check("lọc: hết hàng ra 40 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 40);
+  check("lọc: hết hàng ra 13 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 13);
   stock.value = "";
   stock.dispatch("change");
   const col = byId["filter-collection"];
@@ -1442,7 +1453,7 @@ async function renderAll(byId, sandbox, expect) {
   col.value = "bst-chan-ga-2022";
   col.dispatch("change");
   await tick(50);
-  check("lọc: Bộ chăn ga 2022 ra 12 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 12);
+  check("lọc: Bộ chăn ga 2022 ra 7 sản phẩm", (grid.innerHTML.match(/<article class="card">/g) || []).length === 7);
   col.value = "";
   col.dispatch("change");
   const sort = byId["filter-sort"];
@@ -1450,7 +1461,7 @@ async function renderAll(byId, sandbox, expect) {
   sort.dispatch("change");
   await tick(50);
   const firstPrice = grid.innerHTML.match(/<p class="price">([\d.]+)đ/);
-  check("sắp xếp: giá tăng dần bắt đầu 159.000đ", firstPrice && firstPrice[1] === "159.000", firstPrice && firstPrice[1]);
+  check("sắp xếp: giá tăng dần bắt đầu 219.000đ", firstPrice && firstPrice[1] === "219.000", firstPrice && firstPrice[1]);
   check("menu: trang danh mục thì Sản phẩm active", byId["nav-san-pham"].classList.contains("active"));
 }
 
@@ -1522,15 +1533,15 @@ for (const exp of EXPECTED_CATEGORIES) {
 {
   const { byId } = makeEnv({ page: "category", search: "?collection=khong-co", category: "bo-chan-ga" });
   await tick(300);
-  check("?collection=: mã lạ thì bỏ qua, hiện đủ 165", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 165);
+  check("?collection=: mã lạ thì bỏ qua, hiện đủ 76", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 76);
 }
 
 /* Trang danh mục: tìm kiếm từ ô tìm kiếm ở header (?q=) */
 {
-  const { byId } = makeEnv({ page: "category", search: "?q=EST25024", category: "bo-chan-ga" });
+  const { byId } = makeEnv({ page: "category", search: "?q=EPTC27033", category: "bo-chan-ga" });
   await tick(300);
-  check("?q=: tìm EST25024 từ header ra 1 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 1);
-  check("?q=: ô lọc trang danh mục đã điền EST25024", byId["filter-q"].value === "EST25024");
+  check("?q=: tìm EPTC27033 từ header ra 1 sản phẩm", (byId["product-grid"].innerHTML.match(/<article class="card">/g) || []).length === 1);
+  check("?q=: ô lọc trang danh mục đã điền EPTC27033", byId["filter-q"].value === "EPTC27033");
 }
 
 /* Trang chi tiết EPM22064 — dữ liệu v2 (cào lại 2026-11-26): 9 biến

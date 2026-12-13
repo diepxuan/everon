@@ -1659,18 +1659,6 @@ async function main() {
   if (Number.isFinite(LIMIT)) urls = urls.slice(0, LIMIT);
   console.log(`[full] Se chay ${urls.length} san pham`);
 
-  /* Gộp HAI nguồn: (a) raw_sku của lần cào trước, (b) slug URL của toàn bộ
-     discovery + queue lần này. (b) sửa lỗ "URL chưa từng cào" — xem chú
-     thích SLUG_TYPE_PREFIXES. */
-  const sharedPrefixMap = mergePrefixMap(
-    buildSharedPrefixMap(rawSkuCandidates),
-    buildPrefixMapFromUrls(urls),
-  );
-  /* Loại hiện tại của từng core (từ products.json) — dùng để KHÔNG đổi SKU
-     của sản phẩm đang sống. */
-  const knownCoreTypes = buildCoreTypeMap(prevProducts);
-  console.log(`[sku-map] nhóm mã gốc dùng chung: ${sharedPrefixMap.size} | core đã có loại: ${knownCoreTypes.size}`);
-
   // --- Tang dan THAT SU theo sitemap lastmod (sua 23/11/2026) ---
   // Truoc day workflow ghi "quet tang dan theo lastmod" nhung code khong
   // he so sanh lastmod: che do --resume chi nap lai state.json roi bo qua
@@ -1705,6 +1693,18 @@ async function main() {
      / Chăn / Vỏ gối cùng ra "EPM25028"). Nhóm chưa có raw_sku thì bỏ qua,
      giữ nguyên hành vi cũ (không phá 400+ SKU đang chạy). */
   const rawSkuCandidates = prevProducts.map((p) => p?.source?.raw_sku).filter(Boolean);
+  /* Gộp HAI nguồn: (a) raw_sku lần cào trước, (b) slug URL discovery + queue.
+     PHẢI đặt SAU prevProducts — đặt trên thì chế độ HÀNG ĐỢI (--urls-file)
+     ném "Cannot access 'rawSkuCandidates' before initialization" và sync
+     sập sau 44s (run 49061330084). */
+  const sharedPrefixMap = mergePrefixMap(
+    buildSharedPrefixMap(rawSkuCandidates),
+    buildPrefixMapFromUrls(urls),
+  );
+  /* Loại hiện tại của từng core (từ products.json) — dùng để KHÔNG đổi SKU
+     của sản phẩm đang sống. */
+  const knownCoreTypes = buildCoreTypeMap(prevProducts);
+  console.log(`[sku-map] nhóm mã gốc dùng chung: ${sharedPrefixMap.size} | core đã có loại: ${knownCoreTypes.size}`);
   let prevLastmod = {};
   try {
     prevLastmod = JSON.parse(readFileSync(`${ROOT}/data/sync-state.json`, 'utf8')).url_lastmod ?? {};
