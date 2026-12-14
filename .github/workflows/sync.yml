@@ -279,17 +279,13 @@ jobs:
           console.log('Da soan mo ta PR (' + lines.length + ' dong).');
           "
 
-      - name: Build site (src -> docs, gồm prerender)
+      - name: Dọn file trung gian TRƯỚC khi build
         if: steps.lastchunk.outputs.skip_pipeline != 'true'
         run: |
-          node scripts/build.mjs
-          echo "Số trang chi tiết: $(find docs/san-pham -name index.html | wc -l)"
-          echo "Tổng file docs/: $(find docs -type f | wc -l)"
-
-      - name: Dọn file trung gian (chỉ commit dữ liệu + ảnh)
-        if: steps.lastchunk.outputs.skip_pipeline != 'true'
-        run: |
-          # File trung gian chỉ dùng trong lần chạy, KHÔNG commit nữa.
+          # PHẢI dọn TRƯỚC build: build.mjs copy src/data -> docs/data, nên
+          # file trung gian còn trong src/data sẽ bị copy sang docs/data và
+          # lọt vào PR (lỗi thấy ở PR #106: products-vo-goi.full.json,
+          # queue-batch.json, queue-urls-*.txt, sync-diff.json nằm trong docs/).
           # Mỗi danh mục có 5 file: products-<id>.full.json(.jsonl),
           # state-<id>.json, run-stats-<id>.json, discovery-<id>.json.
           # (export-site-data đã đọc xong wrapper ở bước trước; lần chạy sau
@@ -303,8 +299,28 @@ jobs:
           # "Commit sync-state lên main" phía trên, nên KHÔNG khôi phục về bản
           # git ở đây nữa — làm vậy sẽ xoá last_run_at mới và khiến sitemap
           # lastmod kẹt ở mốc cũ (lỗi P1-2, đã sửa 2026-12-01).
-          echo "Đã dọn file trung gian. File src/data/ còn lại:"
+          echo "Đã dọn file trung gian trong src/data/. Còn lại:"
           ls -la src/data/
+
+      - name: Build site (src -> docs, gồm prerender)
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
+        run: |
+          node scripts/build.mjs
+          echo "Số trang chi tiết: $(find docs/san-pham -name index.html | wc -l)"
+          echo "Tổng file docs/: $(find docs -type f | wc -l)"
+
+      - name: Dọn lần cuối trong docs/data (chặn rác lọt PR)
+        if: steps.lastchunk.outputs.skip_pipeline != 'true'
+        run: |
+          # Lưới an toàn: kể cả khi build copy sót, xoá sạch file trung gian
+          # khỏi output trước khi tạo PR.
+          rm -f docs/data/products-*.full.json docs/data/products-*.full.jsonl \
+                docs/data/state-*.json docs/data/run-stats-*.json \
+                docs/data/discovery-*.json docs/data/sync-diff.json \
+                docs/data/queue-batch.json docs/data/queue-urls-*.txt \
+                docs/data/queue-discovery.json docs/data/queue-removed.json
+          echo "docs/data/ sau khi dọn:"
+          ls -la docs/data/ | head -20
 
       - name: Mở PR để duyệt thủ công
         if: steps.lastchunk.outputs.skip_pipeline != 'true'

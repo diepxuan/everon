@@ -18,6 +18,19 @@ src/data/queue-urls-*.txt
 src/data/queue-discovery.json
 src/data/queue-removed.json
 
+# Cùng bộ file trên nhưng ở OUTPUT — build.mjs copy src/data -> docs/data nên
+# rác lọt sang đây nếu chưa dọn (PR #106 dính đúng lỗi này). Chặn ở cả 2 nơi.
+docs/data/*.full.json
+docs/data/*.full.jsonl
+docs/data/state-*.json
+docs/data/run-stats-*.json
+docs/data/discovery-*.json
+docs/data/sync-diff.json
+docs/data/queue-batch.json
+docs/data/queue-urls-*.txt
+docs/data/queue-discovery.json
+docs/data/queue-removed.json
+
 # Hệ điều hành / editor
 .DS_Store
 Thumbs.db

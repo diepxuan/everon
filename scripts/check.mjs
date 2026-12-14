@@ -858,6 +858,23 @@ check("UX: childCategories lấy cùng group",
   })());
   /* Run 49159852528: batch cào 1 URL bị "thieu gia" -> wrapper partial RONG
      -> export exit 1 -> sync đỏ oan. Nay partial rỗng thì KHÔNG phải lỗi. */
+  /* PR #106: file trung gian lọt vào docs/data và được commit.
+     Nguyên nhân: bước "Dọn" chạy SAU bước "Build" (build copy src -> docs),
+     thứ tự này thay đổi sẽ tái diễn lỗi. */
+  check("CI: dọn file trung gian chạy TRƯỚC bước build", (() => {
+    const wf = String(readFileSync(join(repoRoot, ".github/workflows/sync.yml"), "utf8"));
+    const iClean = wf.indexOf("Dọn file trung gian TRƯỚC khi build");
+    const iBuild = wf.indexOf("name: Build site (src -> docs");
+    return iClean > 0 && iBuild > 0 && iClean < iBuild;
+  })());
+  check("CI: có bước dọn docs/data sau build (lưới an toàn)", (() => {
+    const wf = String(readFileSync(join(repoRoot, ".github/workflows/sync.yml"), "utf8"));
+    return wf.includes("Dọn lần cuối trong docs/data");
+  })());
+  check("gitignore: chặn cả docs/data (không chỉ src/data)", (() => {
+    const gi = String(readFileSync(join(repoRoot, ".gitignore"), "utf8"));
+    return gi.includes("docs/data/*.full.json") && gi.includes("docs/data/queue-batch.json");
+  })());
   check("export: partial RỖNG không làm fail sync (có sawEmptyPartial)", (() => {
     const src = String(readFileSync(join(repoRoot, "scripts/sync/export-site-data.mjs"), "utf8"));
     return src.includes("sawEmptyPartial") &&
