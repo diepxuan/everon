@@ -856,6 +856,17 @@ check("UX: childCategories lấy cùng group",
     const iMap = scrapeSrc.indexOf("const sharedPrefixMap = mergePrefixMap");
     return iRaw > 0 && iMap > iRaw;
   })());
+  /* Run 49159852528: batch cào 1 URL bị "thieu gia" -> wrapper partial RONG
+     -> export exit 1 -> sync đỏ oan. Nay partial rỗng thì KHÔNG phải lỗi. */
+  check("export: partial RỖNG không làm fail sync (có sawEmptyPartial)", (() => {
+    const src = String(readFileSync(join(repoRoot, "scripts/sync/export-site-data.mjs"), "utf8"));
+    return src.includes("sawEmptyPartial") &&
+      /if \(sawEmptyPartial\) \{[\s\S]*?process\.exit\(0\)/.test(src);
+  })());
+  check("export: thiếu hẳn wrapper vẫn phải exit 1", (() => {
+    const src = String(readFileSync(join(repoRoot, "scripts/sync/export-site-data.mjs"), "utf8"));
+    return /Khong co file wrapper nao[\s\S]*?process\.exit\(1\)/.test(src);
+  })());
   check("SKU: có buildPrefixMapFromUrls (map từ slug, cứu ca chưa cào lần nào)",
     scrapeSrc.includes("function buildPrefixMapFromUrls") && scrapeSrc.includes("splitSlugType"));
   check("SKU: slug không tiền tố loại vẫn tính là một loại (_BARE)",
