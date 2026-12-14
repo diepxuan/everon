@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "partial": true,
+  "category": {
+    "id": "vo-goi",
+    "name": "Vỏ gối",
+    "product_count_on_source": 188,
+    "source_url": "https://everon.com/danh-muc-san-pham/vo-goi"
+  },
+  "source": {
+    "site": "everon.com",
+    "category_url": "https://everon.com/danh-muc-san-pham/vo-goi",
+    "category_urls": [
+      "https://everon.com/danh-muc-san-pham/vo-goi",
+      "https://everon.com/danh-muc-san-pham/vo-goi-tua"
+    ],
+    "sitemap_url": "https://everon.com/sitemap.xml",
+    "crawled_at": "2026-12-14T02:08:45.429Z"
+  },
+  "synced_at": "2026-12-14T02:08:45.429Z",
+  "count": 0,
+  "products": []
+}

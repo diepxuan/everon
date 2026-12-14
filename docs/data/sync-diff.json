@@ -1,0 +1,15 @@
+{
+  "old_file": "/tmp/products-prev.json",
+  "new_file": "src/data/products.json",
+  "old_count": 440,
+  "new_count": 440,
+  "added_count": 0,
+  "added": [],
+  "removed_count": 0,
+  "removed": [],
+  "price_changes": [],
+  "status_changes": [],
+  "variant_changes": [],
+  "variant_price_changes": [],
+  "media_changes": []
+}
