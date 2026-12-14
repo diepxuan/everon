@@ -87,7 +87,26 @@ for (const f of FULL_FILES) {
   freshByCategory.set(catId, { products, wrapper: full });
   console.log(`[export] ${f}: ${products.length} SP danh muc ${catId}`);
 }
-if (!freshByCategory.size && !REMOVE_ONLY) { console.error('[export] Khong co file wrapper nao — khong ghi de products.json'); process.exit(1); }
+/* Không có wrapper NÀO để ghi đè là lỗi THẬT (thiếu file, sai đường dẫn) —
+   trừ khi mọi wrapper đều là PARTIAL RỖNG: batch này không cào được sản
+   phẩm nào (vd cả batch bị "thieu gia"), danh mục giữ nguyên là ĐÚNG, không
+   phải lỗi. Trước đây vẫn exit 1 -> sync đỏ oan (run 49159852528). */
+const sawEmptyPartial = FULL_FILES.some((f) => {
+  const p = resolve(ROOT, f);
+  if (!existsSync(p)) return false;
+  try {
+    const w = JSON.parse(readFileSync(p, 'utf8'));
+    return w.partial === true && !(w.products ?? []).length;
+  } catch { return false; }
+});
+if (!freshByCategory.size && !REMOVE_ONLY) {
+  if (sawEmptyPartial) {
+    console.log('[export] Moi wrapper deu la partial RONG (batch khong cao duoc SP nao) — giu nguyen products.json, khong phai loi');
+    process.exit(0);
+  }
+  console.error('[export] Khong co file wrapper nao — khong ghi de products.json');
+  process.exit(1);
+}
 
 const freshCatIds = new Set(freshByCategory.keys());
 // Danh muc partial (wrapper chi chua 1 batch — che do hang doi 28/11/2026):
