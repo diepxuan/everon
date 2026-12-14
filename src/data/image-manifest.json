@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T18:30:56.673Z",
+  "generated_at": "2026-12-14T02:14:24.388Z",
   "summary": {
     "total": 1741,
-    "downloaded": 230,
-    "skipped": 1511,
-    "converted": 230,
+    "downloaded": 0,
+    "skipped": 1741,
+    "converted": 0,
     "fallback_original": 0,
     "failed": 0,
-    "pruned": 212,
-    "bytes_total": 5208260,
-    "duration_ms": 15573,
+    "pruned": 0,
+    "bytes_total": 0,
+    "duration_ms": 56,
     "failures": [],
     "warnings": []
   },
