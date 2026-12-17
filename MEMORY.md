@@ -1,5 +1,7 @@
 # Long-term Memory
 
+> Chuẩn hoá 2026-12-17: runtime hiện tại DSH; workspace `/data/everon/`; Git: task/heartbeat tự tạo PR, chỉ commit + push lên PR mới hoặc PR đang mở liên quan, không push `main`, không tự merge/close. Ghi chú lịch sử giữ nguyên bối cảnh.
+
 Memory dài hạn cho Bột trên dự án này. Mỗi entry khi có thay đổi cơ chế, sự cố hay bài học đều ghi vào đây. Đọc MEMORY.md trước mọi task lớn để không lặp lại lỗi cũ.
 
 Cập nhật lần cuối: 2026-11-30 — gộp tài liệu kỹ thuật vào `README.md` (bỏ `TECHNICAL.md` vì trùng lặp) + ghi backlog 11 mục đối chiếu dreamland.
