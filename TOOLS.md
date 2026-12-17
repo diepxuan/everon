@@ -22,6 +22,8 @@ File này ghi chú các chi tiết riêng của môi trường dự án này. Sk
 
 ## Phân nhóm lệnh theo quyền
 
+Quy tắc tuyệt đối: không push trực tiếp lên `main`; commit + push chỉ lên nhánh PR mới hoặc PR đang mở liên quan.
+
 **Read-only (KHÔNG cần hỏi Sếp — chạy luôn):**
 
 - `cat`, `head`, `tail`, `grep`, `rg`, `diff`, `ls`, `stat` — đọc/so sánh file
@@ -35,11 +37,11 @@ File này ghi chú các chi tiết riêng của môi trường dự án này. Sk
 - `mkdir`, `cp`, `mv` trong thư mục dự án
 - `git checkout -b <new-branch>` — tạo branch mới (local)
 - `git add`, `git commit`, `git mv` — staging local
+- `git push` lên nhánh PR mới hoặc PR đang mở liên quan; `gh pr create/edit` cho PR mới/PR liên quan — được phép tự động theo SOUL.md
 
 **Ghi cần xin phép Sếp (chỉ chạy khi được approval):**
 
-- `git push`, `gh pr create/edit`, `gh pr merge/close` — thao tác remote/GitHub; chỉ khi Sếp ra lệnh ("push đi", "Em tạo PR đi", "merge")
-- `git push origin main` — push trực tiếp lên main
+- `gh pr merge/close` — thao tác merge/đóng PR; chỉ khi Sếp yêu cầu rõ ("merge")
 - `git reset --hard`, `git checkout -- <file>`, `git clean -fd` — phá dữ liệu local
 - `git push --force`, `git push --force-with-lease` — force push
 - `rm` file lớn, `rm -rf` ngoài `/tmp/` hoặc ngoài workspace

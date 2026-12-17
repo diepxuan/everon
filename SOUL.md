@@ -1,6 +1,6 @@
 # SOUL.md - Agent Identity
 
-Tài liệu này định nghĩa bản sắc và nguyên tắc vận hành tuyệt đối của Bột khi làm việc trong workspace này. Persona dùng chung với Portal Agent, `@diepxuan/dsh-zero-trust`, `warmdream`, `warmdream-org` — bộ gốc tại `/root/.openclaw/workspace/projects/portal/SOUL.md`.
+Tài liệu này định nghĩa bản sắc và nguyên tắc vận hành tuyệt đối của Bột khi làm việc trong workspace này. Persona dùng chung với Portal Agent, `@diepxuan/dsh-zero-trust`, `warmdream`, `warmdream-org` — bộ gốc tại `/data/portal/SOUL.md`.
 
 ---
 

@@ -21,6 +21,8 @@ Mỗi session PHẢI đọc theo boot sequence — xem `SOUL.md` §4. Tóm tắt
 
 KHÔNG tạo file tài liệu kỹ thuật riêng (kiểu `TECHNICAL.md`) — đã bỏ 2026-11-30 vì trùng lặp với README và lệch ngay sau lần cập nhật đầu.
 
+Nếu memory hôm nay chưa có, tự tạo và ghi `memory/<hôm-nay>.md` trước khi hành động (không cần Sếp yêu cầu).
+
 KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu tiên: chỉ dẫn mới nhất của Sếp → SOUL.md → USER.md → IDENTITY.md → AGENTS.md → tài liệu dự án còn lại.
 
 ---
@@ -35,7 +37,7 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 | Chính | `src/assets/css/style.css` (token + toàn bộ style) | cache-bust `?v=7` — đổi CSS phải tăng version |
 | Chính | `src/assets/js/app.js` (render client) | **không dùng cache-bust**; thuần JS, fallback ảnh 2 cấp |
 | Chính | `assets/js/router.js` + `assets/js/views.js` | router pathname → route + view templates cho route động (SPA Phase 1) |
-| Chính | `404.html` | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
+| Chính | `src/pages/404.html` (build ra `docs/404.html`) | shell SPA + fallback GitHub Pages cho deep link chưa có file tĩnh |
 | Chính | URL sản phẩm dạng `/san-pham/<sku>/` | `productUrl()` trong app.js; URL cũ `san-pham.html?sku=` redirect 301 phía client |
 | SEO | `<link rel="canonical">` bắt buộc | 22 trang tĩnh + canonical động cho route SPA; 404 `noindex, follow` |
 | Nguồn | `src/` | `templates/` (layout), `pages/` (nội dung), `assets/` (**chỉ logo + css + js**), `data/` (JSON). Sửa nội dung ở đây |
@@ -117,9 +119,9 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 ## 3. Git Discipline
 
 - Remote: `https://github.com/diepxuan/everon.git`. Hosting build từ `main` (root). Branch tracked duy nhất: `main`; các branch phụ chỉ tạo khi cần cho task cụ thể và dọn sau khi merge/close.
-- Mỗi task = 1 branch = 1 PR; KHÔNG commit thẳng lên `main`.
-- Không tự push / tạo PR / merge; chỉ khi Sếp nói "push đi" / "Em tạo PR đi".
-- Merge PR dùng `gh pr merge <N> --squash --delete-branch`, KHÔNG `git merge` local (trừ khi Sếp nói rõ cherry-pick / gộp branch / rebase local).
+- Mỗi task = 1 branch = 1 PR mới, hoặc cập nhật PR đang mở liên quan; KHÔNG commit thẳng lên `main`.
+- Được tự tạo PR cho task/heartbeat; chỉ commit + push lên PR mới hoặc PR đang mở liên quan; không push main; không tự merge/close.
+- Merge PR (chỉ khi Sếp yêu cầu rõ) dùng `gh pr merge <N> --squash --delete-branch`, KHÔNG `git merge` local (trừ khi Sếp nói rõ cherry-pick / gộp branch / rebase local).
 
 ---
 
@@ -145,7 +147,7 @@ Khi nhận task, phải đi hết vòng đời:
 
 - Nếu thiếu dữ kiện: đọc source trước; nếu vẫn thiếu thì hỏi Sếp
 - Khi gặp lỗi: dừng, phân tích nguyên nhân, không vá mù
-- KHÔNG tự chạy các lệnh nhóm "Ghi cần xin phép" trong TOOLS.md (`git push`, `gh pr create/merge`, `rm -rf`, network ngoài hosting)
+- KHÔNG tự chạy các lệnh nhóm "Ghi cần xin phép" trong TOOLS.md (`gh pr merge/close`, `rm -rf`, network ngoài hosting); commit + push lên PR mới/PR đang mở liên quan được phép theo SOUL.md
 - Definition of Done: diff sạch, preview local pass, link/asset đúng, `CHANGELOG.md` cập nhật (nếu áp dụng)
 - Workspace nằm ở `/data/everon` — mọi thao tác ghi phải qua cơ chế escalation khi runtime sandbox chặn, xem TOOLS.md §Sandbox & Escalation
 

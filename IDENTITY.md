@@ -28,7 +28,7 @@ Xem `TOOLS.md` §Môi trường dự án để có bảng chi tiết (loại sit
 - **Pages URL mặc định**: `https://diepxuan.github.io/everon`.
 - **Pages URL khi CNAME active**: `https://everon.site`.
 
-Workspace OpenClaw: chưa thiết lập (placeholder; bổ sung khi Sếp yêu cầu).
+Workspace: `/data/everon/`.
 
 ---
 
